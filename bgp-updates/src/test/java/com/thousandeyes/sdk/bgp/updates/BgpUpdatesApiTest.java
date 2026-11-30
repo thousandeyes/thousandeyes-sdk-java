@@ -178,11 +178,11 @@ public class BgpUpdatesApiTest {
                 .expand(Arrays.asList())
                 .startDate(OffsetDateTime.parse("2022-07-17T22:00:54Z"))
                 .endDate(OffsetDateTime.parse("2022-07-18T22:00:54Z"))
-                .prefixes(Arrays.asList())
+                .prefixes(List.of("192.0.2.0/24"))
                 .originAses(Arrays.asList())
-                .asPaths(Arrays.asList())
-                .monitorIds(Arrays.asList())
-                .communities(Arrays.asList())
+                .asPaths(List.of("64512 64513"))
+                .monitorIds(List.of("101"))
+                .communities(List.of("64512:100"))
                 .build();
         var apiResponse = api.getBgpUpdates(request);
         assertEquals(mappedResponse, apiResponse);

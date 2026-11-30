@@ -347,7 +347,7 @@ public class CloudAndEnterpriseAgentsApiTest {
                 .aid("1234")
                 .expand(Arrays.asList())
                 .agentTypes(Arrays.asList())
-                .labels(Arrays.asList())
+                .labels(List.of("myCustomLabeledAgent"))
                 .build();
         var apiResponse = api.getAgents(request);
         assertEquals(mappedResponse, apiResponse);
