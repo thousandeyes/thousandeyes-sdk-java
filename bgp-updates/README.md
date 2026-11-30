@@ -111,13 +111,13 @@ public class BgpUpdatesApiExample {
         List<BgpDataExpandOption> expand = Arrays.asList(); // List<BgpDataExpandOption> | Optional expansions. Pass `expand=monitor` to replace monitor IDs with full BGP monitor objects.
         OffsetDateTime startDate = OffsetDateTime.parse("2022-07-17T22:00:54Z"); // OffsetDateTime | Use with the `endDate` parameter. Include the complete time (hours, minutes, and seconds) in UTC time zone, following the ISO 8601 date-time format. See the example for reference. Please note that this parameter can't be used with `window`.
         OffsetDateTime endDate = OffsetDateTime.parse("2022-07-18T22:00:54Z"); // OffsetDateTime | Defaults to current time the request is made. Use with the `startDate` parameter. Include the complete time (hours, minutes, and seconds) in UTC time zone, following the ISO 8601 date-time format. See the example for reference. Please note that this parameter can't be used with `window`.
-        List<String> prefixes = Arrays.asList(); // List<String> | Prefix CIDR filters. Repeat the parameter to filter by multiple prefixes.
+        List<String> prefixes = List.of("192.0.2.0/24"); // List<String> | Prefix CIDR filters. Repeat the parameter to filter by multiple prefixes.
         List<Long> originAses = Arrays.asList(); // List<Long> | Origin AS filters. Repeat the parameter to filter by multiple ASNs.
-        List<String> asPaths = Arrays.asList(); // List<String> | AS path filters, expressed as a space-separated list of ASNs. Repeat the parameter to filter by multiple AS paths.
+        List<String> asPaths = List.of("64512 64513"); // List<String> | AS path filters, expressed as a space-separated list of ASNs. Repeat the parameter to filter by multiple AS paths.
         List<BgpRpkiStatus> rpkiStatuses = Arrays.asList(); // List<BgpRpkiStatus> | RPKI status filters.
         List<BgpUpdateType> updateType = Arrays.asList(); // List<BgpUpdateType> | BGP update type filters.
-        List<String> monitorIds = Arrays.asList(); // List<String> | BGP monitor ID filters. Repeat the parameter to filter by multiple monitors. Get `monitorId` from the `/monitors` endpoint.
-        List<String> communities = Arrays.asList(); // List<String> | BGP community filters. Repeat the parameter to filter by multiple communities.
+        List<String> monitorIds = List.of("101"); // List<String> | BGP monitor ID filters. Repeat the parameter to filter by multiple monitors. Get `monitorId` from the `/monitors` endpoint.
+        List<String> communities = List.of("64512:100"); // List<String> | BGP community filters. Repeat the parameter to filter by multiple communities.
         try {
             BgpUpdatesApi.GetBgpUpdatesRequest request = BgpUpdatesApi.GetBgpUpdatesRequest.builder()
                 .aid(aid)

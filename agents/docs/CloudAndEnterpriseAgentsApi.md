@@ -404,7 +404,7 @@ public class Example {
         String aid = "1234"; // String | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         List<AgentListExpand> expand = Arrays.asList(); // List<AgentListExpand> | Optional parameter, off by default. Indicates which agent sub-resource to expand. For example, if you wish to expand the `clusterMembers` sub-resource, pass the `?expand=cluster-member` query.
         List<CloudEnterpriseAgentType> agentTypes = Arrays.asList(); // List<CloudEnterpriseAgentType> | Specifies the type of agent to request.
-        List<String> labels = Arrays.asList(); // List<String> | Specifies the labels of the agents to request.
+        List<String> labels = List.of("myCustomLabeledAgent"); // List<String> | Specifies the labels of the agents to request.
         List<String> tagKeys = Arrays.asList(); // List<String> | Specifies which tag keys to request from the agents.
         try {
             CloudAndEnterpriseAgentsApi.GetAgentsRequest request = CloudAndEnterpriseAgentsApi.GetAgentsRequest.builder()
@@ -492,7 +492,7 @@ public class Example {
         String aid = "1234"; // String | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         List<AgentListExpand> expand = Arrays.asList(); // List<AgentListExpand> | Optional parameter, off by default. Indicates which agent sub-resource to expand. For example, if you wish to expand the `clusterMembers` sub-resource, pass the `?expand=cluster-member` query.
         List<CloudEnterpriseAgentType> agentTypes = Arrays.asList(); // List<CloudEnterpriseAgentType> | Specifies the type of agent to request.
-        List<String> labels = Arrays.asList(); // List<String> | Specifies the labels of the agents to request.
+        List<String> labels = List.of("myCustomLabeledAgent"); // List<String> | Specifies the labels of the agents to request.
         List<String> tagKeys = Arrays.asList(); // List<String> | Specifies which tag keys to request from the agents.
         try {
             CloudAndEnterpriseAgentsApi.GetAgentsRequest request = CloudAndEnterpriseAgentsApi.GetAgentsRequest.builder()
