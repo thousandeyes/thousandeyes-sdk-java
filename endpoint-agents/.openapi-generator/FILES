@@ -33,11 +33,16 @@ src/main/java/com/thousandeyes/sdk/endpoint/agents/model/ConditionalOperator.jav
 src/main/java/com/thousandeyes/sdk/endpoint/agents/model/ConnectionString.java
 src/main/java/com/thousandeyes/sdk/endpoint/agents/model/DeploymentInfoItem.java
 src/main/java/com/thousandeyes/sdk/endpoint/agents/model/EndpointAgent.java
+src/main/java/com/thousandeyes/sdk/endpoint/agents/model/EndpointAgentBulkRestoreRequest.java
+src/main/java/com/thousandeyes/sdk/endpoint/agents/model/EndpointAgentBulkRestoreResponse.java
 src/main/java/com/thousandeyes/sdk/endpoint/agents/model/EndpointAgentEthernetProfile.java
 src/main/java/com/thousandeyes/sdk/endpoint/agents/model/EndpointAgentLocation.java
 src/main/java/com/thousandeyes/sdk/endpoint/agents/model/EndpointAgentLogItem.java
 src/main/java/com/thousandeyes/sdk/endpoint/agents/model/EndpointAgentLogItemType.java
 src/main/java/com/thousandeyes/sdk/endpoint/agents/model/EndpointAgentLogItemsResponse.java
+src/main/java/com/thousandeyes/sdk/endpoint/agents/model/EndpointAgentRestoreErrorCode.java
+src/main/java/com/thousandeyes/sdk/endpoint/agents/model/EndpointAgentRestoreLinks.java
+src/main/java/com/thousandeyes/sdk/endpoint/agents/model/EndpointAgentRestoreResult.java
 src/main/java/com/thousandeyes/sdk/endpoint/agents/model/EndpointAgentUpdate.java
 src/main/java/com/thousandeyes/sdk/endpoint/agents/model/EndpointAgents.java
 src/main/java/com/thousandeyes/sdk/endpoint/agents/model/EndpointAsnDetails.java
