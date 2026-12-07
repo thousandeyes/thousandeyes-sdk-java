@@ -108,7 +108,7 @@ public class CredentialVaultOperationsApiExample {
                 .build();
 
         CredentialVaultOperationsApi apiInstance = new CredentialVaultOperationsApi(defaultClient);
-        CredentialVaultOperation credentialVaultOperation = new CredentialVaultOperation(); // CredentialVaultOperation | 
+        CredentialVaultOperation credentialVaultOperation = new CredentialVaultOperation(); // CredentialVaultOperation |
         String aid = "1234"; // String | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         try {
             CredentialVaultOperationsApi.CreateCredentialVaultOperationRequest request = CredentialVaultOperationsApi.CreateCredentialVaultOperationRequest.builder()
@@ -173,6 +173,30 @@ Class | Method | HTTP request | Description
 *GenericConnectorsApi* | [**setGenericConnectorOperationsWithHttpInfo**](docs/GenericConnectorsApi.md#setGenericConnectorOperationsWithHttpInfo) | **PUT** /connectors/generic/{id}/operations | Assign operations to a connector
 *GenericConnectorsApi* | [**updateGenericConnector**](docs/GenericConnectorsApi.md#updateGenericConnector) | **PUT** /connectors/generic/{id} | Update connector
 *GenericConnectorsApi* | [**updateGenericConnectorWithHttpInfo**](docs/GenericConnectorsApi.md#updateGenericConnectorWithHttpInfo) | **PUT** /connectors/generic/{id} | Update connector
+*OpenTelemetryConnectorsApi* | [**createOpenTelemetryConnector**](docs/OpenTelemetryConnectorsApi.md#createOpenTelemetryConnector) | **POST** /connectors/opentelemetry | Create OpenTelemetry Connector
+*OpenTelemetryConnectorsApi* | [**createOpenTelemetryConnectorWithHttpInfo**](docs/OpenTelemetryConnectorsApi.md#createOpenTelemetryConnectorWithHttpInfo) | **POST** /connectors/opentelemetry | Create OpenTelemetry Connector
+*OpenTelemetryConnectorsApi* | [**deleteOpenTelemetryConnector**](docs/OpenTelemetryConnectorsApi.md#deleteOpenTelemetryConnector) | **DELETE** /connectors/opentelemetry/{id} | Delete OpenTelemetry Connector
+*OpenTelemetryConnectorsApi* | [**deleteOpenTelemetryConnectorWithHttpInfo**](docs/OpenTelemetryConnectorsApi.md#deleteOpenTelemetryConnectorWithHttpInfo) | **DELETE** /connectors/opentelemetry/{id} | Delete OpenTelemetry Connector
+*OpenTelemetryConnectorsApi* | [**getOpenTelemetryConnector**](docs/OpenTelemetryConnectorsApi.md#getOpenTelemetryConnector) | **GET** /connectors/opentelemetry/{id} | Retrieve OpenTelemetry Connector
+*OpenTelemetryConnectorsApi* | [**getOpenTelemetryConnectorWithHttpInfo**](docs/OpenTelemetryConnectorsApi.md#getOpenTelemetryConnectorWithHttpInfo) | **GET** /connectors/opentelemetry/{id} | Retrieve OpenTelemetry Connector
+*OpenTelemetryConnectorsApi* | [**getOpenTelemetryConnectors**](docs/OpenTelemetryConnectorsApi.md#getOpenTelemetryConnectors) | **GET** /connectors/opentelemetry | List OpenTelemetry Connectors
+*OpenTelemetryConnectorsApi* | [**getOpenTelemetryConnectorsWithHttpInfo**](docs/OpenTelemetryConnectorsApi.md#getOpenTelemetryConnectorsWithHttpInfo) | **GET** /connectors/opentelemetry | List OpenTelemetry Connectors
+*OpenTelemetryConnectorsApi* | [**listOpenTelemetryConnectorOperations**](docs/OpenTelemetryConnectorsApi.md#listOpenTelemetryConnectorOperations) | **GET** /connectors/opentelemetry/{id}/operations | List assigned Operation IDs
+*OpenTelemetryConnectorsApi* | [**listOpenTelemetryConnectorOperationsWithHttpInfo**](docs/OpenTelemetryConnectorsApi.md#listOpenTelemetryConnectorOperationsWithHttpInfo) | **GET** /connectors/opentelemetry/{id}/operations | List assigned Operation IDs
+*OpenTelemetryConnectorsApi* | [**setOpenTelemetryConnectorOperations**](docs/OpenTelemetryConnectorsApi.md#setOpenTelemetryConnectorOperations) | **PUT** /connectors/opentelemetry/{id}/operations | Replace assigned Operation
+*OpenTelemetryConnectorsApi* | [**setOpenTelemetryConnectorOperationsWithHttpInfo**](docs/OpenTelemetryConnectorsApi.md#setOpenTelemetryConnectorOperationsWithHttpInfo) | **PUT** /connectors/opentelemetry/{id}/operations | Replace assigned Operation
+*OpenTelemetryConnectorsApi* | [**updateOpenTelemetryConnector**](docs/OpenTelemetryConnectorsApi.md#updateOpenTelemetryConnector) | **PUT** /connectors/opentelemetry/{id} | Update OpenTelemetry Connector
+*OpenTelemetryConnectorsApi* | [**updateOpenTelemetryConnectorWithHttpInfo**](docs/OpenTelemetryConnectorsApi.md#updateOpenTelemetryConnectorWithHttpInfo) | **PUT** /connectors/opentelemetry/{id} | Update OpenTelemetry Connector
+*OpenTelemetryOperationsApi* | [**createOpenTelemetryOperation**](docs/OpenTelemetryOperationsApi.md#createOpenTelemetryOperation) | **POST** /operations/opentelemetry | Create OpenTelemetry Operation
+*OpenTelemetryOperationsApi* | [**createOpenTelemetryOperationWithHttpInfo**](docs/OpenTelemetryOperationsApi.md#createOpenTelemetryOperationWithHttpInfo) | **POST** /operations/opentelemetry | Create OpenTelemetry Operation
+*OpenTelemetryOperationsApi* | [**deleteOpenTelemetryOperation**](docs/OpenTelemetryOperationsApi.md#deleteOpenTelemetryOperation) | **DELETE** /operations/opentelemetry/{id} | Delete OpenTelemetry Operation
+*OpenTelemetryOperationsApi* | [**deleteOpenTelemetryOperationWithHttpInfo**](docs/OpenTelemetryOperationsApi.md#deleteOpenTelemetryOperationWithHttpInfo) | **DELETE** /operations/opentelemetry/{id} | Delete OpenTelemetry Operation
+*OpenTelemetryOperationsApi* | [**getOpenTelemetryOperation**](docs/OpenTelemetryOperationsApi.md#getOpenTelemetryOperation) | **GET** /operations/opentelemetry/{id} | Retrieve OpenTelemetry Operation
+*OpenTelemetryOperationsApi* | [**getOpenTelemetryOperationWithHttpInfo**](docs/OpenTelemetryOperationsApi.md#getOpenTelemetryOperationWithHttpInfo) | **GET** /operations/opentelemetry/{id} | Retrieve OpenTelemetry Operation
+*OpenTelemetryOperationsApi* | [**getOpenTelemetryOperations**](docs/OpenTelemetryOperationsApi.md#getOpenTelemetryOperations) | **GET** /operations/opentelemetry | List OpenTelemetry Operations
+*OpenTelemetryOperationsApi* | [**getOpenTelemetryOperationsWithHttpInfo**](docs/OpenTelemetryOperationsApi.md#getOpenTelemetryOperationsWithHttpInfo) | **GET** /operations/opentelemetry | List OpenTelemetry Operations
+*OpenTelemetryOperationsApi* | [**updateOpenTelemetryOperation**](docs/OpenTelemetryOperationsApi.md#updateOpenTelemetryOperation) | **PUT** /operations/opentelemetry/{id} | Replace OpenTelemetry Operation
+*OpenTelemetryOperationsApi* | [**updateOpenTelemetryOperationWithHttpInfo**](docs/OpenTelemetryOperationsApi.md#updateOpenTelemetryOperationWithHttpInfo) | **PUT** /operations/opentelemetry/{id} | Replace OpenTelemetry Operation
 *OperationConnectorsApi* | [**getOperationConnectors**](docs/OperationConnectorsApi.md#getOperationConnectors) | **GET** /operations/{type}/{id}/connectors | Retrieve connectors assigned to an operation
 *OperationConnectorsApi* | [**getOperationConnectorsWithHttpInfo**](docs/OperationConnectorsApi.md#getOperationConnectorsWithHttpInfo) | **GET** /operations/{type}/{id}/connectors | Retrieve connectors assigned to an operation
 *OperationConnectorsApi* | [**setOperationConnectors**](docs/OperationConnectorsApi.md#setOperationConnectors) | **PUT** /operations/{type}/{id}/connectors | Assign connectors to an operation
@@ -191,6 +215,20 @@ Class | Method | HTTP request | Description
 *PanoramaConnectorsApi* | [**setPanoramaConnectorOperationsWithHttpInfo**](docs/PanoramaConnectorsApi.md#setPanoramaConnectorOperationsWithHttpInfo) | **PUT** /connectors/panorama/{id}/operations | Assign operations to Panorama connector
 *PanoramaConnectorsApi* | [**updatePanoramaConnector**](docs/PanoramaConnectorsApi.md#updatePanoramaConnector) | **PUT** /connectors/panorama/{id} | Update Panorama connector
 *PanoramaConnectorsApi* | [**updatePanoramaConnectorWithHttpInfo**](docs/PanoramaConnectorsApi.md#updatePanoramaConnectorWithHttpInfo) | **PUT** /connectors/panorama/{id} | Update Panorama connector
+*SplunkHecConnectorsApi* | [**createSplunkHecConnector**](docs/SplunkHecConnectorsApi.md#createSplunkHecConnector) | **POST** /connectors/splunk-hec | Create Splunk HEC Connector
+*SplunkHecConnectorsApi* | [**createSplunkHecConnectorWithHttpInfo**](docs/SplunkHecConnectorsApi.md#createSplunkHecConnectorWithHttpInfo) | **POST** /connectors/splunk-hec | Create Splunk HEC Connector
+*SplunkHecConnectorsApi* | [**deleteSplunkHecConnector**](docs/SplunkHecConnectorsApi.md#deleteSplunkHecConnector) | **DELETE** /connectors/splunk-hec/{id} | Delete Splunk HEC Connector
+*SplunkHecConnectorsApi* | [**deleteSplunkHecConnectorWithHttpInfo**](docs/SplunkHecConnectorsApi.md#deleteSplunkHecConnectorWithHttpInfo) | **DELETE** /connectors/splunk-hec/{id} | Delete Splunk HEC Connector
+*SplunkHecConnectorsApi* | [**getSplunkHecConnector**](docs/SplunkHecConnectorsApi.md#getSplunkHecConnector) | **GET** /connectors/splunk-hec/{id} | Retrieve Splunk HEC Connector
+*SplunkHecConnectorsApi* | [**getSplunkHecConnectorWithHttpInfo**](docs/SplunkHecConnectorsApi.md#getSplunkHecConnectorWithHttpInfo) | **GET** /connectors/splunk-hec/{id} | Retrieve Splunk HEC Connector
+*SplunkHecConnectorsApi* | [**getSplunkHecConnectors**](docs/SplunkHecConnectorsApi.md#getSplunkHecConnectors) | **GET** /connectors/splunk-hec | List Splunk HEC Connectors
+*SplunkHecConnectorsApi* | [**getSplunkHecConnectorsWithHttpInfo**](docs/SplunkHecConnectorsApi.md#getSplunkHecConnectorsWithHttpInfo) | **GET** /connectors/splunk-hec | List Splunk HEC Connectors
+*SplunkHecConnectorsApi* | [**listSplunkHecConnectorOperations**](docs/SplunkHecConnectorsApi.md#listSplunkHecConnectorOperations) | **GET** /connectors/splunk-hec/{id}/operations | List assigned Operation IDs
+*SplunkHecConnectorsApi* | [**listSplunkHecConnectorOperationsWithHttpInfo**](docs/SplunkHecConnectorsApi.md#listSplunkHecConnectorOperationsWithHttpInfo) | **GET** /connectors/splunk-hec/{id}/operations | List assigned Operation IDs
+*SplunkHecConnectorsApi* | [**setSplunkHecConnectorOperations**](docs/SplunkHecConnectorsApi.md#setSplunkHecConnectorOperations) | **PUT** /connectors/splunk-hec/{id}/operations | Replace assigned Operation
+*SplunkHecConnectorsApi* | [**setSplunkHecConnectorOperationsWithHttpInfo**](docs/SplunkHecConnectorsApi.md#setSplunkHecConnectorOperationsWithHttpInfo) | **PUT** /connectors/splunk-hec/{id}/operations | Replace assigned Operation
+*SplunkHecConnectorsApi* | [**updateSplunkHecConnector**](docs/SplunkHecConnectorsApi.md#updateSplunkHecConnector) | **PUT** /connectors/splunk-hec/{id} | Update Splunk HEC Connector
+*SplunkHecConnectorsApi* | [**updateSplunkHecConnectorWithHttpInfo**](docs/SplunkHecConnectorsApi.md#updateSplunkHecConnectorWithHttpInfo) | **PUT** /connectors/splunk-hec/{id} | Update Splunk HEC Connector
 *WebhookOperationsApi* | [**createWebhookOperation**](docs/WebhookOperationsApi.md#createWebhookOperation) | **POST** /operations/webhooks | Create webhook operation
 *WebhookOperationsApi* | [**createWebhookOperationWithHttpInfo**](docs/WebhookOperationsApi.md#createWebhookOperationWithHttpInfo) | **POST** /operations/webhooks | Create webhook operation
 *WebhookOperationsApi* | [**deleteWebhookOperation**](docs/WebhookOperationsApi.md#deleteWebhookOperation) | **DELETE** /operations/webhooks/{id} | Delete webhook operation
@@ -221,6 +259,3 @@ It's recommended to create an instance of `ApiClient` per thread in a multithrea
 However, the instances of the api clients created from the `ApiClient` are thread-safe and can be re-used.
 
 ## Author
-
-
-
