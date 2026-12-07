@@ -20,11 +20,11 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.thousandeyes.sdk.connectors.model.Header;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryConnectorAuthentication;
-import com.thousandeyes.sdk.connectors.model.OpenTelemetryConnectorHeader;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryConnectorType;
-import com.thousandeyes.sdk.connectors.model.OpenTelemetryMetricV1OperationLinks;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryTransport;
+import com.thousandeyes.sdk.connectors.model.SelfLinks;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -56,7 +56,7 @@ public class OpenTelemetryConnector {
   private Long lastModifiedDate;
 
   public static final String JSON_PROPERTY_LINKS = "_links";
-  private OpenTelemetryMetricV1OperationLinks links;
+  private SelfLinks links;
 
   public static final String JSON_PROPERTY_TYPE = "type";
   private OpenTelemetryConnectorType type;
@@ -74,7 +74,7 @@ public class OpenTelemetryConnector {
   private OpenTelemetryConnectorAuthentication authentication;
 
   public static final String JSON_PROPERTY_HEADERS = "headers";
-  private List<OpenTelemetryConnectorHeader> headers;
+  private List<Header> headers;
 
   public OpenTelemetryConnector() {
   }
@@ -109,7 +109,7 @@ public class OpenTelemetryConnector {
 
 
 
-  public OpenTelemetryConnector links(OpenTelemetryMetricV1OperationLinks links) {
+  public OpenTelemetryConnector links(SelfLinks links) {
     this.links = links;
     return this;
   }
@@ -122,14 +122,14 @@ public class OpenTelemetryConnector {
   @JsonProperty(JSON_PROPERTY_LINKS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public OpenTelemetryMetricV1OperationLinks getLinks() {
+  public SelfLinks getLinks() {
     return links;
   }
 
 
   @JsonProperty(JSON_PROPERTY_LINKS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLinks(OpenTelemetryMetricV1OperationLinks links) {
+  public void setLinks(SelfLinks links) {
     this.links = links;
   }
 
@@ -259,12 +259,12 @@ public class OpenTelemetryConnector {
   }
 
 
-  public OpenTelemetryConnector headers(List<OpenTelemetryConnectorHeader> headers) {
+  public OpenTelemetryConnector headers(List<Header> headers) {
     this.headers = headers;
     return this;
   }
 
-  public OpenTelemetryConnector addHeadersItem(OpenTelemetryConnectorHeader headersItem) {
+  public OpenTelemetryConnector addHeadersItem(Header headersItem) {
     if (this.headers == null) {
       this.headers = new ArrayList<>();
     }
@@ -280,14 +280,14 @@ public class OpenTelemetryConnector {
   @JsonProperty(JSON_PROPERTY_HEADERS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public List<OpenTelemetryConnectorHeader> getHeaders() {
+  public List<Header> getHeaders() {
     return headers;
   }
 
 
   @JsonProperty(JSON_PROPERTY_HEADERS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setHeaders(List<OpenTelemetryConnectorHeader> headers) {
+  public void setHeaders(List<Header> headers) {
     this.headers = headers;
   }
 
@@ -368,7 +368,7 @@ public class OpenTelemetryConnector {
       this.instance.lastModifiedDate = lastModifiedDate;
       return this;
     }
-    public OpenTelemetryConnector.ModelBuilder links(OpenTelemetryMetricV1OperationLinks links) {
+    public OpenTelemetryConnector.ModelBuilder links(SelfLinks links) {
       this.instance.setLinks(links);
       return this;
     }
@@ -392,7 +392,7 @@ public class OpenTelemetryConnector {
       this.instance.setAuthentication(authentication);
       return this;
     }
-    public OpenTelemetryConnector.ModelBuilder headers(List<OpenTelemetryConnectorHeader> headers) {
+    public OpenTelemetryConnector.ModelBuilder headers(List<Header> headers) {
       this.instance.setHeaders(headers);
       return this;
     }

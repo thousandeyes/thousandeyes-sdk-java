@@ -20,7 +20,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.thousandeyes.sdk.connectors.model.OpenTelemetryMetricV1OperationLinks;
+import com.thousandeyes.sdk.connectors.model.SelfLinks;
 import com.thousandeyes.sdk.connectors.model.SplunkHecConnectorType;
 import com.thousandeyes.sdk.connectors.model.SplunkHecTokenAuthentication;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
@@ -52,7 +52,7 @@ public class SplunkHecConnector {
   private Long lastModifiedDate;
 
   public static final String JSON_PROPERTY_LINKS = "_links";
-  private OpenTelemetryMetricV1OperationLinks links;
+  private SelfLinks links;
 
   public static final String JSON_PROPERTY_TYPE = "type";
   private SplunkHecConnectorType type;
@@ -108,7 +108,7 @@ public class SplunkHecConnector {
 
 
 
-  public SplunkHecConnector links(OpenTelemetryMetricV1OperationLinks links) {
+  public SplunkHecConnector links(SelfLinks links) {
     this.links = links;
     return this;
   }
@@ -121,14 +121,14 @@ public class SplunkHecConnector {
   @JsonProperty(JSON_PROPERTY_LINKS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public OpenTelemetryMetricV1OperationLinks getLinks() {
+  public SelfLinks getLinks() {
     return links;
   }
 
 
   @JsonProperty(JSON_PROPERTY_LINKS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLinks(OpenTelemetryMetricV1OperationLinks links) {
+  public void setLinks(SelfLinks links) {
     this.links = links;
   }
 
@@ -386,7 +386,7 @@ public class SplunkHecConnector {
       this.instance.lastModifiedDate = lastModifiedDate;
       return this;
     }
-    public SplunkHecConnector.ModelBuilder links(OpenTelemetryMetricV1OperationLinks links) {
+    public SplunkHecConnector.ModelBuilder links(SelfLinks links) {
       this.instance.setLinks(links);
       return this;
     }

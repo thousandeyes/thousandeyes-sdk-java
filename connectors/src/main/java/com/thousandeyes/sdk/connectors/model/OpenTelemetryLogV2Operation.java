@@ -22,9 +22,9 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryLogV2Input;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryLogV2Processors;
-import com.thousandeyes.sdk.connectors.model.OpenTelemetryMetricV1OperationLinks;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryOperationType;
 import com.thousandeyes.sdk.connectors.model.OperationStatus;
+import com.thousandeyes.sdk.connectors.model.SelfLinks;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -55,7 +55,7 @@ public class OpenTelemetryLogV2Operation {
   private Long lastModifiedDate;
 
   public static final String JSON_PROPERTY_LINKS = "_links";
-  private OpenTelemetryMetricV1OperationLinks links;
+  private SelfLinks links;
 
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
@@ -185,7 +185,7 @@ public class OpenTelemetryLogV2Operation {
 
 
 
-  public OpenTelemetryLogV2Operation links(OpenTelemetryMetricV1OperationLinks links) {
+  public OpenTelemetryLogV2Operation links(SelfLinks links) {
     this.links = links;
     return this;
   }
@@ -198,14 +198,14 @@ public class OpenTelemetryLogV2Operation {
   @JsonProperty(JSON_PROPERTY_LINKS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public OpenTelemetryMetricV1OperationLinks getLinks() {
+  public SelfLinks getLinks() {
     return links;
   }
 
 
   @JsonProperty(JSON_PROPERTY_LINKS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLinks(OpenTelemetryMetricV1OperationLinks links) {
+  public void setLinks(SelfLinks links) {
     this.links = links;
   }
 
@@ -480,7 +480,7 @@ public class OpenTelemetryLogV2Operation {
       this.instance.lastModifiedDate = lastModifiedDate;
       return this;
     }
-    public OpenTelemetryLogV2Operation.ModelBuilder links(OpenTelemetryMetricV1OperationLinks links) {
+    public OpenTelemetryLogV2Operation.ModelBuilder links(SelfLinks links) {
       this.instance.setLinks(links);
       return this;
     }

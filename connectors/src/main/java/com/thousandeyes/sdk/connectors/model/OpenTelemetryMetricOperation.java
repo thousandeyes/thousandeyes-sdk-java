@@ -24,12 +24,12 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryMetricV1Operation;
-import com.thousandeyes.sdk.connectors.model.OpenTelemetryMetricV1OperationLinks;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryMetricV2Input;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryMetricV2Operation;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryMetricV2Processors;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryOperationType;
 import com.thousandeyes.sdk.connectors.model.OperationStatus;
+import com.thousandeyes.sdk.connectors.model.SelfLinks;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import tools.jackson.core.type.TypeReference;
