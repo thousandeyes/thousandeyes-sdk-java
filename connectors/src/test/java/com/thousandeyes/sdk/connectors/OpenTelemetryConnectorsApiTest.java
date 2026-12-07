@@ -109,9 +109,9 @@ public class OpenTelemetryConnectorsApiTest {
                   "type" : "opentelemetry",
                   "target" : "https://collector.example.com/v1/metrics",
                   "authentication" : {
-                    "password" : "*****",
+                    "password" : "abc123",
                     "type" : "basic",
-                    "username" : "export-user"
+                    "username" : "user1"
                   }
                 }
                                  """;
@@ -145,9 +145,9 @@ public class OpenTelemetryConnectorsApiTest {
                   "type" : "opentelemetry",
                   "target" : "https://collector.example.com/v1/metrics",
                   "authentication" : {
-                    "password" : "*****",
+                    "password" : "abc123",
                     "type" : "basic",
-                    "username" : "export-user"
+                    "username" : "user1"
                   }
                 }
                                   """;
@@ -243,9 +243,9 @@ public class OpenTelemetryConnectorsApiTest {
                   "type" : "opentelemetry",
                   "target" : "https://collector.example.com/v1/metrics",
                   "authentication" : {
-                    "password" : "*****",
+                    "password" : "abc123",
                     "type" : "basic",
-                    "username" : "export-user"
+                    "username" : "user1"
                   }
                 }
                                   """;
@@ -475,9 +475,9 @@ public class OpenTelemetryConnectorsApiTest {
                   "type" : "opentelemetry",
                   "target" : "https://collector.example.com/v1/metrics",
                   "authentication" : {
-                    "password" : "*****",
+                    "password" : "abc123",
                     "type" : "basic",
-                    "username" : "export-user"
+                    "username" : "user1"
                   }
                 }
                                  """;
@@ -511,9 +511,9 @@ public class OpenTelemetryConnectorsApiTest {
                   "type" : "opentelemetry",
                   "target" : "https://collector.example.com/v1/metrics",
                   "authentication" : {
-                    "password" : "*****",
+                    "password" : "abc123",
                     "type" : "basic",
-                    "username" : "export-user"
+                    "username" : "user1"
                   }
                 }
                                   """;

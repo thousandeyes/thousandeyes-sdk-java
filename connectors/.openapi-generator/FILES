@@ -39,8 +39,6 @@ src/main/java/com/thousandeyes/sdk/connectors/model/Header.java
 src/main/java/com/thousandeyes/sdk/connectors/model/Link.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OauthClientCredentialsAuthentication.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OauthCodeAuthentication.java
-src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryBasicAuthentication.java
-src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryBearerTokenAuthentication.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryConnector.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryConnectorAuthentication.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryConnectorHeader.java
@@ -69,7 +67,6 @@ src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryMetricV2MetricE
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryMetricV2Operation.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryMetricV2Processors.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryMetricV2Source.java
-src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryOauthClientCredentialsAuthentication.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryOperation.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryOperationType.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryOperations.java

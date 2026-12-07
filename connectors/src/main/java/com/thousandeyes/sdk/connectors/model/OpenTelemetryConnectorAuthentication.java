@@ -23,10 +23,10 @@ import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.thousandeyes.sdk.connectors.model.OpenTelemetryBasicAuthentication;
-import com.thousandeyes.sdk.connectors.model.OpenTelemetryBearerTokenAuthentication;
-import com.thousandeyes.sdk.connectors.model.OpenTelemetryOauthClientCredentialsAuthentication;
-import java.net.URI;
+import com.thousandeyes.sdk.connectors.model.AuthenticationType;
+import com.thousandeyes.sdk.connectors.model.BasicAuthentication;
+import com.thousandeyes.sdk.connectors.model.BearerTokenAuthentication;
+import com.thousandeyes.sdk.connectors.model.OauthClientCredentialsAuthentication;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import tools.jackson.core.type.TypeReference;
@@ -91,15 +91,15 @@ public class OpenTelemetryConnectorAuthentication extends AbstractOpenApiSchema 
             String discriminatorValue = tree.path("type").asString(null);
             switch (discriminatorValue) {
                 case "basic":
-                    deserialized = ctxt.readTreeAsValue(tree, OpenTelemetryBasicAuthentication.class);
+                    deserialized = ctxt.readTreeAsValue(tree, BasicAuthentication.class);
                     newOpenTelemetryConnectorAuthentication.setActualInstance(deserialized);
                     return newOpenTelemetryConnectorAuthentication;
                 case "bearer-token":
-                    deserialized = ctxt.readTreeAsValue(tree, OpenTelemetryBearerTokenAuthentication.class);
+                    deserialized = ctxt.readTreeAsValue(tree, BearerTokenAuthentication.class);
                     newOpenTelemetryConnectorAuthentication.setActualInstance(deserialized);
                     return newOpenTelemetryConnectorAuthentication;
                 case "oauth-client-credentials":
-                    deserialized = ctxt.readTreeAsValue(tree, OpenTelemetryOauthClientCredentialsAuthentication.class);
+                    deserialized = ctxt.readTreeAsValue(tree, OauthClientCredentialsAuthentication.class);
                     newOpenTelemetryConnectorAuthentication.setActualInstance(deserialized);
                     return newOpenTelemetryConnectorAuthentication;
                 default:
@@ -109,82 +109,82 @@ public class OpenTelemetryConnectorAuthentication extends AbstractOpenApiSchema 
             boolean typeCoercion = ctxt.isEnabled(MapperFeature.ALLOW_COERCION_OF_SCALARS);
             int match = 0;
             JsonToken token = tree.asToken();
-            // deserialize OpenTelemetryBasicAuthentication
+            // deserialize BasicAuthentication
             try {
                 boolean attemptParsing = true;
                 // ensure that we respect type coercion as set on the client ObjectMapper
-                if (OpenTelemetryBasicAuthentication.class.equals(Integer.class) || OpenTelemetryBasicAuthentication.class.equals(Long.class) || OpenTelemetryBasicAuthentication.class.equals(Float.class) || OpenTelemetryBasicAuthentication.class.equals(Double.class) || OpenTelemetryBasicAuthentication.class.equals(Boolean.class) || OpenTelemetryBasicAuthentication.class.equals(String.class)) {
+                if (BasicAuthentication.class.equals(Integer.class) || BasicAuthentication.class.equals(Long.class) || BasicAuthentication.class.equals(Float.class) || BasicAuthentication.class.equals(Double.class) || BasicAuthentication.class.equals(Boolean.class) || BasicAuthentication.class.equals(String.class)) {
                     attemptParsing = typeCoercion;
                     if (!attemptParsing) {
-                        attemptParsing |= ((OpenTelemetryBasicAuthentication.class.equals(Integer.class) || OpenTelemetryBasicAuthentication.class.equals(Long.class)) && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |= ((OpenTelemetryBasicAuthentication.class.equals(Float.class) || OpenTelemetryBasicAuthentication.class.equals(Double.class)) && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |= (OpenTelemetryBasicAuthentication.class.equals(Boolean.class) && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |= (OpenTelemetryBasicAuthentication.class.equals(String.class) && token == JsonToken.VALUE_STRING);
+                        attemptParsing |= ((BasicAuthentication.class.equals(Integer.class) || BasicAuthentication.class.equals(Long.class)) && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |= ((BasicAuthentication.class.equals(Float.class) || BasicAuthentication.class.equals(Double.class)) && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |= (BasicAuthentication.class.equals(Boolean.class) && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |= (BasicAuthentication.class.equals(String.class) && token == JsonToken.VALUE_STRING);
                     }
                 }
                 if (attemptParsing) {
-                    deserialized = ctxt.readTreeAsValue(tree, OpenTelemetryBasicAuthentication.class);
+                    deserialized = ctxt.readTreeAsValue(tree, BasicAuthentication.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
                     match++;
-                    log.log(Level.FINER, "Input data matches schema 'OpenTelemetryBasicAuthentication'");
+                    log.log(Level.FINER, "Input data matches schema 'BasicAuthentication'");
                 }
             } catch (Exception e) {
                 // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'OpenTelemetryBasicAuthentication'", e);
+                log.log(Level.FINER, "Input data does not match schema 'BasicAuthentication'", e);
             }
 
-            // deserialize OpenTelemetryBearerTokenAuthentication
+            // deserialize BearerTokenAuthentication
             try {
                 boolean attemptParsing = true;
                 // ensure that we respect type coercion as set on the client ObjectMapper
-                if (OpenTelemetryBearerTokenAuthentication.class.equals(Integer.class) || OpenTelemetryBearerTokenAuthentication.class.equals(Long.class) || OpenTelemetryBearerTokenAuthentication.class.equals(Float.class) || OpenTelemetryBearerTokenAuthentication.class.equals(Double.class) || OpenTelemetryBearerTokenAuthentication.class.equals(Boolean.class) || OpenTelemetryBearerTokenAuthentication.class.equals(String.class)) {
+                if (BearerTokenAuthentication.class.equals(Integer.class) || BearerTokenAuthentication.class.equals(Long.class) || BearerTokenAuthentication.class.equals(Float.class) || BearerTokenAuthentication.class.equals(Double.class) || BearerTokenAuthentication.class.equals(Boolean.class) || BearerTokenAuthentication.class.equals(String.class)) {
                     attemptParsing = typeCoercion;
                     if (!attemptParsing) {
-                        attemptParsing |= ((OpenTelemetryBearerTokenAuthentication.class.equals(Integer.class) || OpenTelemetryBearerTokenAuthentication.class.equals(Long.class)) && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |= ((OpenTelemetryBearerTokenAuthentication.class.equals(Float.class) || OpenTelemetryBearerTokenAuthentication.class.equals(Double.class)) && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |= (OpenTelemetryBearerTokenAuthentication.class.equals(Boolean.class) && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |= (OpenTelemetryBearerTokenAuthentication.class.equals(String.class) && token == JsonToken.VALUE_STRING);
+                        attemptParsing |= ((BearerTokenAuthentication.class.equals(Integer.class) || BearerTokenAuthentication.class.equals(Long.class)) && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |= ((BearerTokenAuthentication.class.equals(Float.class) || BearerTokenAuthentication.class.equals(Double.class)) && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |= (BearerTokenAuthentication.class.equals(Boolean.class) && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |= (BearerTokenAuthentication.class.equals(String.class) && token == JsonToken.VALUE_STRING);
                     }
                 }
                 if (attemptParsing) {
-                    deserialized = ctxt.readTreeAsValue(tree, OpenTelemetryBearerTokenAuthentication.class);
+                    deserialized = ctxt.readTreeAsValue(tree, BearerTokenAuthentication.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
                     match++;
-                    log.log(Level.FINER, "Input data matches schema 'OpenTelemetryBearerTokenAuthentication'");
+                    log.log(Level.FINER, "Input data matches schema 'BearerTokenAuthentication'");
                 }
             } catch (Exception e) {
                 // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'OpenTelemetryBearerTokenAuthentication'", e);
+                log.log(Level.FINER, "Input data does not match schema 'BearerTokenAuthentication'", e);
             }
 
-            // deserialize OpenTelemetryOauthClientCredentialsAuthentication
+            // deserialize OauthClientCredentialsAuthentication
             try {
                 boolean attemptParsing = true;
                 // ensure that we respect type coercion as set on the client ObjectMapper
-                if (OpenTelemetryOauthClientCredentialsAuthentication.class.equals(Integer.class) || OpenTelemetryOauthClientCredentialsAuthentication.class.equals(Long.class) || OpenTelemetryOauthClientCredentialsAuthentication.class.equals(Float.class) || OpenTelemetryOauthClientCredentialsAuthentication.class.equals(Double.class) || OpenTelemetryOauthClientCredentialsAuthentication.class.equals(Boolean.class) || OpenTelemetryOauthClientCredentialsAuthentication.class.equals(String.class)) {
+                if (OauthClientCredentialsAuthentication.class.equals(Integer.class) || OauthClientCredentialsAuthentication.class.equals(Long.class) || OauthClientCredentialsAuthentication.class.equals(Float.class) || OauthClientCredentialsAuthentication.class.equals(Double.class) || OauthClientCredentialsAuthentication.class.equals(Boolean.class) || OauthClientCredentialsAuthentication.class.equals(String.class)) {
                     attemptParsing = typeCoercion;
                     if (!attemptParsing) {
-                        attemptParsing |= ((OpenTelemetryOauthClientCredentialsAuthentication.class.equals(Integer.class) || OpenTelemetryOauthClientCredentialsAuthentication.class.equals(Long.class)) && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |= ((OpenTelemetryOauthClientCredentialsAuthentication.class.equals(Float.class) || OpenTelemetryOauthClientCredentialsAuthentication.class.equals(Double.class)) && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |= (OpenTelemetryOauthClientCredentialsAuthentication.class.equals(Boolean.class) && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |= (OpenTelemetryOauthClientCredentialsAuthentication.class.equals(String.class) && token == JsonToken.VALUE_STRING);
+                        attemptParsing |= ((OauthClientCredentialsAuthentication.class.equals(Integer.class) || OauthClientCredentialsAuthentication.class.equals(Long.class)) && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |= ((OauthClientCredentialsAuthentication.class.equals(Float.class) || OauthClientCredentialsAuthentication.class.equals(Double.class)) && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |= (OauthClientCredentialsAuthentication.class.equals(Boolean.class) && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |= (OauthClientCredentialsAuthentication.class.equals(String.class) && token == JsonToken.VALUE_STRING);
                     }
                 }
                 if (attemptParsing) {
-                    deserialized = ctxt.readTreeAsValue(tree, OpenTelemetryOauthClientCredentialsAuthentication.class);
+                    deserialized = ctxt.readTreeAsValue(tree, OauthClientCredentialsAuthentication.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
                     match++;
-                    log.log(Level.FINER, "Input data matches schema 'OpenTelemetryOauthClientCredentialsAuthentication'");
+                    log.log(Level.FINER, "Input data matches schema 'OauthClientCredentialsAuthentication'");
                 }
             } catch (Exception e) {
                 // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'OpenTelemetryOauthClientCredentialsAuthentication'", e);
+                log.log(Level.FINER, "Input data does not match schema 'OauthClientCredentialsAuthentication'", e);
             }
 
             if (match == 1) {
@@ -211,31 +211,31 @@ public class OpenTelemetryConnectorAuthentication extends AbstractOpenApiSchema 
         super("oneOf", Boolean.FALSE);
     }
 
-    public OpenTelemetryConnectorAuthentication(OpenTelemetryBasicAuthentication o) {
+    public OpenTelemetryConnectorAuthentication(BasicAuthentication o) {
         super("oneOf", Boolean.FALSE);
         setActualInstance(o);
     }
 
-    public OpenTelemetryConnectorAuthentication(OpenTelemetryBearerTokenAuthentication o) {
+    public OpenTelemetryConnectorAuthentication(BearerTokenAuthentication o) {
         super("oneOf", Boolean.FALSE);
         setActualInstance(o);
     }
 
-    public OpenTelemetryConnectorAuthentication(OpenTelemetryOauthClientCredentialsAuthentication o) {
+    public OpenTelemetryConnectorAuthentication(OauthClientCredentialsAuthentication o) {
         super("oneOf", Boolean.FALSE);
         setActualInstance(o);
     }
 
     static {
-        schemas.put("OpenTelemetryBasicAuthentication", OpenTelemetryBasicAuthentication.class);
-        schemas.put("OpenTelemetryBearerTokenAuthentication", OpenTelemetryBearerTokenAuthentication.class);
-        schemas.put("OpenTelemetryOauthClientCredentialsAuthentication", OpenTelemetryOauthClientCredentialsAuthentication.class);
+        schemas.put("BasicAuthentication", BasicAuthentication.class);
+        schemas.put("BearerTokenAuthentication", BearerTokenAuthentication.class);
+        schemas.put("OauthClientCredentialsAuthentication", OauthClientCredentialsAuthentication.class);
         JSON.registerDescendants(OpenTelemetryConnectorAuthentication.class, Collections.unmodifiableMap(schemas));
         // Initialize and register the discriminator mappings.
         Map<String, Class<?>> mappings = new HashMap<String, Class<?>>();
-        mappings.put("basic", OpenTelemetryBasicAuthentication.class);
-        mappings.put("bearer-token", OpenTelemetryBearerTokenAuthentication.class);
-        mappings.put("oauth-client-credentials", OpenTelemetryOauthClientCredentialsAuthentication.class);
+        mappings.put("basic", BasicAuthentication.class);
+        mappings.put("bearer-token", BearerTokenAuthentication.class);
+        mappings.put("oauth-client-credentials", OauthClientCredentialsAuthentication.class);
         mappings.put("OpenTelemetryConnectorAuthentication", OpenTelemetryConnectorAuthentication.class);
         JSON.registerDiscriminator(OpenTelemetryConnectorAuthentication.class, "type", mappings);
     }
@@ -248,36 +248,36 @@ public class OpenTelemetryConnectorAuthentication extends AbstractOpenApiSchema 
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * OpenTelemetryBasicAuthentication, OpenTelemetryBearerTokenAuthentication, OpenTelemetryOauthClientCredentialsAuthentication
+     * BasicAuthentication, BearerTokenAuthentication, OauthClientCredentialsAuthentication
      *
      * It could be an instance of the 'oneOf' schemas.
      * The oneOf child schemas may themselves be a composed schema (allOf, anyOf, oneOf).
      */
     @Override
     public void setActualInstance(Object instance) {
-        if (JSON.isInstanceOf(OpenTelemetryBasicAuthentication.class, instance, new HashSet<Class<?>>())) {
+        if (JSON.isInstanceOf(BasicAuthentication.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (JSON.isInstanceOf(OpenTelemetryBearerTokenAuthentication.class, instance, new HashSet<Class<?>>())) {
+        if (JSON.isInstanceOf(BearerTokenAuthentication.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (JSON.isInstanceOf(OpenTelemetryOauthClientCredentialsAuthentication.class, instance, new HashSet<Class<?>>())) {
+        if (JSON.isInstanceOf(OauthClientCredentialsAuthentication.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be OpenTelemetryBasicAuthentication, OpenTelemetryBearerTokenAuthentication, OpenTelemetryOauthClientCredentialsAuthentication");
+        throw new RuntimeException("Invalid instance type. Must be BasicAuthentication, BearerTokenAuthentication, OauthClientCredentialsAuthentication");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * OpenTelemetryBasicAuthentication, OpenTelemetryBearerTokenAuthentication, OpenTelemetryOauthClientCredentialsAuthentication
+     * BasicAuthentication, BearerTokenAuthentication, OauthClientCredentialsAuthentication
      *
-     * @return The actual instance (OpenTelemetryBasicAuthentication, OpenTelemetryBearerTokenAuthentication, OpenTelemetryOauthClientCredentialsAuthentication)
+     * @return The actual instance (BasicAuthentication, BearerTokenAuthentication, OauthClientCredentialsAuthentication)
      */
     @Override
     public Object getActualInstance() {
@@ -285,36 +285,36 @@ public class OpenTelemetryConnectorAuthentication extends AbstractOpenApiSchema 
     }
 
     /**
-     * Get the actual instance of `OpenTelemetryBasicAuthentication`. If the actual instance is not `OpenTelemetryBasicAuthentication`,
+     * Get the actual instance of `BasicAuthentication`. If the actual instance is not `BasicAuthentication`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `OpenTelemetryBasicAuthentication`
-     * @throws ClassCastException if the instance is not `OpenTelemetryBasicAuthentication`
+     * @return The actual instance of `BasicAuthentication`
+     * @throws ClassCastException if the instance is not `BasicAuthentication`
      */
-    public OpenTelemetryBasicAuthentication getOpenTelemetryBasicAuthentication() throws ClassCastException {
-        return (OpenTelemetryBasicAuthentication)super.getActualInstance();
+    public BasicAuthentication getBasicAuthentication() throws ClassCastException {
+        return (BasicAuthentication)super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `OpenTelemetryBearerTokenAuthentication`. If the actual instance is not `OpenTelemetryBearerTokenAuthentication`,
+     * Get the actual instance of `BearerTokenAuthentication`. If the actual instance is not `BearerTokenAuthentication`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `OpenTelemetryBearerTokenAuthentication`
-     * @throws ClassCastException if the instance is not `OpenTelemetryBearerTokenAuthentication`
+     * @return The actual instance of `BearerTokenAuthentication`
+     * @throws ClassCastException if the instance is not `BearerTokenAuthentication`
      */
-    public OpenTelemetryBearerTokenAuthentication getOpenTelemetryBearerTokenAuthentication() throws ClassCastException {
-        return (OpenTelemetryBearerTokenAuthentication)super.getActualInstance();
+    public BearerTokenAuthentication getBearerTokenAuthentication() throws ClassCastException {
+        return (BearerTokenAuthentication)super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `OpenTelemetryOauthClientCredentialsAuthentication`. If the actual instance is not `OpenTelemetryOauthClientCredentialsAuthentication`,
+     * Get the actual instance of `OauthClientCredentialsAuthentication`. If the actual instance is not `OauthClientCredentialsAuthentication`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `OpenTelemetryOauthClientCredentialsAuthentication`
-     * @throws ClassCastException if the instance is not `OpenTelemetryOauthClientCredentialsAuthentication`
+     * @return The actual instance of `OauthClientCredentialsAuthentication`
+     * @throws ClassCastException if the instance is not `OauthClientCredentialsAuthentication`
      */
-    public OpenTelemetryOauthClientCredentialsAuthentication getOpenTelemetryOauthClientCredentialsAuthentication() throws ClassCastException {
-        return (OpenTelemetryOauthClientCredentialsAuthentication)super.getActualInstance();
+    public OauthClientCredentialsAuthentication getOauthClientCredentialsAuthentication() throws ClassCastException {
+        return (OauthClientCredentialsAuthentication)super.getActualInstance();
     }
 
 
