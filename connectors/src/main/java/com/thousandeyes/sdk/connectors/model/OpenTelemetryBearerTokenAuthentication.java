@@ -33,7 +33,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 @jakarta.annotation.Generated(value = "com.thousandeyes.api.codegen.ThousandeyesJavaGenerator")
 public class OpenTelemetryBearerTokenAuthentication {
   /**
-   * Configured authentication method.
+   * The authentication method.
    */
   public enum TypeEnum {
     BEARER_TOKEN("bearer-token"),
@@ -82,7 +82,7 @@ public class OpenTelemetryBearerTokenAuthentication {
   }
 
    /**
-   * Configured authentication method.
+   * The authentication method.
    * @return type
   **/
   @jakarta.annotation.Nonnull
@@ -107,7 +107,7 @@ public class OpenTelemetryBearerTokenAuthentication {
   }
 
    /**
-   * Bearer token; returned masked. On same-type update, ***** retains the stored secret.
+   * The bearer token. Returned as *****. Use ***** to retain the current token when updating.
    * @return token
   **/
   @jakarta.annotation.Nonnull

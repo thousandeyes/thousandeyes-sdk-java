@@ -25,7 +25,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
 /**
- * Existing filter capabilities for this signal/version. Omitted/null children and lists impose no corresponding restriction. Metric exclusions are supported only for metric Operations.
+ * Filters for the selected signal and data model version.
  */
 @JsonPropertyOrder({
   OpenTelemetryLogV2Filter.JSON_PROPERTY_ATTRIBUTES_FILTER

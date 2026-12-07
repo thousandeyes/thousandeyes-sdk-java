@@ -27,7 +27,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
 /**
- * Within this test domain, explicit IDs and tests matching any supplied tag are combined and deduplicated. Empty selections select no tests. Omitted/null lists are empty on create and replacement PUT.
+ * Selects tests by ID or by any matching tag. Empty selections match no tests.
  */
 @JsonPropertyOrder({
   OpenTelemetryTestSelectors.JSON_PROPERTY_TEST_IDS,

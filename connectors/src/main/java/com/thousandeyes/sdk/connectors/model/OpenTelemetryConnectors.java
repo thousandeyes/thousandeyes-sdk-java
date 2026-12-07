@@ -29,7 +29,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
 /**
- * OTLP Connectors in the selected account group.
+ * A list of OpenTelemetry connectors.
  */
 @JsonPropertyOrder({
   OpenTelemetryConnectors.JSON_PROPERTY_ITEMS,

@@ -27,7 +27,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
 /**
- * Splunk HEC destination for an independent OpenTelemetry Operation. At most one Operation may be associated. Existing public Connector replacement, validation and masked-token update semantics apply. Deletion removes only this Connector and the association, leaving the Operation intact.
+ * A Splunk HEC connector. Supports at most one assigned operation.
  */
 @JsonPropertyOrder({
   SplunkHecConnector.JSON_PROPERTY_ID,
@@ -79,7 +79,7 @@ public class SplunkHecConnector {
   }
 
    /**
-   * Server-assigned resource ID. Input values are ignored.
+   * The unique ID of the resource.
    * @return id
   **/
   @jakarta.annotation.Nullable
@@ -94,7 +94,7 @@ public class SplunkHecConnector {
 
 
    /**
-   * Last modification time as a Unix timestamp in milliseconds.
+   * The date when the resource was last modified (Unix timestamp in milliseconds).
    * @return lastModifiedDate
   **/
   @jakarta.annotation.Nullable
@@ -189,7 +189,7 @@ public class SplunkHecConnector {
   }
 
    /**
-   * Final HTTPS HEC ingestion endpoint, subject to existing Connector URL validation.
+   * The HTTPS HEC ingestion URL.
    * @return target
   **/
   @jakarta.annotation.Nonnull
@@ -239,7 +239,7 @@ public class SplunkHecConnector {
   }
 
    /**
-   * Optional source override. Effective default when omitted on create is ThousandEyesOTel.
+   * The event source. Defaults to ThousandEyesOTel.
    * @return source
   **/
   @jakarta.annotation.Nullable
@@ -264,7 +264,7 @@ public class SplunkHecConnector {
   }
 
    /**
-   * Optional source type override. Effective default when omitted on create is ThousandEyesOTel.
+   * The event source type. Defaults to ThousandEyesOTel.
    * @return sourceType
   **/
   @jakarta.annotation.Nullable
@@ -289,7 +289,7 @@ public class SplunkHecConnector {
   }
 
    /**
-   * Optional index override. Omission on create supplies no explicit index override.
+   * The destination index.
    * @return index
   **/
   @jakarta.annotation.Nullable

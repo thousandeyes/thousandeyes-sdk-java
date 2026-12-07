@@ -22,7 +22,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 /**
- * Enabled source. Values are specific to this signal and data model version.
+ * The data sources available for this signal and data model version.
  */
 public enum OpenTelemetryMetricV1Source {
 

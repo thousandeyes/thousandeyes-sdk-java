@@ -32,7 +32,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
 /**
- * OTLP destination. May exist without an Operation and may be associated with at most one Operation. PUT follows existing public Connector replacement, validation and masked-secret rules. With unchanged authentication type, exact ***** masks retain corresponding stored secrets; literal values replace them. Omission does not universally preserve credentials, and changing methods does not carry secrets across methods. Deletion removes this Connector and its association, leaving the Operation and its enabled intent intact.
+ * An OpenTelemetry connector. Supports at most one assigned operation.
  */
 @JsonPropertyOrder({
   OpenTelemetryConnector.JSON_PROPERTY_ID,
@@ -80,7 +80,7 @@ public class OpenTelemetryConnector {
   }
 
    /**
-   * Server-assigned resource ID. Input values are ignored.
+   * The unique ID of the resource.
    * @return id
   **/
   @jakarta.annotation.Nullable
@@ -95,7 +95,7 @@ public class OpenTelemetryConnector {
 
 
    /**
-   * Last modification time as a Unix timestamp in milliseconds.
+   * The date when the resource was last modified (Unix timestamp in milliseconds).
    * @return lastModifiedDate
   **/
   @jakarta.annotation.Nullable
@@ -190,7 +190,7 @@ public class OpenTelemetryConnector {
   }
 
    /**
-   * HTTP: exact final HTTPS ingestion URL, including any required path; signal-specific paths are not appended. gRPC: HTTPS host and optional port with no path. Existing URL validation also applies.
+   * The HTTPS ingestion URL. HTTP uses the complete URL without appending a path. gRPC requires a host and optional port, with no path.
    * @return target
   **/
   @jakarta.annotation.Nonnull
@@ -273,7 +273,7 @@ public class OpenTelemetryConnector {
   }
 
    /**
-   * Optional custom headers. Represent repeated names as separate entries. Current release limitation: only the last value per case-insensitive name is forwarded. Custom Authorization takes precedence over configured authentication. Header values are masked on read.
+   * Custom headers. Repeated names use separate entries; currently only the last value per case-insensitive name is sent.
    * @return headers
   **/
   @jakarta.annotation.Nullable

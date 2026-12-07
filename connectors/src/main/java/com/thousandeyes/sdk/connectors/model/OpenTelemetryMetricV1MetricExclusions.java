@@ -28,7 +28,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
 /**
- * Metric names excluded from export, using this data model&#39;s generated catalog. Omitted/null/[] means no exclusions.
+ * Metric names to exclude. An empty list excludes no metrics.
  */
 @JsonPropertyOrder({
   OpenTelemetryMetricV1MetricExclusions.JSON_PROPERTY_EXCLUDE

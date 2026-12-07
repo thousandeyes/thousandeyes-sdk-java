@@ -22,7 +22,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 /**
- * Connector resource type.
+ * The connector type.
  */
 public enum SplunkHecConnectorType {
 

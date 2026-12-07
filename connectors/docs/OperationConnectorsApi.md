@@ -17,7 +17,7 @@ All URIs are relative to *https://api.thousandeyes.com/v7*
 
 Retrieve connectors assigned to an operation
 
-Returns a list of connectors assigned to a specific operation. For type opentelemetry, returns zero or one Connector ID. Requires IntegrationsRead.
+Returns a list of connectors assigned to a specific operation.
 
 ### Example
 
@@ -34,7 +34,7 @@ public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.setBasePath("https://api.thousandeyes.com/v7");
-
+        
         // Configure HTTP bearer authorization: BearerAuth
         HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
         BearerAuth.setBearerToken("BEARER TOKEN");
@@ -98,7 +98,7 @@ public class Example {
 
 Retrieve connectors assigned to an operation
 
-Returns a list of connectors assigned to a specific operation. For type opentelemetry, returns zero or one Connector ID. Requires IntegrationsRead.
+Returns a list of connectors assigned to a specific operation.
 
 ### Example
 
@@ -116,7 +116,7 @@ public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.setBasePath("https://api.thousandeyes.com/v7");
-
+        
         // Configure HTTP bearer authorization: BearerAuth
         HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
         BearerAuth.setBearerToken("BEARER TOKEN");
@@ -195,7 +195,7 @@ ApiResponse<[**Assignments**](Assignments.md)>
 
 Assign connectors to an operation
 
-Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed. For type opentelemetry, [connectorId] replaces the zero-or-one assignment and [] unassigns. Operations and Connectors may exist independently. Enabled intent is unchanged. Reject busy/incompatible/account-mismatched Connectors with 400 instead of moving them from another Operation. Customers cannot assign, replace or unassign a Connector on a partner-managed Operation (403), even with IntegrationsUpdate.
+Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed.
 
 ### Example
 
@@ -212,7 +212,7 @@ public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.setBasePath("https://api.thousandeyes.com/v7");
-
+        
         // Configure HTTP bearer authorization: BearerAuth
         HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
         BearerAuth.setBearerToken("BEARER TOKEN");
@@ -280,7 +280,7 @@ public class Example {
 
 Assign connectors to an operation
 
-Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed. For type opentelemetry, [connectorId] replaces the zero-or-one assignment and [] unassigns. Operations and Connectors may exist independently. Enabled intent is unchanged. Reject busy/incompatible/account-mismatched Connectors with 400 instead of moving them from another Operation. Customers cannot assign, replace or unassign a Connector on a partner-managed Operation (403), even with IntegrationsUpdate.
+Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed.
 
 ### Example
 
@@ -298,7 +298,7 @@ public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.setBasePath("https://api.thousandeyes.com/v7");
-
+        
         // Configure HTTP bearer authorization: BearerAuth
         HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
         BearerAuth.setBearerToken("BEARER TOKEN");
@@ -374,3 +374,5 @@ ApiResponse<[**Assignments**](Assignments.md)>
 | **requestBody** | [**List&lt;String&gt;**](String.md) | List of connector IDs to assign to the operation. | |
 | **confirmDisabledObjects** | **Boolean** | Confirmation to disable affected objects (for example, tests) for credential-vault operations. | [optional] [default to false] |
 | **aid** | **String** | A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. | [optional] |
+
+

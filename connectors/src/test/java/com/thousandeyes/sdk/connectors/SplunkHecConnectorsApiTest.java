@@ -76,7 +76,7 @@ public class SplunkHecConnectorsApiTest {
     /**
      * Create Splunk HEC Connector
      * <p>
-     * Creates an independent destination; assign it separately to an Operation. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+     * Creates a Splunk HEC connector.
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -172,7 +172,7 @@ public class SplunkHecConnectorsApiTest {
     /**
      * Delete Splunk HEC Connector
      * <p>
-     * Deletes this Connector and its association, leaving the Operation and its enabled intent intact. A surviving unassociated Operation does not deliver data. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+     * Deletes the Splunk HEC connector specified by ID. The associated operation is retained.
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -202,7 +202,7 @@ public class SplunkHecConnectorsApiTest {
     /**
      * Retrieve Splunk HEC Connector
      * <p>
-     * Returns the Connector with configured secrets/header values masked as *****. Requires IntegrationsRead; account-group and source access checks also apply.
+     * Returns the Splunk HEC connector specified by ID.
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -266,7 +266,7 @@ public class SplunkHecConnectorsApiTest {
     /**
      * List Splunk HEC Connectors
      * <p>
-     * Lists Connectors in the selected account group, including unassociated resources. Requires IntegrationsRead; account-group and source access checks also apply.
+     * Returns a list of Splunk HEC connectors.
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -316,7 +316,7 @@ public class SplunkHecConnectorsApiTest {
     /**
      * List assigned Operation IDs
      * <p>
-     * Returns zero or one assigned Operation ID. Requires IntegrationsRead; account-group and source access checks also apply.
+     * Returns the IDs of operations assigned to the connector.
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -369,7 +369,7 @@ public class SplunkHecConnectorsApiTest {
     /**
      * Replace assigned Operation
      * <p>
-     * Replaces the zero-or-one assignment; [] unassigns. Operations and Connectors may exist independently. Reject an Operation already assigned elsewhere instead of moving it. Assignment changes preserve enabled intent. Customers cannot change associations on partner-managed Operations (403). Compatibility, account and busy-resource validation failures return 400. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+     * Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -432,7 +432,7 @@ public class SplunkHecConnectorsApiTest {
     /**
      * Update Splunk HEC Connector
      * <p>
-     * Updates the existing Connector using the public Connector replacement and masked-secret rules. With unchanged authentication type, exact ***** restores stored secret values; literals replace them. Missing original secrets cannot be restored. Do not rely on omitted credentials to retain stored values. Header mask restoration matches exact names and occurrences; ambiguous partial masking of repeated names is rejected. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+     * Updates the Splunk HEC connector specified by ID.
      *
      * @throws JacksonException if the deserialization fails
      */

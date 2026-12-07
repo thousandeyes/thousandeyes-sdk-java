@@ -27,7 +27,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
 /**
- * Endpoint-agent tags for local-network data. Empty selections select no agents.
+ * Selects endpoint agents by tag for local-network data.
  */
 @JsonPropertyOrder({
   OpenTelemetryEndpointAgentSelectors.JSON_PROPERTY_TAG_IDS

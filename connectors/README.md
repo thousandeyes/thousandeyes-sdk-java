@@ -108,7 +108,7 @@ public class CredentialVaultOperationsApiExample {
                 .build();
 
         CredentialVaultOperationsApi apiInstance = new CredentialVaultOperationsApi(defaultClient);
-        CredentialVaultOperation credentialVaultOperation = new CredentialVaultOperation(); // CredentialVaultOperation |
+        CredentialVaultOperation credentialVaultOperation = new CredentialVaultOperation(); // CredentialVaultOperation | 
         String aid = "1234"; // String | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         try {
             CredentialVaultOperationsApi.CreateCredentialVaultOperationRequest request = CredentialVaultOperationsApi.CreateCredentialVaultOperationRequest.builder()
@@ -259,3 +259,6 @@ It's recommended to create an instance of `ApiClient` per thread in a multithrea
 However, the instances of the api clients created from the `ApiClient` are thread-safe and can be re-used.
 
 ## Author
+
+
+

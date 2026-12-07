@@ -37,7 +37,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 @jakarta.annotation.Generated(value = "com.thousandeyes.api.codegen.ThousandeyesJavaGenerator")
 public class OpenTelemetryOauthClientCredentialsAuthentication {
   /**
-   * Configured authentication method.
+   * The authentication method.
    */
   public enum TypeEnum {
     OAUTH_CLIENT_CREDENTIALS("oauth-client-credentials"),
@@ -95,7 +95,7 @@ public class OpenTelemetryOauthClientCredentialsAuthentication {
   }
 
    /**
-   * Configured authentication method.
+   * The authentication method.
    * @return type
   **/
   @jakarta.annotation.Nonnull
@@ -145,7 +145,7 @@ public class OpenTelemetryOauthClientCredentialsAuthentication {
   }
 
    /**
-   * Client secret; returned masked. On same-type update, ***** retains the stored secret.
+   * The client secret. Returned as *****. Use ***** to retain the current secret when updating.
    * @return oauthClientSecret
   **/
   @jakarta.annotation.Nonnull
@@ -170,7 +170,7 @@ public class OpenTelemetryOauthClientCredentialsAuthentication {
   }
 
    /**
-   * OAuth token endpoint. Existing Connector URL validation accepts HTTP or HTTPS.
+   * The OAuth token URL. Supports HTTP and HTTPS.
    * @return oauthTokenUrl
   **/
   @jakarta.annotation.Nonnull
@@ -195,7 +195,7 @@ public class OpenTelemetryOauthClientCredentialsAuthentication {
   }
 
    /**
-   * Optional space-separated OAuth scopes.
+   * Space-separated OAuth scopes.
    * @return scope
   **/
   @jakarta.annotation.Nullable

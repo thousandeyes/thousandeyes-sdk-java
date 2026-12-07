@@ -29,7 +29,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
 /**
- * Splunk HEC Connectors in the selected account group.
+ * A list of Splunk HEC connectors.
  */
 @JsonPropertyOrder({
   SplunkHecConnectors.JSON_PROPERTY_ITEMS,

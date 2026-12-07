@@ -25,7 +25,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
 /**
- * Optional processing. Omitted/null settings and empty objects configure no corresponding filters, replacing any previous settings on PUT.
+ * Processing applied to exported telemetry.
  */
 @JsonPropertyOrder({
   OpenTelemetryLogV2Processors.JSON_PROPERTY_FILTER

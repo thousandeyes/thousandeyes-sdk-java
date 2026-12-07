@@ -107,7 +107,7 @@ public class SplunkHecTokenAuthentication {
   }
 
    /**
-   * HEC token; returned masked. On same-type update, ***** retains the stored token; a literal replaces it.
+   * The HEC token. Returned as *****. Use ***** to retain the current token when updating.
    * @return token
   **/
   @jakarta.annotation.Nonnull

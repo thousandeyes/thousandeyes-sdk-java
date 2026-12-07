@@ -23,7 +23,7 @@ All URIs are relative to *https://api.thousandeyes.com/v7*
 
 Create OpenTelemetry Operation
 
-Creates an independent Operation with a server-generated ID. Requires explicit nonempty input.sources; empty selectors are accepted. Unknown/read-only input properties are ignored recursively. Supports metric v1/v2 and log/trace v2. If a create response is lost or times out, reconcile using list/GET and compare candidate configuration before retrying. Existing name uniqueness and SDK mutation retries can produce an already-exists error after an earlier successful create. A matching name alone does not prove request identity; no idempotency/replay-key guarantee is provided. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Creates an OpenTelemetry operation.
 
 ### Example
 
@@ -89,7 +89,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Create OpenTelemetry Operation successfully. |  -  |
+| **201** | The created OpenTelemetry operation. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -102,7 +102,7 @@ public class Example {
 
 Create OpenTelemetry Operation
 
-Creates an independent Operation with a server-generated ID. Requires explicit nonempty input.sources; empty selectors are accepted. Unknown/read-only input properties are ignored recursively. Supports metric v1/v2 and log/trace v2. If a create response is lost or times out, reconcile using list/GET and compare candidate configuration before retrying. Existing name uniqueness and SDK mutation retries can produce an already-exists error after an earlier successful create. A matching name alone does not prove request identity; no idempotency/replay-key guarantee is provided. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Creates an OpenTelemetry operation.
 
 ### Example
 
@@ -171,7 +171,7 @@ ApiResponse<[**OpenTelemetryOperation**](OpenTelemetryOperation.md)>
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Create OpenTelemetry Operation successfully. |  -  |
+| **201** | The created OpenTelemetry operation. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -196,7 +196,7 @@ ApiResponse<[**OpenTelemetryOperation**](OpenTelemetryOperation.md)>
 
 Delete OpenTelemetry Operation
 
-Deletes the Operation and its association, leaving its Connector intact. Returns 204 on success and 404 when missing. Customer attempts on partner-managed Operations return 403. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Deletes the OpenTelemetry operation specified by ID. The associated connector is retained.
 
 ### Example
 
@@ -274,7 +274,7 @@ null (empty response body)
 
 Delete OpenTelemetry Operation
 
-Deletes the Operation and its association, leaving its Connector intact. Returns 204 on success and 404 when missing. Customer attempts on partner-managed Operations return 403. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Deletes the OpenTelemetry operation specified by ID. The associated connector is retained.
 
 ### Example
 
@@ -367,7 +367,7 @@ ApiResponse<Void>
 
 Retrieve OpenTelemetry Operation
 
-Returns the full Operation configuration and read-only state. Requires IntegrationsRead; account-group and source access checks also apply.
+Returns the OpenTelemetry operation specified by ID.
 
 ### Example
 
@@ -433,7 +433,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Retrieve OpenTelemetry Operation successfully. |  -  |
+| **200** | The requested OpenTelemetry operation. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -446,7 +446,7 @@ public class Example {
 
 Retrieve OpenTelemetry Operation
 
-Returns the full Operation configuration and read-only state. Requires IntegrationsRead; account-group and source access checks also apply.
+Returns the OpenTelemetry operation specified by ID.
 
 ### Example
 
@@ -515,7 +515,7 @@ ApiResponse<[**OpenTelemetryOperation**](OpenTelemetryOperation.md)>
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Retrieve OpenTelemetry Operation successfully. |  -  |
+| **200** | The requested OpenTelemetry operation. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -540,7 +540,7 @@ ApiResponse<[**OpenTelemetryOperation**](OpenTelemetryOperation.md)>
 
 List OpenTelemetry Operations
 
-Returns complete accessible Operations in the selected account group, including disabled and unassociated resources. The list is unpaginated. Requires IntegrationsRead; account-group and source access checks also apply.
+Returns all OpenTelemetry operations in the account group, including disabled and unassigned operations.
 
 ### Example
 
@@ -604,7 +604,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | List OpenTelemetry Operations successfully. |  -  |
+| **200** | A list of OpenTelemetry operations. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -617,7 +617,7 @@ public class Example {
 
 List OpenTelemetry Operations
 
-Returns complete accessible Operations in the selected account group, including disabled and unassociated resources. The list is unpaginated. Requires IntegrationsRead; account-group and source access checks also apply.
+Returns all OpenTelemetry operations in the account group, including disabled and unassigned operations.
 
 ### Example
 
@@ -684,7 +684,7 @@ ApiResponse<[**OpenTelemetryOperations**](OpenTelemetryOperations.md)>
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | List OpenTelemetry Operations successfully. |  -  |
+| **200** | A list of OpenTelemetry operations. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -708,7 +708,7 @@ ApiResponse<[**OpenTelemetryOperations**](OpenTelemetryOperations.md)>
 
 Replace OpenTelemetry Operation
 
-Replaces all writable configuration on an existing Operation using the same required fields and optional defaults as create. Omitted/null optional groups, siblings and lists reset to empty selections or no filtering; [] clears supported lists. signal/dataModelVersion are required and must match stored values, otherwise 400. Nonempty selectors for no selected source return 400. Unknown/read-only properties are ignored recursively. A missing Operation returns 404; PUT does not create one. Connector association is unchanged. lastModifiedDate is informational; there are no client ETag/If-Match preconditions. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Replaces the OpenTelemetry operation specified by ID. Omitted optional settings are reset.
 
 ### Example
 
@@ -776,7 +776,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Replace OpenTelemetry Operation successfully. |  -  |
+| **200** | The updated OpenTelemetry operation. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -789,7 +789,7 @@ public class Example {
 
 Replace OpenTelemetry Operation
 
-Replaces all writable configuration on an existing Operation using the same required fields and optional defaults as create. Omitted/null optional groups, siblings and lists reset to empty selections or no filtering; [] clears supported lists. signal/dataModelVersion are required and must match stored values, otherwise 400. Nonempty selectors for no selected source return 400. Unknown/read-only properties are ignored recursively. A missing Operation returns 404; PUT does not create one. Connector association is unchanged. lastModifiedDate is informational; there are no client ETag/If-Match preconditions. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Replaces the OpenTelemetry operation specified by ID. Omitted optional settings are reset.
 
 ### Example
 
@@ -860,7 +860,7 @@ ApiResponse<[**OpenTelemetryOperation**](OpenTelemetryOperation.md)>
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Replace OpenTelemetry Operation successfully. |  -  |
+| **200** | The updated OpenTelemetry operation. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |

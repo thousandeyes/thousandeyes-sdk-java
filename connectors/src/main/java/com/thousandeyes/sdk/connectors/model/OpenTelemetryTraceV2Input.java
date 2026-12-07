@@ -29,7 +29,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
 /**
- * Input configuration. Empty selectors are accepted; a selected source only produces data when its required selectors and other eligibility conditions match.
+ * The sources and selectors for the operation.
  */
 @JsonPropertyOrder({
   OpenTelemetryTraceV2Input.JSON_PROPERTY_SOURCES,
@@ -60,7 +60,7 @@ public class OpenTelemetryTraceV2Input {
   }
 
    /**
-   * Complete explicit source selection. Required and nonempty on create and PUT; no default sources are inferred.
+   * The sources to export. At least one source is required.
    * @return sources
   **/
   @jakarta.annotation.Nonnull

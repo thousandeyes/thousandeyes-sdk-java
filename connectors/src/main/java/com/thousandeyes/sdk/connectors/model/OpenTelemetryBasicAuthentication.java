@@ -34,7 +34,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 @jakarta.annotation.Generated(value = "com.thousandeyes.api.codegen.ThousandeyesJavaGenerator")
 public class OpenTelemetryBasicAuthentication {
   /**
-   * Configured authentication method.
+   * The authentication method.
    */
   public enum TypeEnum {
     BASIC("basic"),
@@ -86,7 +86,7 @@ public class OpenTelemetryBasicAuthentication {
   }
 
    /**
-   * Configured authentication method.
+   * The authentication method.
    * @return type
   **/
   @jakarta.annotation.Nonnull
@@ -136,7 +136,7 @@ public class OpenTelemetryBasicAuthentication {
   }
 
    /**
-   * Password; returned masked. On same-type update, ***** retains the stored secret. Supply a literal to replace it.
+   * The password. Returned as *****. Use ***** to retain the current password when updating.
    * @return password
   **/
   @jakarta.annotation.Nonnull

@@ -29,7 +29,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
 /**
- * OpenTelemetry Operation configuration and read-only state. Create and PUT require name, enabled, signal, dataModelVersion and input.sources. PUT fully replaces writable configuration; omitted/null optional settings reset as on create. Unknown and read-only request properties are ignored recursively. On PUT, signal and dataModelVersion must match the existing resource or the request returns 400. Changing either requires a new Operation.
+ * An OpenTelemetry operation.
  */
 @JsonPropertyOrder({
   OpenTelemetryMetricV2Operation.JSON_PROPERTY_ID,
@@ -64,7 +64,7 @@ public class OpenTelemetryMetricV2Operation {
   private Boolean enabled;
 
   /**
-   * OpenTelemetry signal. Fixed at creation.
+   * The OpenTelemetry signal. Cannot be changed after creation.
    */
   public enum SignalEnum {
     METRIC("metric"),
@@ -102,7 +102,7 @@ public class OpenTelemetryMetricV2Operation {
   private SignalEnum signal;
 
   /**
-   * Data model version fixed at creation; not a concurrency revision.
+   * The data model version. Cannot be changed after creation.
    */
   public enum DataModelVersionEnum {
     V2("v2"),
@@ -156,7 +156,7 @@ public class OpenTelemetryMetricV2Operation {
   }
 
    /**
-   * Server-assigned resource ID. Input values are ignored.
+   * The unique ID of the resource.
    * @return id
   **/
   @jakarta.annotation.Nullable
@@ -171,7 +171,7 @@ public class OpenTelemetryMetricV2Operation {
 
 
    /**
-   * Last modification time as a Unix timestamp in milliseconds.
+   * The date when the resource was last modified (Unix timestamp in milliseconds).
    * @return lastModifiedDate
   **/
   @jakarta.annotation.Nullable
@@ -216,7 +216,7 @@ public class OpenTelemetryMetricV2Operation {
   }
 
    /**
-   * Operation name. Must contain non-whitespace characters and be at most 255 characters after trimming; existing account-scoped uniqueness rules apply.
+   * The operation name, up to 255 characters after trimming.
    * @return name
   **/
   @jakarta.annotation.Nonnull
@@ -241,7 +241,7 @@ public class OpenTelemetryMetricV2Operation {
   }
 
    /**
-   * Configured enabled intent, independent of status. An unassociated Operation can remain enabled but does not deliver data. Assignment changes do not change this value.
+   * Whether the operation is enabled. Unassigned operations do not export data.
    * @return enabled
   **/
   @jakarta.annotation.Nonnull
@@ -266,7 +266,7 @@ public class OpenTelemetryMetricV2Operation {
   }
 
    /**
-   * OpenTelemetry signal. Fixed at creation.
+   * The OpenTelemetry signal. Cannot be changed after creation.
    * @return signal
   **/
   @jakarta.annotation.Nonnull
@@ -291,7 +291,7 @@ public class OpenTelemetryMetricV2Operation {
   }
 
    /**
-   * Data model version fixed at creation; not a concurrency revision.
+   * The data model version. Cannot be changed after creation.
    * @return dataModelVersion
   **/
   @jakarta.annotation.Nonnull
@@ -386,7 +386,7 @@ public class OpenTelemetryMetricV2Operation {
 
 
    /**
-   * Last-reported delivery/connectivity status. Independent of enabled intent and not an instantaneous delivery guarantee.
+   * The delivery status, independent of whether the operation is enabled.
    * @return status
   **/
   @jakarta.annotation.Nullable

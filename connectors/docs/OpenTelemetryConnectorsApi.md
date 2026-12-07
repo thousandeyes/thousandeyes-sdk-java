@@ -27,7 +27,7 @@ All URIs are relative to *https://api.thousandeyes.com/v7*
 
 Create OpenTelemetry Connector
 
-Creates an independent destination; assign it separately to an Operation. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Creates a OpenTelemetry connector.
 
 ### Example
 
@@ -93,7 +93,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Create OpenTelemetry Connector successfully. |  -  |
+| **201** | The created OpenTelemetry connector. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -106,7 +106,7 @@ public class Example {
 
 Create OpenTelemetry Connector
 
-Creates an independent destination; assign it separately to an Operation. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Creates a OpenTelemetry connector.
 
 ### Example
 
@@ -175,7 +175,7 @@ ApiResponse<[**OpenTelemetryConnector**](OpenTelemetryConnector.md)>
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Create OpenTelemetry Connector successfully. |  -  |
+| **201** | The created OpenTelemetry connector. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -200,7 +200,7 @@ ApiResponse<[**OpenTelemetryConnector**](OpenTelemetryConnector.md)>
 
 Delete OpenTelemetry Connector
 
-Deletes this Connector and its association, leaving the Operation and its enabled intent intact. A surviving unassociated Operation does not deliver data. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Deletes the OpenTelemetry connector specified by ID. The associated operation is retained.
 
 ### Example
 
@@ -278,7 +278,7 @@ null (empty response body)
 
 Delete OpenTelemetry Connector
 
-Deletes this Connector and its association, leaving the Operation and its enabled intent intact. A surviving unassociated Operation does not deliver data. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Deletes the OpenTelemetry connector specified by ID. The associated operation is retained.
 
 ### Example
 
@@ -371,7 +371,7 @@ ApiResponse<Void>
 
 Retrieve OpenTelemetry Connector
 
-Returns the Connector with configured secrets/header values masked as *****. Requires IntegrationsRead; account-group and source access checks also apply.
+Returns the OpenTelemetry connector specified by ID.
 
 ### Example
 
@@ -437,7 +437,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Retrieve OpenTelemetry Connector successfully. |  -  |
+| **200** | The requested OpenTelemetry connector. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -450,7 +450,7 @@ public class Example {
 
 Retrieve OpenTelemetry Connector
 
-Returns the Connector with configured secrets/header values masked as *****. Requires IntegrationsRead; account-group and source access checks also apply.
+Returns the OpenTelemetry connector specified by ID.
 
 ### Example
 
@@ -519,7 +519,7 @@ ApiResponse<[**OpenTelemetryConnector**](OpenTelemetryConnector.md)>
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Retrieve OpenTelemetry Connector successfully. |  -  |
+| **200** | The requested OpenTelemetry connector. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -544,7 +544,7 @@ ApiResponse<[**OpenTelemetryConnector**](OpenTelemetryConnector.md)>
 
 List OpenTelemetry Connectors
 
-Lists Connectors in the selected account group, including unassociated resources. Requires IntegrationsRead; account-group and source access checks also apply.
+Returns a list of OpenTelemetry connectors.
 
 ### Example
 
@@ -608,7 +608,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | List OpenTelemetry Connectors successfully. |  -  |
+| **200** | A list of OpenTelemetry connectors. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -621,7 +621,7 @@ public class Example {
 
 List OpenTelemetry Connectors
 
-Lists Connectors in the selected account group, including unassociated resources. Requires IntegrationsRead; account-group and source access checks also apply.
+Returns a list of OpenTelemetry connectors.
 
 ### Example
 
@@ -688,7 +688,7 @@ ApiResponse<[**OpenTelemetryConnectors**](OpenTelemetryConnectors.md)>
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | List OpenTelemetry Connectors successfully. |  -  |
+| **200** | A list of OpenTelemetry connectors. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -712,7 +712,7 @@ ApiResponse<[**OpenTelemetryConnectors**](OpenTelemetryConnectors.md)>
 
 List assigned Operation IDs
 
-Returns zero or one assigned Operation ID. Requires IntegrationsRead; account-group and source access checks also apply.
+Returns the IDs of operations assigned to the connector.
 
 ### Example
 
@@ -778,7 +778,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | List assigned Operation IDs successfully. |  -  |
+| **200** | A list of assigned operation IDs. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -791,7 +791,7 @@ public class Example {
 
 List assigned Operation IDs
 
-Returns zero or one assigned Operation ID. Requires IntegrationsRead; account-group and source access checks also apply.
+Returns the IDs of operations assigned to the connector.
 
 ### Example
 
@@ -860,7 +860,7 @@ ApiResponse<[**Assignments**](Assignments.md)>
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | List assigned Operation IDs successfully. |  -  |
+| **200** | A list of assigned operation IDs. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -885,7 +885,7 @@ ApiResponse<[**Assignments**](Assignments.md)>
 
 Replace assigned Operation
 
-Replaces the zero-or-one assignment; [] unassigns. Operations and Connectors may exist independently. Reject an Operation already assigned elsewhere instead of moving it. Assignment changes preserve enabled intent. Customers cannot change associations on partner-managed Operations (403). Compatibility, account and busy-resource validation failures return 400. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
 
 ### Example
 
@@ -953,7 +953,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Replace assigned Operation successfully. |  -  |
+| **200** | The updated operation assignment. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -966,7 +966,7 @@ public class Example {
 
 Replace assigned Operation
 
-Replaces the zero-or-one assignment; [] unassigns. Operations and Connectors may exist independently. Reject an Operation already assigned elsewhere instead of moving it. Assignment changes preserve enabled intent. Customers cannot change associations on partner-managed Operations (403). Compatibility, account and busy-resource validation failures return 400. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
 
 ### Example
 
@@ -1037,7 +1037,7 @@ ApiResponse<[**Assignments**](Assignments.md)>
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Replace assigned Operation successfully. |  -  |
+| **200** | The updated operation assignment. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -1063,7 +1063,7 @@ ApiResponse<[**Assignments**](Assignments.md)>
 
 Update OpenTelemetry Connector
 
-Updates the existing Connector using the public Connector replacement and masked-secret rules. With unchanged authentication type, exact ***** restores stored secret values; literals replace them. Missing original secrets cannot be restored. Do not rely on omitted credentials to retain stored values. Header mask restoration matches exact names and occurrences; ambiguous partial masking of repeated names is rejected. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Updates the OpenTelemetry connector specified by ID.
 
 ### Example
 
@@ -1131,7 +1131,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Update OpenTelemetry Connector successfully. |  -  |
+| **200** | The updated OpenTelemetry connector. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -1144,7 +1144,7 @@ public class Example {
 
 Update OpenTelemetry Connector
 
-Updates the existing Connector using the public Connector replacement and masked-secret rules. With unchanged authentication type, exact ***** restores stored secret values; literals replace them. Missing original secrets cannot be restored. Do not rely on omitted credentials to retain stored values. Header mask restoration matches exact names and occurrences; ambiguous partial masking of repeated names is rejected. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+Updates the OpenTelemetry connector specified by ID.
 
 ### Example
 
@@ -1215,7 +1215,7 @@ ApiResponse<[**OpenTelemetryConnector**](OpenTelemetryConnector.md)>
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Update OpenTelemetry Connector successfully. |  -  |
+| **200** | The updated OpenTelemetry connector. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |

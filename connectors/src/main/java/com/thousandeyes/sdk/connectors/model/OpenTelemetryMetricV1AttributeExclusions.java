@@ -28,7 +28,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
 /**
- * Attribute names excluded from exported telemetry. Omitted/null/[] means no exclusions on create and replacement PUT.
+ * Attribute names to exclude. An empty list excludes no attributes.
  */
 @JsonPropertyOrder({
   OpenTelemetryMetricV1AttributeExclusions.JSON_PROPERTY_EXCLUDE

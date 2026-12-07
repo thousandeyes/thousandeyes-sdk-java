@@ -22,7 +22,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 /**
- * OpenTelemetry Operation resource type.
+ * The operation type.
  */
 public enum OpenTelemetryOperationType {
 
