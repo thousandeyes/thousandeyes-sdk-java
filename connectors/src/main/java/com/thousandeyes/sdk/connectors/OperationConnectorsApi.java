@@ -19,7 +19,7 @@ import com.thousandeyes.sdk.client.ApiResponse;
 import com.thousandeyes.sdk.utils.Config;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.lang3.reflect.TypeUtils;
-import com.thousandeyes.sdk.connectors.model.Assignments;
+import com.thousandeyes.sdk.connectors.model.ConnectorAssignments;
 import com.thousandeyes.sdk.connectors.model.Error;
 import com.thousandeyes.sdk.connectors.model.UnauthorizedError;
 import com.thousandeyes.sdk.connectors.model.ValidationError;
@@ -59,11 +59,11 @@ public class OperationConnectorsApi {
    * Retrieve connectors assigned to an operation
    * Returns a list of connectors assigned to a specific operation.
    * @param request operation parameters (required)
-   * @return Assignments
+   * @return ConnectorAssignments
    * @throws ApiException if fails to make API call
    */
-  public Assignments getOperationConnectors(GetOperationConnectorsRequest request) throws ApiException {
-    ApiResponse<Assignments> response = getOperationConnectorsWithHttpInfo(request);
+  public ConnectorAssignments getOperationConnectors(GetOperationConnectorsRequest request) throws ApiException {
+    ApiResponse<ConnectorAssignments> response = getOperationConnectorsWithHttpInfo(request);
     return response.getData();
   }
 
@@ -71,10 +71,10 @@ public class OperationConnectorsApi {
    * Retrieve connectors assigned to an operation
    * Returns a list of connectors assigned to a specific operation.
    * @param request operation parameters (required)
-   * @return ApiResponse&lt;Assignments&gt;
+   * @return ApiResponse&lt;ConnectorAssignments&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Assignments> getOperationConnectorsWithHttpInfo(GetOperationConnectorsRequest request) throws ApiException {
+  public ApiResponse<ConnectorAssignments> getOperationConnectorsWithHttpInfo(GetOperationConnectorsRequest request) throws ApiException {
     if (request == null) {
       throw new ApiException(400, "Request must not be null when calling getOperationConnectors");
     }
@@ -82,7 +82,7 @@ public class OperationConnectorsApi {
 
     var requestBuilder = getOperationConnectorsRequestBuilder(request.getType(), request.getId(), request.getAid());
 
-    return apiClient.send(requestBuilder.build(), Assignments.class);
+    return apiClient.send(requestBuilder.build(), ConnectorAssignments.class);
   }
 
   private void getOperationConnectorsValidateRequest(String type, String id) throws ApiException {
@@ -173,11 +173,11 @@ public class OperationConnectorsApi {
    * Assign connectors to an operation
    * Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed.
    * @param request operation parameters (required)
-   * @return Assignments
+   * @return ConnectorAssignments
    * @throws ApiException if fails to make API call
    */
-  public Assignments setOperationConnectors(SetOperationConnectorsRequest request) throws ApiException {
-    ApiResponse<Assignments> response = setOperationConnectorsWithHttpInfo(request);
+  public ConnectorAssignments setOperationConnectors(SetOperationConnectorsRequest request) throws ApiException {
+    ApiResponse<ConnectorAssignments> response = setOperationConnectorsWithHttpInfo(request);
     return response.getData();
   }
 
@@ -185,10 +185,10 @@ public class OperationConnectorsApi {
    * Assign connectors to an operation
    * Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed.
    * @param request operation parameters (required)
-   * @return ApiResponse&lt;Assignments&gt;
+   * @return ApiResponse&lt;ConnectorAssignments&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Assignments> setOperationConnectorsWithHttpInfo(SetOperationConnectorsRequest request) throws ApiException {
+  public ApiResponse<ConnectorAssignments> setOperationConnectorsWithHttpInfo(SetOperationConnectorsRequest request) throws ApiException {
     if (request == null) {
       throw new ApiException(400, "Request must not be null when calling setOperationConnectors");
     }
@@ -196,7 +196,7 @@ public class OperationConnectorsApi {
 
     var requestBuilder = setOperationConnectorsRequestBuilder(request.getType(), request.getId(), request.getRequestBody(), request.getConfirmDisabledObjects(), request.getAid());
 
-    return apiClient.send(requestBuilder.build(), Assignments.class);
+    return apiClient.send(requestBuilder.build(), ConnectorAssignments.class);
   }
 
   private void setOperationConnectorsValidateRequest(String type, String id, List<String> requestBody) throws ApiException {

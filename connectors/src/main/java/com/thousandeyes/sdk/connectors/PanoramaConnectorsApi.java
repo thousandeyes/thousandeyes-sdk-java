@@ -19,8 +19,8 @@ import com.thousandeyes.sdk.client.ApiResponse;
 import com.thousandeyes.sdk.utils.Config;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.lang3.reflect.TypeUtils;
-import com.thousandeyes.sdk.connectors.model.Assignments;
 import com.thousandeyes.sdk.connectors.model.Error;
+import com.thousandeyes.sdk.connectors.model.OperationAssignments;
 import com.thousandeyes.sdk.connectors.model.PanoramaConnector;
 import com.thousandeyes.sdk.connectors.model.PanoramaConnectors;
 import com.thousandeyes.sdk.connectors.model.UnauthorizedError;
@@ -354,11 +354,11 @@ public class PanoramaConnectorsApi {
    * List operation IDs for Panorama connector
    * Returns a list of operation IDs assigned to a Panorama connector.
    * @param request operation parameters (required)
-   * @return Assignments
+   * @return OperationAssignments
    * @throws ApiException if fails to make API call
    */
-  public Assignments getPanoramaConnectorOperations(GetPanoramaConnectorOperationsRequest request) throws ApiException {
-    ApiResponse<Assignments> response = getPanoramaConnectorOperationsWithHttpInfo(request);
+  public OperationAssignments getPanoramaConnectorOperations(GetPanoramaConnectorOperationsRequest request) throws ApiException {
+    ApiResponse<OperationAssignments> response = getPanoramaConnectorOperationsWithHttpInfo(request);
     return response.getData();
   }
 
@@ -366,10 +366,10 @@ public class PanoramaConnectorsApi {
    * List operation IDs for Panorama connector
    * Returns a list of operation IDs assigned to a Panorama connector.
    * @param request operation parameters (required)
-   * @return ApiResponse&lt;Assignments&gt;
+   * @return ApiResponse&lt;OperationAssignments&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Assignments> getPanoramaConnectorOperationsWithHttpInfo(GetPanoramaConnectorOperationsRequest request) throws ApiException {
+  public ApiResponse<OperationAssignments> getPanoramaConnectorOperationsWithHttpInfo(GetPanoramaConnectorOperationsRequest request) throws ApiException {
     if (request == null) {
       throw new ApiException(400, "Request must not be null when calling getPanoramaConnectorOperations");
     }
@@ -377,7 +377,7 @@ public class PanoramaConnectorsApi {
 
     var requestBuilder = getPanoramaConnectorOperationsRequestBuilder(request.getId(), request.getAid());
 
-    return apiClient.send(requestBuilder.build(), Assignments.class);
+    return apiClient.send(requestBuilder.build(), OperationAssignments.class);
   }
 
   private void getPanoramaConnectorOperationsValidateRequest(String id) throws ApiException {
@@ -534,11 +534,11 @@ public class PanoramaConnectorsApi {
    * Assign operations to Panorama connector
    * Assigns operations to a Panorama connector. This replaces any existing assignments. Passing an empty array removes all operation assignments from the connector.
    * @param request operation parameters (required)
-   * @return Assignments
+   * @return OperationAssignments
    * @throws ApiException if fails to make API call
    */
-  public Assignments setPanoramaConnectorOperations(SetPanoramaConnectorOperationsRequest request) throws ApiException {
-    ApiResponse<Assignments> response = setPanoramaConnectorOperationsWithHttpInfo(request);
+  public OperationAssignments setPanoramaConnectorOperations(SetPanoramaConnectorOperationsRequest request) throws ApiException {
+    ApiResponse<OperationAssignments> response = setPanoramaConnectorOperationsWithHttpInfo(request);
     return response.getData();
   }
 
@@ -546,10 +546,10 @@ public class PanoramaConnectorsApi {
    * Assign operations to Panorama connector
    * Assigns operations to a Panorama connector. This replaces any existing assignments. Passing an empty array removes all operation assignments from the connector.
    * @param request operation parameters (required)
-   * @return ApiResponse&lt;Assignments&gt;
+   * @return ApiResponse&lt;OperationAssignments&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Assignments> setPanoramaConnectorOperationsWithHttpInfo(SetPanoramaConnectorOperationsRequest request) throws ApiException {
+  public ApiResponse<OperationAssignments> setPanoramaConnectorOperationsWithHttpInfo(SetPanoramaConnectorOperationsRequest request) throws ApiException {
     if (request == null) {
       throw new ApiException(400, "Request must not be null when calling setPanoramaConnectorOperations");
     }
@@ -557,7 +557,7 @@ public class PanoramaConnectorsApi {
 
     var requestBuilder = setPanoramaConnectorOperationsRequestBuilder(request.getId(), request.getRequestBody(), request.getAid());
 
-    return apiClient.send(requestBuilder.build(), Assignments.class);
+    return apiClient.send(requestBuilder.build(), OperationAssignments.class);
   }
 
   private void setPanoramaConnectorOperationsValidateRequest(String id, List<String> requestBody) throws ApiException {

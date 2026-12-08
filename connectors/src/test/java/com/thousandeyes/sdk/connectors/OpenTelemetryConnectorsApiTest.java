@@ -12,10 +12,10 @@
 
 package com.thousandeyes.sdk.connectors;
 
-import com.thousandeyes.sdk.connectors.model.Assignments;
 import com.thousandeyes.sdk.connectors.model.Error;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryConnector;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryConnectors;
+import com.thousandeyes.sdk.connectors.model.OperationAssignments;
 import com.thousandeyes.sdk.connectors.model.UnauthorizedError;
 import com.thousandeyes.sdk.connectors.model.ValidationError;
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
@@ -337,6 +337,37 @@ public class OpenTelemetryConnectorsApiTest {
 
         var responseBodyJson = """
                 {
+                  "operations" : [ {
+                    "_links" : {
+                      "self" : {
+                        "hreflang" : "hreflang",
+                        "templated" : true,
+                        "profile" : "profile",
+                        "name" : "name",
+                        "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                        "type" : "type",
+                        "deprecation" : "deprecation",
+                        "title" : "title"
+                      }
+                    },
+                    "id" : "ca39314d-eb4f-496f-9435-b5d20b1bfbff",
+                    "type" : "opentelemetry"
+                  }, {
+                    "_links" : {
+                      "self" : {
+                        "hreflang" : "hreflang",
+                        "templated" : true,
+                        "profile" : "profile",
+                        "name" : "name",
+                        "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                        "type" : "type",
+                        "deprecation" : "deprecation",
+                        "title" : "title"
+                      }
+                    },
+                    "id" : "ca39314d-eb4f-496f-9435-b5d20b1bfbff",
+                    "type" : "opentelemetry"
+                  } ],
                   "_links" : {
                     "self" : {
                       "hreflang" : "hreflang",
@@ -354,8 +385,8 @@ public class OpenTelemetryConnectorsApiTest {
                                   """;
         var statusCode = 200;
         var responseContentType = "application/json";
-        Assignments mappedResponse =
-                mapper.readValue(responseBodyJson, Assignments.class);
+        OperationAssignments mappedResponse =
+                mapper.readValue(responseBodyJson, OperationAssignments.class);
         assertNotNull(mappedResponse);
 
         var path = "/connectors/opentelemetry/{id}/operations";
@@ -397,6 +428,37 @@ public class OpenTelemetryConnectorsApiTest {
 
         var responseBodyJson = """
                 {
+                  "operations" : [ {
+                    "_links" : {
+                      "self" : {
+                        "hreflang" : "hreflang",
+                        "templated" : true,
+                        "profile" : "profile",
+                        "name" : "name",
+                        "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                        "type" : "type",
+                        "deprecation" : "deprecation",
+                        "title" : "title"
+                      }
+                    },
+                    "id" : "ca39314d-eb4f-496f-9435-b5d20b1bfbff",
+                    "type" : "opentelemetry"
+                  }, {
+                    "_links" : {
+                      "self" : {
+                        "hreflang" : "hreflang",
+                        "templated" : true,
+                        "profile" : "profile",
+                        "name" : "name",
+                        "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                        "type" : "type",
+                        "deprecation" : "deprecation",
+                        "title" : "title"
+                      }
+                    },
+                    "id" : "ca39314d-eb4f-496f-9435-b5d20b1bfbff",
+                    "type" : "opentelemetry"
+                  } ],
                   "_links" : {
                     "self" : {
                       "hreflang" : "hreflang",
@@ -414,8 +476,8 @@ public class OpenTelemetryConnectorsApiTest {
                                   """;
         var statusCode = 200;
         var responseContentType = "application/json";
-        Assignments mappedResponse =
-                mapper.readValue(responseBodyJson, Assignments.class);
+        OperationAssignments mappedResponse =
+                mapper.readValue(responseBodyJson, OperationAssignments.class);
         assertNotNull(mappedResponse);
 
         var path = "/connectors/opentelemetry/{id}/operations";

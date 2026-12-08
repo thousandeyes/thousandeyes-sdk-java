@@ -19,10 +19,10 @@ import com.thousandeyes.sdk.client.ApiResponse;
 import com.thousandeyes.sdk.utils.Config;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.lang3.reflect.TypeUtils;
-import com.thousandeyes.sdk.connectors.model.Assignments;
 import com.thousandeyes.sdk.connectors.model.Error;
 import com.thousandeyes.sdk.connectors.model.GenericConnector;
 import com.thousandeyes.sdk.connectors.model.GenericConnectors;
+import com.thousandeyes.sdk.connectors.model.OperationAssignments;
 import com.thousandeyes.sdk.connectors.model.UnauthorizedError;
 import com.thousandeyes.sdk.connectors.model.ValidationError;
 
@@ -436,11 +436,11 @@ public class GenericConnectorsApi {
    * List operation IDs for a connector
    * Returns a list of operation IDs assigned to a connector.
    * @param request operation parameters (required)
-   * @return Assignments
+   * @return OperationAssignments
    * @throws ApiException if fails to make API call
    */
-  public Assignments listGenericConnectorOperations(ListGenericConnectorOperationsRequest request) throws ApiException {
-    ApiResponse<Assignments> response = listGenericConnectorOperationsWithHttpInfo(request);
+  public OperationAssignments listGenericConnectorOperations(ListGenericConnectorOperationsRequest request) throws ApiException {
+    ApiResponse<OperationAssignments> response = listGenericConnectorOperationsWithHttpInfo(request);
     return response.getData();
   }
 
@@ -448,10 +448,10 @@ public class GenericConnectorsApi {
    * List operation IDs for a connector
    * Returns a list of operation IDs assigned to a connector.
    * @param request operation parameters (required)
-   * @return ApiResponse&lt;Assignments&gt;
+   * @return ApiResponse&lt;OperationAssignments&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Assignments> listGenericConnectorOperationsWithHttpInfo(ListGenericConnectorOperationsRequest request) throws ApiException {
+  public ApiResponse<OperationAssignments> listGenericConnectorOperationsWithHttpInfo(ListGenericConnectorOperationsRequest request) throws ApiException {
     if (request == null) {
       throw new ApiException(400, "Request must not be null when calling listGenericConnectorOperations");
     }
@@ -459,7 +459,7 @@ public class GenericConnectorsApi {
 
     var requestBuilder = listGenericConnectorOperationsRequestBuilder(request.getId(), request.getAid());
 
-    return apiClient.send(requestBuilder.build(), Assignments.class);
+    return apiClient.send(requestBuilder.build(), OperationAssignments.class);
   }
 
   private void listGenericConnectorOperationsValidateRequest(String id) throws ApiException {
@@ -534,11 +534,11 @@ public class GenericConnectorsApi {
    * Assign operations to a connector
    * Assigns operations to a connector. This replaces any existing assignments.
    * @param request operation parameters (required)
-   * @return Assignments
+   * @return OperationAssignments
    * @throws ApiException if fails to make API call
    */
-  public Assignments setGenericConnectorOperations(SetGenericConnectorOperationsRequest request) throws ApiException {
-    ApiResponse<Assignments> response = setGenericConnectorOperationsWithHttpInfo(request);
+  public OperationAssignments setGenericConnectorOperations(SetGenericConnectorOperationsRequest request) throws ApiException {
+    ApiResponse<OperationAssignments> response = setGenericConnectorOperationsWithHttpInfo(request);
     return response.getData();
   }
 
@@ -546,10 +546,10 @@ public class GenericConnectorsApi {
    * Assign operations to a connector
    * Assigns operations to a connector. This replaces any existing assignments.
    * @param request operation parameters (required)
-   * @return ApiResponse&lt;Assignments&gt;
+   * @return ApiResponse&lt;OperationAssignments&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Assignments> setGenericConnectorOperationsWithHttpInfo(SetGenericConnectorOperationsRequest request) throws ApiException {
+  public ApiResponse<OperationAssignments> setGenericConnectorOperationsWithHttpInfo(SetGenericConnectorOperationsRequest request) throws ApiException {
     if (request == null) {
       throw new ApiException(400, "Request must not be null when calling setGenericConnectorOperations");
     }
@@ -557,7 +557,7 @@ public class GenericConnectorsApi {
 
     var requestBuilder = setGenericConnectorOperationsRequestBuilder(request.getId(), request.getRequestBody(), request.getAid());
 
-    return apiClient.send(requestBuilder.build(), Assignments.class);
+    return apiClient.send(requestBuilder.build(), OperationAssignments.class);
   }
 
   private void setGenericConnectorOperationsValidateRequest(String id, List<String> requestBody) throws ApiException {

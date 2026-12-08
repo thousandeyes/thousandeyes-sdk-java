@@ -19,8 +19,8 @@ import com.thousandeyes.sdk.client.ApiResponse;
 import com.thousandeyes.sdk.utils.Config;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.lang3.reflect.TypeUtils;
-import com.thousandeyes.sdk.connectors.model.Assignments;
 import com.thousandeyes.sdk.connectors.model.Error;
+import com.thousandeyes.sdk.connectors.model.OperationAssignments;
 import com.thousandeyes.sdk.connectors.model.SplunkHecConnector;
 import com.thousandeyes.sdk.connectors.model.SplunkHecConnectors;
 import com.thousandeyes.sdk.connectors.model.UnauthorizedError;
@@ -436,11 +436,11 @@ public class SplunkHecConnectorsApi {
    * List assigned Operation IDs
    * Returns the IDs of operations assigned to the connector.
    * @param request operation parameters (required)
-   * @return Assignments
+   * @return OperationAssignments
    * @throws ApiException if fails to make API call
    */
-  public Assignments listSplunkHecConnectorOperations(ListSplunkHecConnectorOperationsRequest request) throws ApiException {
-    ApiResponse<Assignments> response = listSplunkHecConnectorOperationsWithHttpInfo(request);
+  public OperationAssignments listSplunkHecConnectorOperations(ListSplunkHecConnectorOperationsRequest request) throws ApiException {
+    ApiResponse<OperationAssignments> response = listSplunkHecConnectorOperationsWithHttpInfo(request);
     return response.getData();
   }
 
@@ -448,10 +448,10 @@ public class SplunkHecConnectorsApi {
    * List assigned Operation IDs
    * Returns the IDs of operations assigned to the connector.
    * @param request operation parameters (required)
-   * @return ApiResponse&lt;Assignments&gt;
+   * @return ApiResponse&lt;OperationAssignments&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Assignments> listSplunkHecConnectorOperationsWithHttpInfo(ListSplunkHecConnectorOperationsRequest request) throws ApiException {
+  public ApiResponse<OperationAssignments> listSplunkHecConnectorOperationsWithHttpInfo(ListSplunkHecConnectorOperationsRequest request) throws ApiException {
     if (request == null) {
       throw new ApiException(400, "Request must not be null when calling listSplunkHecConnectorOperations");
     }
@@ -459,7 +459,7 @@ public class SplunkHecConnectorsApi {
 
     var requestBuilder = listSplunkHecConnectorOperationsRequestBuilder(request.getId(), request.getAid());
 
-    return apiClient.send(requestBuilder.build(), Assignments.class);
+    return apiClient.send(requestBuilder.build(), OperationAssignments.class);
   }
 
   private void listSplunkHecConnectorOperationsValidateRequest(String id) throws ApiException {
@@ -534,11 +534,11 @@ public class SplunkHecConnectorsApi {
    * Replace assigned Operation
    * Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
    * @param request operation parameters (required)
-   * @return Assignments
+   * @return OperationAssignments
    * @throws ApiException if fails to make API call
    */
-  public Assignments setSplunkHecConnectorOperations(SetSplunkHecConnectorOperationsRequest request) throws ApiException {
-    ApiResponse<Assignments> response = setSplunkHecConnectorOperationsWithHttpInfo(request);
+  public OperationAssignments setSplunkHecConnectorOperations(SetSplunkHecConnectorOperationsRequest request) throws ApiException {
+    ApiResponse<OperationAssignments> response = setSplunkHecConnectorOperationsWithHttpInfo(request);
     return response.getData();
   }
 
@@ -546,10 +546,10 @@ public class SplunkHecConnectorsApi {
    * Replace assigned Operation
    * Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
    * @param request operation parameters (required)
-   * @return ApiResponse&lt;Assignments&gt;
+   * @return ApiResponse&lt;OperationAssignments&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Assignments> setSplunkHecConnectorOperationsWithHttpInfo(SetSplunkHecConnectorOperationsRequest request) throws ApiException {
+  public ApiResponse<OperationAssignments> setSplunkHecConnectorOperationsWithHttpInfo(SetSplunkHecConnectorOperationsRequest request) throws ApiException {
     if (request == null) {
       throw new ApiException(400, "Request must not be null when calling setSplunkHecConnectorOperations");
     }
@@ -557,7 +557,7 @@ public class SplunkHecConnectorsApi {
 
     var requestBuilder = setSplunkHecConnectorOperationsRequestBuilder(request.getId(), request.getRequestBody(), request.getAid());
 
-    return apiClient.send(requestBuilder.build(), Assignments.class);
+    return apiClient.send(requestBuilder.build(), OperationAssignments.class);
   }
 
   private void setSplunkHecConnectorOperationsValidateRequest(String id, List<String> requestBody) throws ApiException {

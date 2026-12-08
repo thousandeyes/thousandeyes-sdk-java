@@ -708,7 +708,7 @@ ApiResponse<[**SplunkHecConnectors**](SplunkHecConnectors.md)>
 
 ## listSplunkHecConnectorOperations
 
-> Assignments listSplunkHecConnectorOperations(ListSplunkHecConnectorOperationsRequest)
+> OperationAssignments listSplunkHecConnectorOperations(ListSplunkHecConnectorOperationsRequest)
 
 List assigned Operation IDs
 
@@ -742,7 +742,7 @@ public class Example {
                 .id(id)
                 .aid(aid)
                 .build();
-            Assignments result = apiInstance.listSplunkHecConnectorOperations(request);
+            OperationAssignments result = apiInstance.listSplunkHecConnectorOperations(request);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling SplunkHecConnectorsApi#listSplunkHecConnectorOperations");
@@ -763,7 +763,7 @@ public class Example {
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 
 ### Authorization
@@ -787,7 +787,7 @@ public class Example {
 
 ## listSplunkHecConnectorOperationsWithHttpInfo
 
-> ApiResponse<Assignments> listSplunkHecConnectorOperations listSplunkHecConnectorOperationsWithHttpInfo(ListSplunkHecConnectorOperationsRequest)
+> ApiResponse<OperationAssignments> listSplunkHecConnectorOperations listSplunkHecConnectorOperationsWithHttpInfo(ListSplunkHecConnectorOperationsRequest)
 
 List assigned Operation IDs
 
@@ -822,7 +822,7 @@ public class Example {
                 .id(id)
                 .aid(aid)
                 .build();
-            ApiResponse<Assignments> response = apiInstance.listSplunkHecConnectorOperationsWithHttpInfo(request);
+            ApiResponse<OperationAssignments> response = apiInstance.listSplunkHecConnectorOperationsWithHttpInfo(request);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -845,7 +845,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**Assignments**](Assignments.md)>
+ApiResponse<[**OperationAssignments**](OperationAssignments.md)>
 
 
 ### Authorization
@@ -881,7 +881,7 @@ ApiResponse<[**Assignments**](Assignments.md)>
 
 ## setSplunkHecConnectorOperations
 
-> Assignments setSplunkHecConnectorOperations(SetSplunkHecConnectorOperationsRequest)
+> OperationAssignments setSplunkHecConnectorOperations(SetSplunkHecConnectorOperationsRequest)
 
 Replace assigned Operation
 
@@ -917,7 +917,7 @@ public class Example {
                 .requestBody(requestBody)
                 .aid(aid)
                 .build();
-            Assignments result = apiInstance.setSplunkHecConnectorOperations(request);
+            OperationAssignments result = apiInstance.setSplunkHecConnectorOperations(request);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling SplunkHecConnectorsApi#setSplunkHecConnectorOperations");
@@ -938,7 +938,7 @@ public class Example {
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 
 ### Authorization
@@ -962,7 +962,7 @@ public class Example {
 
 ## setSplunkHecConnectorOperationsWithHttpInfo
 
-> ApiResponse<Assignments> setSplunkHecConnectorOperations setSplunkHecConnectorOperationsWithHttpInfo(SetSplunkHecConnectorOperationsRequest)
+> ApiResponse<OperationAssignments> setSplunkHecConnectorOperations setSplunkHecConnectorOperationsWithHttpInfo(SetSplunkHecConnectorOperationsRequest)
 
 Replace assigned Operation
 
@@ -999,7 +999,7 @@ public class Example {
                 .requestBody(requestBody)
                 .aid(aid)
                 .build();
-            ApiResponse<Assignments> response = apiInstance.setSplunkHecConnectorOperationsWithHttpInfo(request);
+            ApiResponse<OperationAssignments> response = apiInstance.setSplunkHecConnectorOperationsWithHttpInfo(request);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1022,7 +1022,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**Assignments**](Assignments.md)>
+ApiResponse<[**OperationAssignments**](OperationAssignments.md)>
 
 
 ### Authorization

@@ -27,6 +27,8 @@ src/main/java/com/thousandeyes/sdk/connectors/model/BearerTokenAuthentication.ja
 src/main/java/com/thousandeyes/sdk/connectors/model/ConjurConnector.java
 src/main/java/com/thousandeyes/sdk/connectors/model/ConjurConnectors.java
 src/main/java/com/thousandeyes/sdk/connectors/model/ConjurHostAuthentication.java
+src/main/java/com/thousandeyes/sdk/connectors/model/ConnectorAssignments.java
+src/main/java/com/thousandeyes/sdk/connectors/model/ConnectorReference.java
 src/main/java/com/thousandeyes/sdk/connectors/model/ConnectorType.java
 src/main/java/com/thousandeyes/sdk/connectors/model/CredentialVaultOperation.java
 src/main/java/com/thousandeyes/sdk/connectors/model/CredentialVaultOperations.java
@@ -78,7 +80,9 @@ src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryTraceV2Operatio
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryTraceV2Processors.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryTraceV2Source.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryTransport.java
+src/main/java/com/thousandeyes/sdk/connectors/model/OperationAssignments.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OperationCategory.java
+src/main/java/com/thousandeyes/sdk/connectors/model/OperationReference.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OperationStatus.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OperationType.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OtherTokenAuthentication.java

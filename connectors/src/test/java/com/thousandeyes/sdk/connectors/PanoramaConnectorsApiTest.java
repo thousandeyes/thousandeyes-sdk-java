@@ -12,8 +12,8 @@
 
 package com.thousandeyes.sdk.connectors;
 
-import com.thousandeyes.sdk.connectors.model.Assignments;
 import com.thousandeyes.sdk.connectors.model.Error;
+import com.thousandeyes.sdk.connectors.model.OperationAssignments;
 import com.thousandeyes.sdk.connectors.model.PanoramaConnector;
 import com.thousandeyes.sdk.connectors.model.PanoramaConnectors;
 import com.thousandeyes.sdk.connectors.model.UnauthorizedError;
@@ -269,6 +269,37 @@ public class PanoramaConnectorsApiTest {
 
         var responseBodyJson = """
                 {
+                  "operations" : [ {
+                    "_links" : {
+                      "self" : {
+                        "hreflang" : "hreflang",
+                        "templated" : true,
+                        "profile" : "profile",
+                        "name" : "name",
+                        "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                        "type" : "type",
+                        "deprecation" : "deprecation",
+                        "title" : "title"
+                      }
+                    },
+                    "id" : "ca39314d-eb4f-496f-9435-b5d20b1bfbff",
+                    "type" : "opentelemetry"
+                  }, {
+                    "_links" : {
+                      "self" : {
+                        "hreflang" : "hreflang",
+                        "templated" : true,
+                        "profile" : "profile",
+                        "name" : "name",
+                        "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                        "type" : "type",
+                        "deprecation" : "deprecation",
+                        "title" : "title"
+                      }
+                    },
+                    "id" : "ca39314d-eb4f-496f-9435-b5d20b1bfbff",
+                    "type" : "opentelemetry"
+                  } ],
                   "_links" : {
                     "self" : {
                       "hreflang" : "hreflang",
@@ -286,8 +317,8 @@ public class PanoramaConnectorsApiTest {
                                   """;
         var statusCode = 200;
         var responseContentType = "application/json";
-        Assignments mappedResponse = 
-                mapper.readValue(responseBodyJson, Assignments.class);
+        OperationAssignments mappedResponse =
+                mapper.readValue(responseBodyJson, OperationAssignments.class);
         assertNotNull(mappedResponse);
 
         var path = "/connectors/panorama/{id}/operations";
@@ -423,6 +454,37 @@ public class PanoramaConnectorsApiTest {
 
         var responseBodyJson = """
                 {
+                  "operations" : [ {
+                    "_links" : {
+                      "self" : {
+                        "hreflang" : "hreflang",
+                        "templated" : true,
+                        "profile" : "profile",
+                        "name" : "name",
+                        "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                        "type" : "type",
+                        "deprecation" : "deprecation",
+                        "title" : "title"
+                      }
+                    },
+                    "id" : "ca39314d-eb4f-496f-9435-b5d20b1bfbff",
+                    "type" : "opentelemetry"
+                  }, {
+                    "_links" : {
+                      "self" : {
+                        "hreflang" : "hreflang",
+                        "templated" : true,
+                        "profile" : "profile",
+                        "name" : "name",
+                        "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                        "type" : "type",
+                        "deprecation" : "deprecation",
+                        "title" : "title"
+                      }
+                    },
+                    "id" : "ca39314d-eb4f-496f-9435-b5d20b1bfbff",
+                    "type" : "opentelemetry"
+                  } ],
                   "_links" : {
                     "self" : {
                       "hreflang" : "hreflang",
@@ -440,8 +502,8 @@ public class PanoramaConnectorsApiTest {
                                   """;
         var statusCode = 200;
         var responseContentType = "application/json";
-        Assignments mappedResponse = 
-                mapper.readValue(responseBodyJson, Assignments.class);
+        OperationAssignments mappedResponse =
+                mapper.readValue(responseBodyJson, OperationAssignments.class);
         assertNotNull(mappedResponse);
 
         var path = "/connectors/panorama/{id}/operations";

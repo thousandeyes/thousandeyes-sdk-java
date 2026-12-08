@@ -13,7 +13,7 @@ All URIs are relative to *https://api.thousandeyes.com/v7*
 
 ## getOperationConnectors
 
-> Assignments getOperationConnectors(GetOperationConnectorsRequest)
+> ConnectorAssignments getOperationConnectors(GetOperationConnectorsRequest)
 
 Retrieve connectors assigned to an operation
 
@@ -49,7 +49,7 @@ public class Example {
                 .id(id)
                 .aid(aid)
                 .build();
-            Assignments result = apiInstance.getOperationConnectors(request);
+            ConnectorAssignments result = apiInstance.getOperationConnectors(request);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling OperationConnectorsApi#getOperationConnectors");
@@ -70,7 +70,7 @@ public class Example {
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**ConnectorAssignments**](ConnectorAssignments.md)
 
 
 ### Authorization
@@ -94,7 +94,7 @@ public class Example {
 
 ## getOperationConnectorsWithHttpInfo
 
-> ApiResponse<Assignments> getOperationConnectors getOperationConnectorsWithHttpInfo(GetOperationConnectorsRequest)
+> ApiResponse<ConnectorAssignments> getOperationConnectors getOperationConnectorsWithHttpInfo(GetOperationConnectorsRequest)
 
 Retrieve connectors assigned to an operation
 
@@ -131,7 +131,7 @@ public class Example {
                 .id(id)
                 .aid(aid)
                 .build();
-            ApiResponse<Assignments> response = apiInstance.getOperationConnectorsWithHttpInfo(request);
+            ApiResponse<ConnectorAssignments> response = apiInstance.getOperationConnectorsWithHttpInfo(request);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -154,7 +154,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**Assignments**](Assignments.md)>
+ApiResponse<[**ConnectorAssignments**](ConnectorAssignments.md)>
 
 
 ### Authorization
@@ -191,7 +191,7 @@ ApiResponse<[**Assignments**](Assignments.md)>
 
 ## setOperationConnectors
 
-> Assignments setOperationConnectors(SetOperationConnectorsRequest)
+> ConnectorAssignments setOperationConnectors(SetOperationConnectorsRequest)
 
 Assign connectors to an operation
 
@@ -231,7 +231,7 @@ public class Example {
                 .confirmDisabledObjects(confirmDisabledObjects)
                 .aid(aid)
                 .build();
-            Assignments result = apiInstance.setOperationConnectors(request);
+            ConnectorAssignments result = apiInstance.setOperationConnectors(request);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling OperationConnectorsApi#setOperationConnectors");
@@ -252,7 +252,7 @@ public class Example {
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**ConnectorAssignments**](ConnectorAssignments.md)
 
 
 ### Authorization
@@ -276,7 +276,7 @@ public class Example {
 
 ## setOperationConnectorsWithHttpInfo
 
-> ApiResponse<Assignments> setOperationConnectors setOperationConnectorsWithHttpInfo(SetOperationConnectorsRequest)
+> ApiResponse<ConnectorAssignments> setOperationConnectors setOperationConnectorsWithHttpInfo(SetOperationConnectorsRequest)
 
 Assign connectors to an operation
 
@@ -317,7 +317,7 @@ public class Example {
                 .confirmDisabledObjects(confirmDisabledObjects)
                 .aid(aid)
                 .build();
-            ApiResponse<Assignments> response = apiInstance.setOperationConnectorsWithHttpInfo(request);
+            ApiResponse<ConnectorAssignments> response = apiInstance.setOperationConnectorsWithHttpInfo(request);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -340,7 +340,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**Assignments**](Assignments.md)>
+ApiResponse<[**ConnectorAssignments**](ConnectorAssignments.md)>
 
 
 ### Authorization

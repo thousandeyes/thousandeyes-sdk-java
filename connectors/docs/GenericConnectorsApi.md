@@ -708,7 +708,7 @@ ApiResponse<[**GenericConnectors**](GenericConnectors.md)>
 
 ## listGenericConnectorOperations
 
-> Assignments listGenericConnectorOperations(ListGenericConnectorOperationsRequest)
+> OperationAssignments listGenericConnectorOperations(ListGenericConnectorOperationsRequest)
 
 List operation IDs for a connector
 
@@ -742,7 +742,7 @@ public class Example {
                 .id(id)
                 .aid(aid)
                 .build();
-            Assignments result = apiInstance.listGenericConnectorOperations(request);
+            OperationAssignments result = apiInstance.listGenericConnectorOperations(request);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling GenericConnectorsApi#listGenericConnectorOperations");
@@ -763,7 +763,7 @@ public class Example {
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 
 ### Authorization
@@ -787,7 +787,7 @@ public class Example {
 
 ## listGenericConnectorOperationsWithHttpInfo
 
-> ApiResponse<Assignments> listGenericConnectorOperations listGenericConnectorOperationsWithHttpInfo(ListGenericConnectorOperationsRequest)
+> ApiResponse<OperationAssignments> listGenericConnectorOperations listGenericConnectorOperationsWithHttpInfo(ListGenericConnectorOperationsRequest)
 
 List operation IDs for a connector
 
@@ -822,7 +822,7 @@ public class Example {
                 .id(id)
                 .aid(aid)
                 .build();
-            ApiResponse<Assignments> response = apiInstance.listGenericConnectorOperationsWithHttpInfo(request);
+            ApiResponse<OperationAssignments> response = apiInstance.listGenericConnectorOperationsWithHttpInfo(request);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -845,7 +845,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**Assignments**](Assignments.md)>
+ApiResponse<[**OperationAssignments**](OperationAssignments.md)>
 
 
 ### Authorization
@@ -881,7 +881,7 @@ ApiResponse<[**Assignments**](Assignments.md)>
 
 ## setGenericConnectorOperations
 
-> Assignments setGenericConnectorOperations(SetGenericConnectorOperationsRequest)
+> OperationAssignments setGenericConnectorOperations(SetGenericConnectorOperationsRequest)
 
 Assign operations to a connector
 
@@ -917,7 +917,7 @@ public class Example {
                 .requestBody(requestBody)
                 .aid(aid)
                 .build();
-            Assignments result = apiInstance.setGenericConnectorOperations(request);
+            OperationAssignments result = apiInstance.setGenericConnectorOperations(request);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling GenericConnectorsApi#setGenericConnectorOperations");
@@ -938,7 +938,7 @@ public class Example {
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 
 ### Authorization
@@ -962,7 +962,7 @@ public class Example {
 
 ## setGenericConnectorOperationsWithHttpInfo
 
-> ApiResponse<Assignments> setGenericConnectorOperations setGenericConnectorOperationsWithHttpInfo(SetGenericConnectorOperationsRequest)
+> ApiResponse<OperationAssignments> setGenericConnectorOperations setGenericConnectorOperationsWithHttpInfo(SetGenericConnectorOperationsRequest)
 
 Assign operations to a connector
 
@@ -999,7 +999,7 @@ public class Example {
                 .requestBody(requestBody)
                 .aid(aid)
                 .build();
-            ApiResponse<Assignments> response = apiInstance.setGenericConnectorOperationsWithHttpInfo(request);
+            ApiResponse<OperationAssignments> response = apiInstance.setGenericConnectorOperationsWithHttpInfo(request);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1022,7 +1022,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**Assignments**](Assignments.md)>
+ApiResponse<[**OperationAssignments**](OperationAssignments.md)>
 
 
 ### Authorization

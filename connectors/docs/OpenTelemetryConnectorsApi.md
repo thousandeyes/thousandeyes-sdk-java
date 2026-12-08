@@ -708,7 +708,7 @@ ApiResponse<[**OpenTelemetryConnectors**](OpenTelemetryConnectors.md)>
 
 ## listOpenTelemetryConnectorOperations
 
-> Assignments listOpenTelemetryConnectorOperations(ListOpenTelemetryConnectorOperationsRequest)
+> OperationAssignments listOpenTelemetryConnectorOperations(ListOpenTelemetryConnectorOperationsRequest)
 
 List assigned Operation IDs
 
@@ -742,7 +742,7 @@ public class Example {
                 .id(id)
                 .aid(aid)
                 .build();
-            Assignments result = apiInstance.listOpenTelemetryConnectorOperations(request);
+            OperationAssignments result = apiInstance.listOpenTelemetryConnectorOperations(request);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling OpenTelemetryConnectorsApi#listOpenTelemetryConnectorOperations");
@@ -763,7 +763,7 @@ public class Example {
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 
 ### Authorization
@@ -787,7 +787,7 @@ public class Example {
 
 ## listOpenTelemetryConnectorOperationsWithHttpInfo
 
-> ApiResponse<Assignments> listOpenTelemetryConnectorOperations listOpenTelemetryConnectorOperationsWithHttpInfo(ListOpenTelemetryConnectorOperationsRequest)
+> ApiResponse<OperationAssignments> listOpenTelemetryConnectorOperations listOpenTelemetryConnectorOperationsWithHttpInfo(ListOpenTelemetryConnectorOperationsRequest)
 
 List assigned Operation IDs
 
@@ -822,7 +822,7 @@ public class Example {
                 .id(id)
                 .aid(aid)
                 .build();
-            ApiResponse<Assignments> response = apiInstance.listOpenTelemetryConnectorOperationsWithHttpInfo(request);
+            ApiResponse<OperationAssignments> response = apiInstance.listOpenTelemetryConnectorOperationsWithHttpInfo(request);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -845,7 +845,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**Assignments**](Assignments.md)>
+ApiResponse<[**OperationAssignments**](OperationAssignments.md)>
 
 
 ### Authorization
@@ -881,7 +881,7 @@ ApiResponse<[**Assignments**](Assignments.md)>
 
 ## setOpenTelemetryConnectorOperations
 
-> Assignments setOpenTelemetryConnectorOperations(SetOpenTelemetryConnectorOperationsRequest)
+> OperationAssignments setOpenTelemetryConnectorOperations(SetOpenTelemetryConnectorOperationsRequest)
 
 Replace assigned Operation
 
@@ -917,7 +917,7 @@ public class Example {
                 .requestBody(requestBody)
                 .aid(aid)
                 .build();
-            Assignments result = apiInstance.setOpenTelemetryConnectorOperations(request);
+            OperationAssignments result = apiInstance.setOpenTelemetryConnectorOperations(request);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling OpenTelemetryConnectorsApi#setOpenTelemetryConnectorOperations");
@@ -938,7 +938,7 @@ public class Example {
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 
 ### Authorization
@@ -962,7 +962,7 @@ public class Example {
 
 ## setOpenTelemetryConnectorOperationsWithHttpInfo
 
-> ApiResponse<Assignments> setOpenTelemetryConnectorOperations setOpenTelemetryConnectorOperationsWithHttpInfo(SetOpenTelemetryConnectorOperationsRequest)
+> ApiResponse<OperationAssignments> setOpenTelemetryConnectorOperations setOpenTelemetryConnectorOperationsWithHttpInfo(SetOpenTelemetryConnectorOperationsRequest)
 
 Replace assigned Operation
 
@@ -999,7 +999,7 @@ public class Example {
                 .requestBody(requestBody)
                 .aid(aid)
                 .build();
-            ApiResponse<Assignments> response = apiInstance.setOpenTelemetryConnectorOperationsWithHttpInfo(request);
+            ApiResponse<OperationAssignments> response = apiInstance.setOpenTelemetryConnectorOperationsWithHttpInfo(request);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1022,7 +1022,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**Assignments**](Assignments.md)>
+ApiResponse<[**OperationAssignments**](OperationAssignments.md)>
 
 
 ### Authorization

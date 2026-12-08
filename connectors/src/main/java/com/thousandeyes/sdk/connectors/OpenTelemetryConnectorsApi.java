@@ -19,10 +19,10 @@ import com.thousandeyes.sdk.client.ApiResponse;
 import com.thousandeyes.sdk.utils.Config;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.lang3.reflect.TypeUtils;
-import com.thousandeyes.sdk.connectors.model.Assignments;
 import com.thousandeyes.sdk.connectors.model.Error;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryConnector;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryConnectors;
+import com.thousandeyes.sdk.connectors.model.OperationAssignments;
 import com.thousandeyes.sdk.connectors.model.UnauthorizedError;
 import com.thousandeyes.sdk.connectors.model.ValidationError;
 
@@ -436,11 +436,11 @@ public class OpenTelemetryConnectorsApi {
    * List assigned Operation IDs
    * Returns the IDs of operations assigned to the connector.
    * @param request operation parameters (required)
-   * @return Assignments
+   * @return OperationAssignments
    * @throws ApiException if fails to make API call
    */
-  public Assignments listOpenTelemetryConnectorOperations(ListOpenTelemetryConnectorOperationsRequest request) throws ApiException {
-    ApiResponse<Assignments> response = listOpenTelemetryConnectorOperationsWithHttpInfo(request);
+  public OperationAssignments listOpenTelemetryConnectorOperations(ListOpenTelemetryConnectorOperationsRequest request) throws ApiException {
+    ApiResponse<OperationAssignments> response = listOpenTelemetryConnectorOperationsWithHttpInfo(request);
     return response.getData();
   }
 
@@ -448,10 +448,10 @@ public class OpenTelemetryConnectorsApi {
    * List assigned Operation IDs
    * Returns the IDs of operations assigned to the connector.
    * @param request operation parameters (required)
-   * @return ApiResponse&lt;Assignments&gt;
+   * @return ApiResponse&lt;OperationAssignments&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Assignments> listOpenTelemetryConnectorOperationsWithHttpInfo(ListOpenTelemetryConnectorOperationsRequest request) throws ApiException {
+  public ApiResponse<OperationAssignments> listOpenTelemetryConnectorOperationsWithHttpInfo(ListOpenTelemetryConnectorOperationsRequest request) throws ApiException {
     if (request == null) {
       throw new ApiException(400, "Request must not be null when calling listOpenTelemetryConnectorOperations");
     }
@@ -459,7 +459,7 @@ public class OpenTelemetryConnectorsApi {
 
     var requestBuilder = listOpenTelemetryConnectorOperationsRequestBuilder(request.getId(), request.getAid());
 
-    return apiClient.send(requestBuilder.build(), Assignments.class);
+    return apiClient.send(requestBuilder.build(), OperationAssignments.class);
   }
 
   private void listOpenTelemetryConnectorOperationsValidateRequest(String id) throws ApiException {
@@ -534,11 +534,11 @@ public class OpenTelemetryConnectorsApi {
    * Replace assigned Operation
    * Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
    * @param request operation parameters (required)
-   * @return Assignments
+   * @return OperationAssignments
    * @throws ApiException if fails to make API call
    */
-  public Assignments setOpenTelemetryConnectorOperations(SetOpenTelemetryConnectorOperationsRequest request) throws ApiException {
-    ApiResponse<Assignments> response = setOpenTelemetryConnectorOperationsWithHttpInfo(request);
+  public OperationAssignments setOpenTelemetryConnectorOperations(SetOpenTelemetryConnectorOperationsRequest request) throws ApiException {
+    ApiResponse<OperationAssignments> response = setOpenTelemetryConnectorOperationsWithHttpInfo(request);
     return response.getData();
   }
 
@@ -546,10 +546,10 @@ public class OpenTelemetryConnectorsApi {
    * Replace assigned Operation
    * Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
    * @param request operation parameters (required)
-   * @return ApiResponse&lt;Assignments&gt;
+   * @return ApiResponse&lt;OperationAssignments&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Assignments> setOpenTelemetryConnectorOperationsWithHttpInfo(SetOpenTelemetryConnectorOperationsRequest request) throws ApiException {
+  public ApiResponse<OperationAssignments> setOpenTelemetryConnectorOperationsWithHttpInfo(SetOpenTelemetryConnectorOperationsRequest request) throws ApiException {
     if (request == null) {
       throw new ApiException(400, "Request must not be null when calling setOpenTelemetryConnectorOperations");
     }
@@ -557,7 +557,7 @@ public class OpenTelemetryConnectorsApi {
 
     var requestBuilder = setOpenTelemetryConnectorOperationsRequestBuilder(request.getId(), request.getRequestBody(), request.getAid());
 
-    return apiClient.send(requestBuilder.build(), Assignments.class);
+    return apiClient.send(requestBuilder.build(), OperationAssignments.class);
   }
 
   private void setOpenTelemetryConnectorOperationsValidateRequest(String id, List<String> requestBody) throws ApiException {
