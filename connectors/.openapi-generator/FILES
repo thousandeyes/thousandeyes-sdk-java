@@ -46,6 +46,7 @@ src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryConnectorAuthen
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryConnectorType.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryConnectors.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryEndpointAgentSelectors.java
+src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryLogOperation.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryLogV2AttributeExclusions.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryLogV2Filter.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryLogV2Input.java
@@ -73,6 +74,7 @@ src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryOperations.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetrySelectors.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryTestSelectors.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryTestTypesFilter.java
+src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryTraceOperation.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryTraceV2AttributeExclusions.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryTraceV2Filter.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryTraceV2Input.java

@@ -23,11 +23,11 @@ import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.thousandeyes.sdk.connectors.model.OpenTelemetryLogV2Operation;
+import com.thousandeyes.sdk.connectors.model.OpenTelemetryLogOperation;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryMetricOperation;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryOperationType;
+import com.thousandeyes.sdk.connectors.model.OpenTelemetryTraceOperation;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryTraceV2Input;
-import com.thousandeyes.sdk.connectors.model.OpenTelemetryTraceV2Operation;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryTraceV2Processors;
 import com.thousandeyes.sdk.connectors.model.OperationStatus;
 import com.thousandeyes.sdk.connectors.model.SelfLinks;
@@ -95,7 +95,7 @@ public class OpenTelemetryOperation extends AbstractOpenApiSchema {
             String discriminatorValue = tree.path("signal").asString(null);
             switch (discriminatorValue) {
                 case "log":
-                    deserialized = ctxt.readTreeAsValue(tree, OpenTelemetryLogV2Operation.class);
+                    deserialized = ctxt.readTreeAsValue(tree, OpenTelemetryLogOperation.class);
                     newOpenTelemetryOperation.setActualInstance(deserialized);
                     return newOpenTelemetryOperation;
                 case "metric":
@@ -103,7 +103,7 @@ public class OpenTelemetryOperation extends AbstractOpenApiSchema {
                     newOpenTelemetryOperation.setActualInstance(deserialized);
                     return newOpenTelemetryOperation;
                 case "trace":
-                    deserialized = ctxt.readTreeAsValue(tree, OpenTelemetryTraceV2Operation.class);
+                    deserialized = ctxt.readTreeAsValue(tree, OpenTelemetryTraceOperation.class);
                     newOpenTelemetryOperation.setActualInstance(deserialized);
                     return newOpenTelemetryOperation;
                 default:
@@ -113,30 +113,30 @@ public class OpenTelemetryOperation extends AbstractOpenApiSchema {
             boolean typeCoercion = ctxt.isEnabled(MapperFeature.ALLOW_COERCION_OF_SCALARS);
             int match = 0;
             JsonToken token = tree.asToken();
-            // deserialize OpenTelemetryLogV2Operation
+            // deserialize OpenTelemetryLogOperation
             try {
                 boolean attemptParsing = true;
                 // ensure that we respect type coercion as set on the client ObjectMapper
-                if (OpenTelemetryLogV2Operation.class.equals(Integer.class) || OpenTelemetryLogV2Operation.class.equals(Long.class) || OpenTelemetryLogV2Operation.class.equals(Float.class) || OpenTelemetryLogV2Operation.class.equals(Double.class) || OpenTelemetryLogV2Operation.class.equals(Boolean.class) || OpenTelemetryLogV2Operation.class.equals(String.class)) {
+                if (OpenTelemetryLogOperation.class.equals(Integer.class) || OpenTelemetryLogOperation.class.equals(Long.class) || OpenTelemetryLogOperation.class.equals(Float.class) || OpenTelemetryLogOperation.class.equals(Double.class) || OpenTelemetryLogOperation.class.equals(Boolean.class) || OpenTelemetryLogOperation.class.equals(String.class)) {
                     attemptParsing = typeCoercion;
                     if (!attemptParsing) {
-                        attemptParsing |= ((OpenTelemetryLogV2Operation.class.equals(Integer.class) || OpenTelemetryLogV2Operation.class.equals(Long.class)) && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |= ((OpenTelemetryLogV2Operation.class.equals(Float.class) || OpenTelemetryLogV2Operation.class.equals(Double.class)) && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |= (OpenTelemetryLogV2Operation.class.equals(Boolean.class) && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |= (OpenTelemetryLogV2Operation.class.equals(String.class) && token == JsonToken.VALUE_STRING);
+                        attemptParsing |= ((OpenTelemetryLogOperation.class.equals(Integer.class) || OpenTelemetryLogOperation.class.equals(Long.class)) && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |= ((OpenTelemetryLogOperation.class.equals(Float.class) || OpenTelemetryLogOperation.class.equals(Double.class)) && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |= (OpenTelemetryLogOperation.class.equals(Boolean.class) && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |= (OpenTelemetryLogOperation.class.equals(String.class) && token == JsonToken.VALUE_STRING);
                     }
                 }
                 if (attemptParsing) {
-                    deserialized = ctxt.readTreeAsValue(tree, OpenTelemetryLogV2Operation.class);
+                    deserialized = ctxt.readTreeAsValue(tree, OpenTelemetryLogOperation.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
                     match++;
-                    log.log(Level.FINER, "Input data matches schema 'OpenTelemetryLogV2Operation'");
+                    log.log(Level.FINER, "Input data matches schema 'OpenTelemetryLogOperation'");
                 }
             } catch (Exception e) {
                 // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'OpenTelemetryLogV2Operation'", e);
+                log.log(Level.FINER, "Input data does not match schema 'OpenTelemetryLogOperation'", e);
             }
 
             // deserialize OpenTelemetryMetricOperation
@@ -165,30 +165,30 @@ public class OpenTelemetryOperation extends AbstractOpenApiSchema {
                 log.log(Level.FINER, "Input data does not match schema 'OpenTelemetryMetricOperation'", e);
             }
 
-            // deserialize OpenTelemetryTraceV2Operation
+            // deserialize OpenTelemetryTraceOperation
             try {
                 boolean attemptParsing = true;
                 // ensure that we respect type coercion as set on the client ObjectMapper
-                if (OpenTelemetryTraceV2Operation.class.equals(Integer.class) || OpenTelemetryTraceV2Operation.class.equals(Long.class) || OpenTelemetryTraceV2Operation.class.equals(Float.class) || OpenTelemetryTraceV2Operation.class.equals(Double.class) || OpenTelemetryTraceV2Operation.class.equals(Boolean.class) || OpenTelemetryTraceV2Operation.class.equals(String.class)) {
+                if (OpenTelemetryTraceOperation.class.equals(Integer.class) || OpenTelemetryTraceOperation.class.equals(Long.class) || OpenTelemetryTraceOperation.class.equals(Float.class) || OpenTelemetryTraceOperation.class.equals(Double.class) || OpenTelemetryTraceOperation.class.equals(Boolean.class) || OpenTelemetryTraceOperation.class.equals(String.class)) {
                     attemptParsing = typeCoercion;
                     if (!attemptParsing) {
-                        attemptParsing |= ((OpenTelemetryTraceV2Operation.class.equals(Integer.class) || OpenTelemetryTraceV2Operation.class.equals(Long.class)) && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |= ((OpenTelemetryTraceV2Operation.class.equals(Float.class) || OpenTelemetryTraceV2Operation.class.equals(Double.class)) && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |= (OpenTelemetryTraceV2Operation.class.equals(Boolean.class) && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |= (OpenTelemetryTraceV2Operation.class.equals(String.class) && token == JsonToken.VALUE_STRING);
+                        attemptParsing |= ((OpenTelemetryTraceOperation.class.equals(Integer.class) || OpenTelemetryTraceOperation.class.equals(Long.class)) && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |= ((OpenTelemetryTraceOperation.class.equals(Float.class) || OpenTelemetryTraceOperation.class.equals(Double.class)) && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |= (OpenTelemetryTraceOperation.class.equals(Boolean.class) && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |= (OpenTelemetryTraceOperation.class.equals(String.class) && token == JsonToken.VALUE_STRING);
                     }
                 }
                 if (attemptParsing) {
-                    deserialized = ctxt.readTreeAsValue(tree, OpenTelemetryTraceV2Operation.class);
+                    deserialized = ctxt.readTreeAsValue(tree, OpenTelemetryTraceOperation.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
                     match++;
-                    log.log(Level.FINER, "Input data matches schema 'OpenTelemetryTraceV2Operation'");
+                    log.log(Level.FINER, "Input data matches schema 'OpenTelemetryTraceOperation'");
                 }
             } catch (Exception e) {
                 // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'OpenTelemetryTraceV2Operation'", e);
+                log.log(Level.FINER, "Input data does not match schema 'OpenTelemetryTraceOperation'", e);
             }
 
             if (match == 1) {
@@ -215,7 +215,7 @@ public class OpenTelemetryOperation extends AbstractOpenApiSchema {
         super("oneOf", Boolean.FALSE);
     }
 
-    public OpenTelemetryOperation(OpenTelemetryLogV2Operation o) {
+    public OpenTelemetryOperation(OpenTelemetryLogOperation o) {
         super("oneOf", Boolean.FALSE);
         setActualInstance(o);
     }
@@ -225,21 +225,21 @@ public class OpenTelemetryOperation extends AbstractOpenApiSchema {
         setActualInstance(o);
     }
 
-    public OpenTelemetryOperation(OpenTelemetryTraceV2Operation o) {
+    public OpenTelemetryOperation(OpenTelemetryTraceOperation o) {
         super("oneOf", Boolean.FALSE);
         setActualInstance(o);
     }
 
     static {
-        schemas.put("OpenTelemetryLogV2Operation", OpenTelemetryLogV2Operation.class);
+        schemas.put("OpenTelemetryLogOperation", OpenTelemetryLogOperation.class);
         schemas.put("OpenTelemetryMetricOperation", OpenTelemetryMetricOperation.class);
-        schemas.put("OpenTelemetryTraceV2Operation", OpenTelemetryTraceV2Operation.class);
+        schemas.put("OpenTelemetryTraceOperation", OpenTelemetryTraceOperation.class);
         JSON.registerDescendants(OpenTelemetryOperation.class, Collections.unmodifiableMap(schemas));
         // Initialize and register the discriminator mappings.
         Map<String, Class<?>> mappings = new HashMap<String, Class<?>>();
-        mappings.put("log", OpenTelemetryLogV2Operation.class);
+        mappings.put("log", OpenTelemetryLogOperation.class);
         mappings.put("metric", OpenTelemetryMetricOperation.class);
-        mappings.put("trace", OpenTelemetryTraceV2Operation.class);
+        mappings.put("trace", OpenTelemetryTraceOperation.class);
         mappings.put("OpenTelemetryOperation", OpenTelemetryOperation.class);
         JSON.registerDiscriminator(OpenTelemetryOperation.class, "signal", mappings);
     }
@@ -252,14 +252,14 @@ public class OpenTelemetryOperation extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * OpenTelemetryLogV2Operation, OpenTelemetryMetricOperation, OpenTelemetryTraceV2Operation
+     * OpenTelemetryLogOperation, OpenTelemetryMetricOperation, OpenTelemetryTraceOperation
      *
      * It could be an instance of the 'oneOf' schemas.
      * The oneOf child schemas may themselves be a composed schema (allOf, anyOf, oneOf).
      */
     @Override
     public void setActualInstance(Object instance) {
-        if (JSON.isInstanceOf(OpenTelemetryLogV2Operation.class, instance, new HashSet<Class<?>>())) {
+        if (JSON.isInstanceOf(OpenTelemetryLogOperation.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
@@ -269,19 +269,19 @@ public class OpenTelemetryOperation extends AbstractOpenApiSchema {
             return;
         }
 
-        if (JSON.isInstanceOf(OpenTelemetryTraceV2Operation.class, instance, new HashSet<Class<?>>())) {
+        if (JSON.isInstanceOf(OpenTelemetryTraceOperation.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be OpenTelemetryLogV2Operation, OpenTelemetryMetricOperation, OpenTelemetryTraceV2Operation");
+        throw new RuntimeException("Invalid instance type. Must be OpenTelemetryLogOperation, OpenTelemetryMetricOperation, OpenTelemetryTraceOperation");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * OpenTelemetryLogV2Operation, OpenTelemetryMetricOperation, OpenTelemetryTraceV2Operation
+     * OpenTelemetryLogOperation, OpenTelemetryMetricOperation, OpenTelemetryTraceOperation
      *
-     * @return The actual instance (OpenTelemetryLogV2Operation, OpenTelemetryMetricOperation, OpenTelemetryTraceV2Operation)
+     * @return The actual instance (OpenTelemetryLogOperation, OpenTelemetryMetricOperation, OpenTelemetryTraceOperation)
      */
     @Override
     public Object getActualInstance() {
@@ -289,14 +289,14 @@ public class OpenTelemetryOperation extends AbstractOpenApiSchema {
     }
 
     /**
-     * Get the actual instance of `OpenTelemetryLogV2Operation`. If the actual instance is not `OpenTelemetryLogV2Operation`,
+     * Get the actual instance of `OpenTelemetryLogOperation`. If the actual instance is not `OpenTelemetryLogOperation`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `OpenTelemetryLogV2Operation`
-     * @throws ClassCastException if the instance is not `OpenTelemetryLogV2Operation`
+     * @return The actual instance of `OpenTelemetryLogOperation`
+     * @throws ClassCastException if the instance is not `OpenTelemetryLogOperation`
      */
-    public OpenTelemetryLogV2Operation getOpenTelemetryLogV2Operation() throws ClassCastException {
-        return (OpenTelemetryLogV2Operation)super.getActualInstance();
+    public OpenTelemetryLogOperation getOpenTelemetryLogOperation() throws ClassCastException {
+        return (OpenTelemetryLogOperation)super.getActualInstance();
     }
 
     /**
@@ -311,14 +311,14 @@ public class OpenTelemetryOperation extends AbstractOpenApiSchema {
     }
 
     /**
-     * Get the actual instance of `OpenTelemetryTraceV2Operation`. If the actual instance is not `OpenTelemetryTraceV2Operation`,
+     * Get the actual instance of `OpenTelemetryTraceOperation`. If the actual instance is not `OpenTelemetryTraceOperation`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `OpenTelemetryTraceV2Operation`
-     * @throws ClassCastException if the instance is not `OpenTelemetryTraceV2Operation`
+     * @return The actual instance of `OpenTelemetryTraceOperation`
+     * @throws ClassCastException if the instance is not `OpenTelemetryTraceOperation`
      */
-    public OpenTelemetryTraceV2Operation getOpenTelemetryTraceV2Operation() throws ClassCastException {
-        return (OpenTelemetryTraceV2Operation)super.getActualInstance();
+    public OpenTelemetryTraceOperation getOpenTelemetryTraceOperation() throws ClassCastException {
+        return (OpenTelemetryTraceOperation)super.getActualInstance();
     }
 
 

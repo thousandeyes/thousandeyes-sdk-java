@@ -42,11 +42,12 @@ class OperationContractTest {
                 .dataModelVersion(OpenTelemetryLogV2Operation.DataModelVersionEnum.V2)
                 .input(new OpenTelemetryLogV2Input().sources(List.of(OpenTelemetryLogV2Source.ACTIVITY_LOG)))
                 .processors(new OpenTelemetryLogV2Processors().filter(new OpenTelemetryLogV2Filter().attributesFilter(new OpenTelemetryLogV2AttributeExclusions().exclude(List.of(V2LogAttributeFilterName.USER_EMAIL)))));
-            var value = new OpenTelemetryOperation(leaf);
+            var value = new OpenTelemetryOperation(new OpenTelemetryLogOperation(leaf));
             String wire = mapper.writeValueAsString(value);
             assertFalse(mapper.readTree(wire).get("enabled").asBoolean());
             var decoded = mapper.readValue(wire, OpenTelemetryOperation.class);
-            assertInstanceOf(OpenTelemetryLogV2Operation.class, decoded.getActualInstance());
+            assertInstanceOf(OpenTelemetryLogOperation.class, decoded.getActualInstance());
+            assertInstanceOf(OpenTelemetryLogV2Operation.class, ((OpenTelemetryLogOperation) decoded.getActualInstance()).getActualInstance());
             assertEquals(mapper.readTree(wire), mapper.readTree(mapper.writeValueAsString(decoded)));
         }
         {
@@ -55,11 +56,12 @@ class OperationContractTest {
                 .dataModelVersion(OpenTelemetryTraceV2Operation.DataModelVersionEnum.V2)
                 .input(new OpenTelemetryTraceV2Input().sources(List.of(OpenTelemetryTraceV2Source.HAR)))
                 .processors(new OpenTelemetryTraceV2Processors().filter(new OpenTelemetryTraceV2Filter().attributesFilter(new OpenTelemetryTraceV2AttributeExclusions().exclude(List.of(V2TraceAttributeFilterName.CLOUD_PROVIDER))).testTypesFilter(new OpenTelemetryTestTypesFilter().include(List.of(TestType.HTTP_SERVER)))));
-            var value = new OpenTelemetryOperation(leaf);
+            var value = new OpenTelemetryOperation(new OpenTelemetryTraceOperation(leaf));
             String wire = mapper.writeValueAsString(value);
             assertFalse(mapper.readTree(wire).get("enabled").asBoolean());
             var decoded = mapper.readValue(wire, OpenTelemetryOperation.class);
-            assertInstanceOf(OpenTelemetryTraceV2Operation.class, decoded.getActualInstance());
+            assertInstanceOf(OpenTelemetryTraceOperation.class, decoded.getActualInstance());
+            assertInstanceOf(OpenTelemetryTraceV2Operation.class, ((OpenTelemetryTraceOperation) decoded.getActualInstance()).getActualInstance());
             assertEquals(mapper.readTree(wire), mapper.readTree(mapper.writeValueAsString(decoded)));
         }
     }
@@ -90,7 +92,8 @@ class OperationContractTest {
         var list = mapper.readValue(wire, OpenTelemetryOperations.class);
         assertEquals(2, list.getItems().size());
         assertInstanceOf(OpenTelemetryMetricOperation.class, list.getItems().get(0).getActualInstance());
-        assertInstanceOf(OpenTelemetryLogV2Operation.class, list.getItems().get(1).getActualInstance());
+        assertInstanceOf(OpenTelemetryLogOperation.class, list.getItems().get(1).getActualInstance());
+        assertInstanceOf(OpenTelemetryLogV2Operation.class, list.getItems().get(1).getOpenTelemetryLogOperation().getActualInstance());
         for (String auth : List.of(
             "{\"type\":\"basic\",\"username\":\"u\",\"password\":\"p\"}",
             "{\"type\":\"bearer-token\",\"token\":\"t\"}",
