@@ -19,10 +19,10 @@ import com.thousandeyes.sdk.client.ApiResponse;
 import com.thousandeyes.sdk.utils.Config;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.lang3.reflect.TypeUtils;
-import com.thousandeyes.sdk.connectors.model.Assignments;
 import com.thousandeyes.sdk.connectors.model.ConjurConnector;
 import com.thousandeyes.sdk.connectors.model.ConjurConnectors;
 import com.thousandeyes.sdk.connectors.model.Error;
+import com.thousandeyes.sdk.connectors.model.OperationAssignments;
 import com.thousandeyes.sdk.connectors.model.UnauthorizedError;
 import com.thousandeyes.sdk.connectors.model.ValidationError;
 
@@ -370,11 +370,11 @@ public class CyberArkConjurConnectorsApi {
    * List operation IDs for a Conjur connector
    * Returns a list of operation IDs assigned to a CyberArk Conjur connector.
    * @param request operation parameters (required)
-   * @return Assignments
+   * @return OperationAssignments
    * @throws ApiException if fails to make API call
    */
-  public Assignments getConjurConnectorOperations(GetConjurConnectorOperationsRequest request) throws ApiException {
-    ApiResponse<Assignments> response = getConjurConnectorOperationsWithHttpInfo(request);
+  public OperationAssignments getConjurConnectorOperations(GetConjurConnectorOperationsRequest request) throws ApiException {
+    ApiResponse<OperationAssignments> response = getConjurConnectorOperationsWithHttpInfo(request);
     return response.getData();
   }
 
@@ -382,10 +382,10 @@ public class CyberArkConjurConnectorsApi {
    * List operation IDs for a Conjur connector
    * Returns a list of operation IDs assigned to a CyberArk Conjur connector.
    * @param request operation parameters (required)
-   * @return ApiResponse&lt;Assignments&gt;
+   * @return ApiResponse&lt;OperationAssignments&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Assignments> getConjurConnectorOperationsWithHttpInfo(GetConjurConnectorOperationsRequest request) throws ApiException {
+  public ApiResponse<OperationAssignments> getConjurConnectorOperationsWithHttpInfo(GetConjurConnectorOperationsRequest request) throws ApiException {
     if (request == null) {
       throw new ApiException(400, "Request must not be null when calling getConjurConnectorOperations");
     }
@@ -393,7 +393,7 @@ public class CyberArkConjurConnectorsApi {
 
     var requestBuilder = getConjurConnectorOperationsRequestBuilder(request.getId(), request.getAid());
 
-    return apiClient.send(requestBuilder.build(), Assignments.class);
+    return apiClient.send(requestBuilder.build(), OperationAssignments.class);
   }
 
   private void getConjurConnectorOperationsValidateRequest(String id) throws ApiException {
@@ -550,11 +550,11 @@ public class CyberArkConjurConnectorsApi {
    * Assign operations to a Conjur connector
    * Assigns operations to a CyberArk Conjur connector. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if operations are changed.
    * @param request operation parameters (required)
-   * @return Assignments
+   * @return OperationAssignments
    * @throws ApiException if fails to make API call
    */
-  public Assignments setConjurConnectorOperations(SetConjurConnectorOperationsRequest request) throws ApiException {
-    ApiResponse<Assignments> response = setConjurConnectorOperationsWithHttpInfo(request);
+  public OperationAssignments setConjurConnectorOperations(SetConjurConnectorOperationsRequest request) throws ApiException {
+    ApiResponse<OperationAssignments> response = setConjurConnectorOperationsWithHttpInfo(request);
     return response.getData();
   }
 
@@ -562,10 +562,10 @@ public class CyberArkConjurConnectorsApi {
    * Assign operations to a Conjur connector
    * Assigns operations to a CyberArk Conjur connector. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if operations are changed.
    * @param request operation parameters (required)
-   * @return ApiResponse&lt;Assignments&gt;
+   * @return ApiResponse&lt;OperationAssignments&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Assignments> setConjurConnectorOperationsWithHttpInfo(SetConjurConnectorOperationsRequest request) throws ApiException {
+  public ApiResponse<OperationAssignments> setConjurConnectorOperationsWithHttpInfo(SetConjurConnectorOperationsRequest request) throws ApiException {
     if (request == null) {
       throw new ApiException(400, "Request must not be null when calling setConjurConnectorOperations");
     }
@@ -573,7 +573,7 @@ public class CyberArkConjurConnectorsApi {
 
     var requestBuilder = setConjurConnectorOperationsRequestBuilder(request.getId(), request.getConfirmDisabledObjects(), request.getRequestBody(), request.getAid());
 
-    return apiClient.send(requestBuilder.build(), Assignments.class);
+    return apiClient.send(requestBuilder.build(), OperationAssignments.class);
   }
 
   private void setConjurConnectorOperationsValidateRequest(String id, Boolean confirmDisabledObjects, List<String> requestBody) throws ApiException {

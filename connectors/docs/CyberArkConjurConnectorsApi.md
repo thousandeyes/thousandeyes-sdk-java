@@ -545,7 +545,7 @@ ApiResponse<[**ConjurConnector**](ConjurConnector.md)>
 
 ## getConjurConnectorOperations
 
-> Assignments getConjurConnectorOperations(GetConjurConnectorOperationsRequest)
+> OperationAssignments getConjurConnectorOperations(GetConjurConnectorOperationsRequest)
 
 List operation IDs for a Conjur connector
 
@@ -579,7 +579,7 @@ public class Example {
                 .id(id)
                 .aid(aid)
                 .build();
-            Assignments result = apiInstance.getConjurConnectorOperations(request);
+            OperationAssignments result = apiInstance.getConjurConnectorOperations(request);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling CyberArkConjurConnectorsApi#getConjurConnectorOperations");
@@ -600,7 +600,7 @@ public class Example {
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 
 ### Authorization
@@ -624,7 +624,7 @@ public class Example {
 
 ## getConjurConnectorOperationsWithHttpInfo
 
-> ApiResponse<Assignments> getConjurConnectorOperations getConjurConnectorOperationsWithHttpInfo(GetConjurConnectorOperationsRequest)
+> ApiResponse<OperationAssignments> getConjurConnectorOperations getConjurConnectorOperationsWithHttpInfo(GetConjurConnectorOperationsRequest)
 
 List operation IDs for a Conjur connector
 
@@ -659,7 +659,7 @@ public class Example {
                 .id(id)
                 .aid(aid)
                 .build();
-            ApiResponse<Assignments> response = apiInstance.getConjurConnectorOperationsWithHttpInfo(request);
+            ApiResponse<OperationAssignments> response = apiInstance.getConjurConnectorOperationsWithHttpInfo(request);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -682,7 +682,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**Assignments**](Assignments.md)>
+ApiResponse<[**OperationAssignments**](OperationAssignments.md)>
 
 
 ### Authorization
@@ -886,7 +886,7 @@ ApiResponse<[**ConjurConnectors**](ConjurConnectors.md)>
 
 ## setConjurConnectorOperations
 
-> Assignments setConjurConnectorOperations(SetConjurConnectorOperationsRequest)
+> OperationAssignments setConjurConnectorOperations(SetConjurConnectorOperationsRequest)
 
 Assign operations to a Conjur connector
 
@@ -924,7 +924,7 @@ public class Example {
                 .requestBody(requestBody)
                 .aid(aid)
                 .build();
-            Assignments result = apiInstance.setConjurConnectorOperations(request);
+            OperationAssignments result = apiInstance.setConjurConnectorOperations(request);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling CyberArkConjurConnectorsApi#setConjurConnectorOperations");
@@ -945,7 +945,7 @@ public class Example {
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 
 ### Authorization
@@ -969,7 +969,7 @@ public class Example {
 
 ## setConjurConnectorOperationsWithHttpInfo
 
-> ApiResponse<Assignments> setConjurConnectorOperations setConjurConnectorOperationsWithHttpInfo(SetConjurConnectorOperationsRequest)
+> ApiResponse<OperationAssignments> setConjurConnectorOperations setConjurConnectorOperationsWithHttpInfo(SetConjurConnectorOperationsRequest)
 
 Assign operations to a Conjur connector
 
@@ -1008,7 +1008,7 @@ public class Example {
                 .requestBody(requestBody)
                 .aid(aid)
                 .build();
-            ApiResponse<Assignments> response = apiInstance.setConjurConnectorOperationsWithHttpInfo(request);
+            ApiResponse<OperationAssignments> response = apiInstance.setConjurConnectorOperationsWithHttpInfo(request);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1031,7 +1031,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**Assignments**](Assignments.md)>
+ApiResponse<[**OperationAssignments**](OperationAssignments.md)>
 
 
 ### Authorization

@@ -540,7 +540,7 @@ ApiResponse<[**PanoramaConnector**](PanoramaConnector.md)>
 
 ## getPanoramaConnectorOperations
 
-> Assignments getPanoramaConnectorOperations(GetPanoramaConnectorOperationsRequest)
+> OperationAssignments getPanoramaConnectorOperations(GetPanoramaConnectorOperationsRequest)
 
 List operation IDs for Panorama connector
 
@@ -574,7 +574,7 @@ public class Example {
                 .id(id)
                 .aid(aid)
                 .build();
-            Assignments result = apiInstance.getPanoramaConnectorOperations(request);
+            OperationAssignments result = apiInstance.getPanoramaConnectorOperations(request);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling PanoramaConnectorsApi#getPanoramaConnectorOperations");
@@ -595,7 +595,7 @@ public class Example {
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 
 ### Authorization
@@ -619,7 +619,7 @@ public class Example {
 
 ## getPanoramaConnectorOperationsWithHttpInfo
 
-> ApiResponse<Assignments> getPanoramaConnectorOperations getPanoramaConnectorOperationsWithHttpInfo(GetPanoramaConnectorOperationsRequest)
+> ApiResponse<OperationAssignments> getPanoramaConnectorOperations getPanoramaConnectorOperationsWithHttpInfo(GetPanoramaConnectorOperationsRequest)
 
 List operation IDs for Panorama connector
 
@@ -654,7 +654,7 @@ public class Example {
                 .id(id)
                 .aid(aid)
                 .build();
-            ApiResponse<Assignments> response = apiInstance.getPanoramaConnectorOperationsWithHttpInfo(request);
+            ApiResponse<OperationAssignments> response = apiInstance.getPanoramaConnectorOperationsWithHttpInfo(request);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -677,7 +677,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**Assignments**](Assignments.md)>
+ApiResponse<[**OperationAssignments**](OperationAssignments.md)>
 
 
 ### Authorization
@@ -881,7 +881,7 @@ ApiResponse<[**PanoramaConnectors**](PanoramaConnectors.md)>
 
 ## setPanoramaConnectorOperations
 
-> Assignments setPanoramaConnectorOperations(SetPanoramaConnectorOperationsRequest)
+> OperationAssignments setPanoramaConnectorOperations(SetPanoramaConnectorOperationsRequest)
 
 Assign operations to Panorama connector
 
@@ -917,7 +917,7 @@ public class Example {
                 .requestBody(requestBody)
                 .aid(aid)
                 .build();
-            Assignments result = apiInstance.setPanoramaConnectorOperations(request);
+            OperationAssignments result = apiInstance.setPanoramaConnectorOperations(request);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling PanoramaConnectorsApi#setPanoramaConnectorOperations");
@@ -938,7 +938,7 @@ public class Example {
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 
 ### Authorization
@@ -962,7 +962,7 @@ public class Example {
 
 ## setPanoramaConnectorOperationsWithHttpInfo
 
-> ApiResponse<Assignments> setPanoramaConnectorOperations setPanoramaConnectorOperationsWithHttpInfo(SetPanoramaConnectorOperationsRequest)
+> ApiResponse<OperationAssignments> setPanoramaConnectorOperations setPanoramaConnectorOperationsWithHttpInfo(SetPanoramaConnectorOperationsRequest)
 
 Assign operations to Panorama connector
 
@@ -999,7 +999,7 @@ public class Example {
                 .requestBody(requestBody)
                 .aid(aid)
                 .build();
-            ApiResponse<Assignments> response = apiInstance.setPanoramaConnectorOperationsWithHttpInfo(request);
+            ApiResponse<OperationAssignments> response = apiInstance.setPanoramaConnectorOperationsWithHttpInfo(request);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1022,7 +1022,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**Assignments**](Assignments.md)>
+ApiResponse<[**OperationAssignments**](OperationAssignments.md)>
 
 
 ### Authorization
