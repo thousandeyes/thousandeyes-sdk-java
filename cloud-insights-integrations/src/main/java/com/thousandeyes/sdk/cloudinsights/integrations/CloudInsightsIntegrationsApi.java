@@ -65,7 +65,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Create AWS flow logs monitoring integration
-   * Creates a new AWS flow logs monitoring integration.
+   * Creates a new AWS flow logs monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return AwsMonitoringIntegration
    * @throws ApiException if fails to make API call
@@ -77,7 +77,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Create AWS flow logs monitoring integration
-   * Creates a new AWS flow logs monitoring integration.
+   * Creates a new AWS flow logs monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return ApiResponse&lt;AwsMonitoringIntegration&gt;
    * @throws ApiException if fails to make API call
@@ -164,7 +164,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Create AWS inventory monitoring integration
-   * Creates a new AWS inventory monitoring integration.
+   * Creates a new AWS inventory monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return AwsMonitoringIntegration
    * @throws ApiException if fails to make API call
@@ -176,7 +176,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Create AWS inventory monitoring integration
-   * Creates a new AWS inventory monitoring integration.
+   * Creates a new AWS inventory monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return ApiResponse&lt;AwsMonitoringIntegration&gt;
    * @throws ApiException if fails to make API call
@@ -263,7 +263,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Create Azure flow logs monitoring integration
-   * Creates a new Azure flow logs monitoring integration.
+   * Creates a new Azure flow logs monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return AzureMonitoringIntegration
    * @throws ApiException if fails to make API call
@@ -275,7 +275,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Create Azure flow logs monitoring integration
-   * Creates a new Azure flow logs monitoring integration.
+   * Creates a new Azure flow logs monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return ApiResponse&lt;AzureMonitoringIntegration&gt;
    * @throws ApiException if fails to make API call
@@ -362,7 +362,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Create Azure inventory monitoring integration
-   * Creates a new Azure inventory monitoring integration.
+   * Creates a new Azure inventory monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return AzureMonitoringIntegration
    * @throws ApiException if fails to make API call
@@ -374,7 +374,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Create Azure inventory monitoring integration
-   * Creates a new Azure inventory monitoring integration.
+   * Creates a new Azure inventory monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return ApiResponse&lt;AzureMonitoringIntegration&gt;
    * @throws ApiException if fails to make API call
@@ -461,7 +461,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Delete AWS integration
-   * Deletes a specific AWS inventory or flow logs monitoring integration using the AWS integration ID.
+   * Deletes a specific AWS inventory or flow logs monitoring integration using the AWS integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @throws ApiException if fails to make API call
    */
@@ -471,7 +471,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Delete AWS integration
-   * Deletes a specific AWS inventory or flow logs monitoring integration using the AWS integration ID.
+   * Deletes a specific AWS inventory or flow logs monitoring integration using the AWS integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return ApiResponse&lt;Void&gt;
    * @throws ApiException if fails to make API call
@@ -557,7 +557,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Delete Azure integration
-   * Deletes a specific Azure inventory or flow logs monitoring integration using the Azure integration ID.
+   * Deletes a specific Azure inventory or flow logs monitoring integration using the Azure integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @throws ApiException if fails to make API call
    */
@@ -567,7 +567,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Delete Azure integration
-   * Deletes a specific Azure inventory or flow logs monitoring integration using the Azure integration ID.
+   * Deletes a specific Azure inventory or flow logs monitoring integration using the Azure integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return ApiResponse&lt;Void&gt;
    * @throws ApiException if fails to make API call
@@ -653,7 +653,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Get AWS flow logs monitoring IAM policies
-   * Retrieves the AWS IAM policies required to configure an AWS flow logs monitoring integration in JSON string format for the authenticated account group.
+   * Retrieves the AWS IAM policies required to configure an AWS flow logs monitoring integration in JSON string format for the authenticated account group.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return String
    * @throws ApiException if fails to make API call
@@ -665,7 +665,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Get AWS flow logs monitoring IAM policies
-   * Retrieves the AWS IAM policies required to configure an AWS flow logs monitoring integration in JSON string format for the authenticated account group.
+   * Retrieves the AWS IAM policies required to configure an AWS flow logs monitoring integration in JSON string format for the authenticated account group.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return ApiResponse&lt;String&gt;
    * @throws ApiException if fails to make API call
@@ -735,7 +735,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Get AWS inventory monitoring IAM policies
-   * Retrieves the AWS IAM policies required to configure an AWS inventory monitoring integration in JSON string format for the authenticated account group.
+   * Retrieves the AWS IAM policies required to configure an AWS inventory monitoring integration in JSON string format for the authenticated account group.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return String
    * @throws ApiException if fails to make API call
@@ -747,7 +747,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Get AWS inventory monitoring IAM policies
-   * Retrieves the AWS IAM policies required to configure an AWS inventory monitoring integration in JSON string format for the authenticated account group.
+   * Retrieves the AWS IAM policies required to configure an AWS inventory monitoring integration in JSON string format for the authenticated account group.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return ApiResponse&lt;String&gt;
    * @throws ApiException if fails to make API call
@@ -817,7 +817,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Get AWS integration
-   * Retrieves details for a specific AWS inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.
+   * Retrieves details for a specific AWS inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return AwsMonitoringIntegration
    * @throws ApiException if fails to make API call
@@ -829,7 +829,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Get AWS integration
-   * Retrieves details for a specific AWS inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.
+   * Retrieves details for a specific AWS inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return ApiResponse&lt;AwsMonitoringIntegration&gt;
    * @throws ApiException if fails to make API call
@@ -915,7 +915,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * List AWS integrations
-   * Retrieves all AWS inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.
+   * Retrieves all AWS inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return AwsMonitoringIntegrations
    * @throws ApiException if fails to make API call
@@ -927,7 +927,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * List AWS integrations
-   * Retrieves all AWS inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.
+   * Retrieves all AWS inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return ApiResponse&lt;AwsMonitoringIntegrations&gt;
    * @throws ApiException if fails to make API call
@@ -997,7 +997,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * List Azure integrations
-   * Retrieves all Azure inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.
+   * Retrieves all Azure inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return AzureMonitoringIntegrations
    * @throws ApiException if fails to make API call
@@ -1009,7 +1009,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * List Azure integrations
-   * Retrieves all Azure inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.
+   * Retrieves all Azure inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return ApiResponse&lt;AzureMonitoringIntegrations&gt;
    * @throws ApiException if fails to make API call
@@ -1079,7 +1079,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Get Azure integration
-   * Retrieves details for a specific Azure inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.
+   * Retrieves details for a specific Azure inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return AzureMonitoringIntegration
    * @throws ApiException if fails to make API call
@@ -1091,7 +1091,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Get Azure integration
-   * Retrieves details for a specific Azure inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.
+   * Retrieves details for a specific Azure inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return ApiResponse&lt;AzureMonitoringIntegration&gt;
    * @throws ApiException if fails to make API call
@@ -1177,7 +1177,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Update Azure flow logs monitoring integration
-   * Updates an existing Azure flow logs monitoring integration.
+   * Updates an existing Azure flow logs monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return AzureMonitoringIntegration
    * @throws ApiException if fails to make API call
@@ -1189,7 +1189,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Update Azure flow logs monitoring integration
-   * Updates an existing Azure flow logs monitoring integration.
+   * Updates an existing Azure flow logs monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return ApiResponse&lt;AzureMonitoringIntegration&gt;
    * @throws ApiException if fails to make API call
@@ -1292,7 +1292,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Update Azure inventory monitoring integration
-   * Updates an existing Azure inventory monitoring integration.
+   * Updates an existing Azure inventory monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return AzureMonitoringIntegration
    * @throws ApiException if fails to make API call
@@ -1304,7 +1304,7 @@ public class CloudInsightsIntegrationsApi {
 
   /**
    * Update Azure inventory monitoring integration
-   * Updates an existing Azure inventory monitoring integration.
+   * Updates an existing Azure inventory monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
    * @param request operation parameters (required)
    * @return ApiResponse&lt;AzureMonitoringIntegration&gt;
    * @throws ApiException if fails to make API call

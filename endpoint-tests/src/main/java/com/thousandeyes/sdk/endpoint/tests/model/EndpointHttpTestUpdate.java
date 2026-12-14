@@ -20,9 +20,14 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.thousandeyes.sdk.endpoint.tests.model.EndpointTestPatchAgentSelectorType;
 import com.thousandeyes.sdk.endpoint.tests.model.EndpointTestProtocol;
 import com.thousandeyes.sdk.endpoint.tests.model.TestInterval;
 import com.thousandeyes.sdk.endpoint.tests.model.TestProbeMode;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.UUID;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -35,6 +40,10 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   EndpointHttpTestUpdate.JSON_PROPERTY_PROTOCOL,
   EndpointHttpTestUpdate.JSON_PROPERTY_IS_ENABLED,
   EndpointHttpTestUpdate.JSON_PROPERTY_TCP_PROBE_MODE,
+  EndpointHttpTestUpdate.JSON_PROPERTY_AGENT_SELECTOR_TYPE,
+  EndpointHttpTestUpdate.JSON_PROPERTY_AGENTS,
+  EndpointHttpTestUpdate.JSON_PROPERTY_TAG_IDS,
+  EndpointHttpTestUpdate.JSON_PROPERTY_MAX_MACHINES,
   EndpointHttpTestUpdate.JSON_PROPERTY_URL
 })
 @jakarta.annotation.Generated(value = "com.thousandeyes.api.codegen.ThousandeyesJavaGenerator")
@@ -53,6 +62,18 @@ public class EndpointHttpTestUpdate {
 
   public static final String JSON_PROPERTY_TCP_PROBE_MODE = "tcpProbeMode";
   private TestProbeMode tcpProbeMode = TestProbeMode.AUTO;
+
+  public static final String JSON_PROPERTY_AGENT_SELECTOR_TYPE = "agentSelectorType";
+  private EndpointTestPatchAgentSelectorType agentSelectorType;
+
+  public static final String JSON_PROPERTY_AGENTS = "agents";
+  private List<UUID> agents;
+
+  public static final String JSON_PROPERTY_TAG_IDS = "tagIds";
+  private List<String> tagIds;
+
+  public static final String JSON_PROPERTY_MAX_MACHINES = "maxMachines";
+  private Integer maxMachines;
 
   public static final String JSON_PROPERTY_URL = "url";
   private String url;
@@ -185,6 +206,123 @@ public class EndpointHttpTestUpdate {
   }
 
 
+  public EndpointHttpTestUpdate agentSelectorType(EndpointTestPatchAgentSelectorType agentSelectorType) {
+    this.agentSelectorType = agentSelectorType;
+    return this;
+  }
+
+   /**
+   * Get agentSelectorType
+   * @return agentSelectorType
+  **/
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_AGENT_SELECTOR_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public EndpointTestPatchAgentSelectorType getAgentSelectorType() {
+    return agentSelectorType;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_AGENT_SELECTOR_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAgentSelectorType(EndpointTestPatchAgentSelectorType agentSelectorType) {
+    this.agentSelectorType = agentSelectorType;
+  }
+
+
+  public EndpointHttpTestUpdate agents(List<UUID> agents) {
+    this.agents = agents;
+    return this;
+  }
+
+  public EndpointHttpTestUpdate addAgentsItem(UUID agentsItem) {
+    if (this.agents == null) {
+      this.agents = new ArrayList<>();
+    }
+    this.agents.add(agentsItem);
+    return this;
+  }
+
+   /**
+   * Replacement agent UUIDs. Only valid for specific-agents.
+   * @return agents
+  **/
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_AGENTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public List<UUID> getAgents() {
+    return agents;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_AGENTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAgents(List<UUID> agents) {
+    this.agents = agents;
+  }
+
+
+  public EndpointHttpTestUpdate tagIds(List<String> tagIds) {
+    this.tagIds = tagIds;
+    return this;
+  }
+
+  public EndpointHttpTestUpdate addTagIdsItem(String tagIdsItem) {
+    if (this.tagIds == null) {
+      this.tagIds = new ArrayList<>();
+    }
+    this.tagIds.add(tagIdsItem);
+    return this;
+  }
+
+   /**
+   * Replacement tag IDs, resolved in the caller&#39;s account group. Only valid for agent-tags, or an existing tag selector when the type is omitted.
+   * @return tagIds
+  **/
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TAG_IDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public List<String> getTagIds() {
+    return tagIds;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_TAG_IDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setTagIds(List<String> tagIds) {
+    this.tagIds = tagIds;
+  }
+
+
+  public EndpointHttpTestUpdate maxMachines(Integer maxMachines) {
+    this.maxMachines = maxMachines;
+    return this;
+  }
+
+   /**
+   * Maximum number of agents executing the test, subject to the account&#39;s scheduled or dynamic test limit.
+   * minimum: 1
+   * @return maxMachines
+  **/
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MAX_MACHINES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Integer getMaxMachines() {
+    return maxMachines;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_MAX_MACHINES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setMaxMachines(Integer maxMachines) {
+    this.maxMachines = maxMachines;
+  }
+
+
   public EndpointHttpTestUpdate url(String url) {
     this.url = url;
     return this;
@@ -227,12 +365,16 @@ public class EndpointHttpTestUpdate {
         Objects.equals(this.protocol, endpointHttpTestUpdate.protocol) &&
         Objects.equals(this.isEnabled, endpointHttpTestUpdate.isEnabled) &&
         Objects.equals(this.tcpProbeMode, endpointHttpTestUpdate.tcpProbeMode) &&
+        Objects.equals(this.agentSelectorType, endpointHttpTestUpdate.agentSelectorType) &&
+        Objects.equals(this.agents, endpointHttpTestUpdate.agents) &&
+        Objects.equals(this.tagIds, endpointHttpTestUpdate.tagIds) &&
+        Objects.equals(this.maxMachines, endpointHttpTestUpdate.maxMachines) &&
         Objects.equals(this.url, endpointHttpTestUpdate.url);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(interval, testName, protocol, isEnabled, tcpProbeMode, url);
+    return Objects.hash(interval, testName, protocol, isEnabled, tcpProbeMode, agentSelectorType, agents, tagIds, maxMachines, url);
   }
 
   @Override
@@ -244,6 +386,10 @@ public class EndpointHttpTestUpdate {
     sb.append("    protocol: ").append(toIndentedString(protocol)).append("\n");
     sb.append("    isEnabled: ").append(toIndentedString(isEnabled)).append("\n");
     sb.append("    tcpProbeMode: ").append(toIndentedString(tcpProbeMode)).append("\n");
+    sb.append("    agentSelectorType: ").append(toIndentedString(agentSelectorType)).append("\n");
+    sb.append("    agents: ").append(toIndentedString(agents)).append("\n");
+    sb.append("    tagIds: ").append(toIndentedString(tagIds)).append("\n");
+    sb.append("    maxMachines: ").append(toIndentedString(maxMachines)).append("\n");
     sb.append("    url: ").append(toIndentedString(url)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -292,6 +438,22 @@ public class EndpointHttpTestUpdate {
       this.instance.setTcpProbeMode(tcpProbeMode);
       return this;
     }
+    public EndpointHttpTestUpdate.ModelBuilder agentSelectorType(EndpointTestPatchAgentSelectorType agentSelectorType) {
+      this.instance.setAgentSelectorType(agentSelectorType);
+      return this;
+    }
+    public EndpointHttpTestUpdate.ModelBuilder agents(List<UUID> agents) {
+      this.instance.setAgents(agents);
+      return this;
+    }
+    public EndpointHttpTestUpdate.ModelBuilder tagIds(List<String> tagIds) {
+      this.instance.setTagIds(tagIds);
+      return this;
+    }
+    public EndpointHttpTestUpdate.ModelBuilder maxMachines(Integer maxMachines) {
+      this.instance.setMaxMachines(maxMachines);
+      return this;
+    }
     public EndpointHttpTestUpdate.ModelBuilder url(String url) {
       this.instance.setUrl(url);
       return this;
@@ -334,6 +496,10 @@ public class EndpointHttpTestUpdate {
       .protocol(getProtocol())
       .isEnabled(getIsEnabled())
       .tcpProbeMode(getTcpProbeMode())
+      .agentSelectorType(getAgentSelectorType())
+      .agents(getAgents())
+      .tagIds(getTagIds())
+      .maxMachines(getMaxMachines())
       .url(getUrl());
     return builder;
   }

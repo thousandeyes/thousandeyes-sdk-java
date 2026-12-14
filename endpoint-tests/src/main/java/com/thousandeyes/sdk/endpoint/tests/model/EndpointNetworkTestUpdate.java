@@ -20,9 +20,14 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.thousandeyes.sdk.endpoint.tests.model.EndpointTestPatchAgentSelectorType;
 import com.thousandeyes.sdk.endpoint.tests.model.EndpointTestProtocol;
 import com.thousandeyes.sdk.endpoint.tests.model.TestInterval;
 import com.thousandeyes.sdk.endpoint.tests.model.TestProbeMode;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.UUID;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -35,6 +40,10 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   EndpointNetworkTestUpdate.JSON_PROPERTY_PROTOCOL,
   EndpointNetworkTestUpdate.JSON_PROPERTY_IS_ENABLED,
   EndpointNetworkTestUpdate.JSON_PROPERTY_TCP_PROBE_MODE,
+  EndpointNetworkTestUpdate.JSON_PROPERTY_AGENT_SELECTOR_TYPE,
+  EndpointNetworkTestUpdate.JSON_PROPERTY_AGENTS,
+  EndpointNetworkTestUpdate.JSON_PROPERTY_TAG_IDS,
+  EndpointNetworkTestUpdate.JSON_PROPERTY_MAX_MACHINES,
   EndpointNetworkTestUpdate.JSON_PROPERTY_PORT,
   EndpointNetworkTestUpdate.JSON_PROPERTY_SERVER
 })
@@ -54,6 +63,18 @@ public class EndpointNetworkTestUpdate {
 
   public static final String JSON_PROPERTY_TCP_PROBE_MODE = "tcpProbeMode";
   private TestProbeMode tcpProbeMode = TestProbeMode.AUTO;
+
+  public static final String JSON_PROPERTY_AGENT_SELECTOR_TYPE = "agentSelectorType";
+  private EndpointTestPatchAgentSelectorType agentSelectorType;
+
+  public static final String JSON_PROPERTY_AGENTS = "agents";
+  private List<UUID> agents;
+
+  public static final String JSON_PROPERTY_TAG_IDS = "tagIds";
+  private List<String> tagIds;
+
+  public static final String JSON_PROPERTY_MAX_MACHINES = "maxMachines";
+  private Integer maxMachines;
 
   public static final String JSON_PROPERTY_PORT = "port";
   private Integer port = 49153;
@@ -189,6 +210,123 @@ public class EndpointNetworkTestUpdate {
   }
 
 
+  public EndpointNetworkTestUpdate agentSelectorType(EndpointTestPatchAgentSelectorType agentSelectorType) {
+    this.agentSelectorType = agentSelectorType;
+    return this;
+  }
+
+   /**
+   * Get agentSelectorType
+   * @return agentSelectorType
+  **/
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_AGENT_SELECTOR_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public EndpointTestPatchAgentSelectorType getAgentSelectorType() {
+    return agentSelectorType;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_AGENT_SELECTOR_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAgentSelectorType(EndpointTestPatchAgentSelectorType agentSelectorType) {
+    this.agentSelectorType = agentSelectorType;
+  }
+
+
+  public EndpointNetworkTestUpdate agents(List<UUID> agents) {
+    this.agents = agents;
+    return this;
+  }
+
+  public EndpointNetworkTestUpdate addAgentsItem(UUID agentsItem) {
+    if (this.agents == null) {
+      this.agents = new ArrayList<>();
+    }
+    this.agents.add(agentsItem);
+    return this;
+  }
+
+   /**
+   * Replacement agent UUIDs. Only valid for specific-agents.
+   * @return agents
+  **/
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_AGENTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public List<UUID> getAgents() {
+    return agents;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_AGENTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAgents(List<UUID> agents) {
+    this.agents = agents;
+  }
+
+
+  public EndpointNetworkTestUpdate tagIds(List<String> tagIds) {
+    this.tagIds = tagIds;
+    return this;
+  }
+
+  public EndpointNetworkTestUpdate addTagIdsItem(String tagIdsItem) {
+    if (this.tagIds == null) {
+      this.tagIds = new ArrayList<>();
+    }
+    this.tagIds.add(tagIdsItem);
+    return this;
+  }
+
+   /**
+   * Replacement tag IDs, resolved in the caller&#39;s account group. Only valid for agent-tags, or an existing tag selector when the type is omitted.
+   * @return tagIds
+  **/
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TAG_IDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public List<String> getTagIds() {
+    return tagIds;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_TAG_IDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setTagIds(List<String> tagIds) {
+    this.tagIds = tagIds;
+  }
+
+
+  public EndpointNetworkTestUpdate maxMachines(Integer maxMachines) {
+    this.maxMachines = maxMachines;
+    return this;
+  }
+
+   /**
+   * Maximum number of agents executing the test, subject to the account&#39;s scheduled or dynamic test limit.
+   * minimum: 1
+   * @return maxMachines
+  **/
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MAX_MACHINES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Integer getMaxMachines() {
+    return maxMachines;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_MAX_MACHINES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setMaxMachines(Integer maxMachines) {
+    this.maxMachines = maxMachines;
+  }
+
+
   public EndpointNetworkTestUpdate port(Integer port) {
     this.port = port;
     return this;
@@ -258,13 +396,17 @@ public class EndpointNetworkTestUpdate {
         Objects.equals(this.protocol, endpointNetworkTestUpdate.protocol) &&
         Objects.equals(this.isEnabled, endpointNetworkTestUpdate.isEnabled) &&
         Objects.equals(this.tcpProbeMode, endpointNetworkTestUpdate.tcpProbeMode) &&
+        Objects.equals(this.agentSelectorType, endpointNetworkTestUpdate.agentSelectorType) &&
+        Objects.equals(this.agents, endpointNetworkTestUpdate.agents) &&
+        Objects.equals(this.tagIds, endpointNetworkTestUpdate.tagIds) &&
+        Objects.equals(this.maxMachines, endpointNetworkTestUpdate.maxMachines) &&
         Objects.equals(this.port, endpointNetworkTestUpdate.port) &&
         Objects.equals(this.server, endpointNetworkTestUpdate.server);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(interval, testName, protocol, isEnabled, tcpProbeMode, port, server);
+    return Objects.hash(interval, testName, protocol, isEnabled, tcpProbeMode, agentSelectorType, agents, tagIds, maxMachines, port, server);
   }
 
   @Override
@@ -276,6 +418,10 @@ public class EndpointNetworkTestUpdate {
     sb.append("    protocol: ").append(toIndentedString(protocol)).append("\n");
     sb.append("    isEnabled: ").append(toIndentedString(isEnabled)).append("\n");
     sb.append("    tcpProbeMode: ").append(toIndentedString(tcpProbeMode)).append("\n");
+    sb.append("    agentSelectorType: ").append(toIndentedString(agentSelectorType)).append("\n");
+    sb.append("    agents: ").append(toIndentedString(agents)).append("\n");
+    sb.append("    tagIds: ").append(toIndentedString(tagIds)).append("\n");
+    sb.append("    maxMachines: ").append(toIndentedString(maxMachines)).append("\n");
     sb.append("    port: ").append(toIndentedString(port)).append("\n");
     sb.append("    server: ").append(toIndentedString(server)).append("\n");
     sb.append("}");
@@ -325,6 +471,22 @@ public class EndpointNetworkTestUpdate {
       this.instance.setTcpProbeMode(tcpProbeMode);
       return this;
     }
+    public EndpointNetworkTestUpdate.ModelBuilder agentSelectorType(EndpointTestPatchAgentSelectorType agentSelectorType) {
+      this.instance.setAgentSelectorType(agentSelectorType);
+      return this;
+    }
+    public EndpointNetworkTestUpdate.ModelBuilder agents(List<UUID> agents) {
+      this.instance.setAgents(agents);
+      return this;
+    }
+    public EndpointNetworkTestUpdate.ModelBuilder tagIds(List<String> tagIds) {
+      this.instance.setTagIds(tagIds);
+      return this;
+    }
+    public EndpointNetworkTestUpdate.ModelBuilder maxMachines(Integer maxMachines) {
+      this.instance.setMaxMachines(maxMachines);
+      return this;
+    }
     public EndpointNetworkTestUpdate.ModelBuilder port(Integer port) {
       this.instance.setPort(port);
       return this;
@@ -371,6 +533,10 @@ public class EndpointNetworkTestUpdate {
       .protocol(getProtocol())
       .isEnabled(getIsEnabled())
       .tcpProbeMode(getTcpProbeMode())
+      .agentSelectorType(getAgentSelectorType())
+      .agents(getAgents())
+      .tagIds(getTagIds())
+      .maxMachines(getMaxMachines())
       .port(getPort())
       .server(getServer());
     return builder;

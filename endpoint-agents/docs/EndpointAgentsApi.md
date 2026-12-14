@@ -4,6 +4,8 @@ All URIs are relative to *https://api.thousandeyes.com/v7*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**bulkRestoreEndpointAgents**](EndpointAgentsApi.md#bulkRestoreEndpointAgents) | **POST** /endpoint/agents/restore/bulk | Bulk restore endpoint agents |
+| [**bulkRestoreEndpointAgentsWithHttpInfo**](EndpointAgentsApi.md#bulkRestoreEndpointAgentsWithHttpInfo) | **POST** /endpoint/agents/restore/bulk | Bulk restore endpoint agents |
 | [**deleteEndpointAgent**](EndpointAgentsApi.md#deleteEndpointAgent) | **DELETE** /endpoint/agents/{agentId} | Delete endpoint agent |
 | [**deleteEndpointAgentWithHttpInfo**](EndpointAgentsApi.md#deleteEndpointAgentWithHttpInfo) | **DELETE** /endpoint/agents/{agentId} | Delete endpoint agent |
 | [**disableEndpointAgent**](EndpointAgentsApi.md#disableEndpointAgent) | **POST** /endpoint/agents/{agentId}/disable | Disable endpoint agent |
@@ -20,6 +22,179 @@ All URIs are relative to *https://api.thousandeyes.com/v7*
 | [**getEndpointAgentsConnectionStringWithHttpInfo**](EndpointAgentsApi.md#getEndpointAgentsConnectionStringWithHttpInfo) | **GET** /endpoint/agents/connection-string | Get agent connection string |
 | [**updateEndpointAgent**](EndpointAgentsApi.md#updateEndpointAgent) | **PATCH** /endpoint/agents/{agentId} | Update endpoint agent |
 | [**updateEndpointAgentWithHttpInfo**](EndpointAgentsApi.md#updateEndpointAgentWithHttpInfo) | **PATCH** /endpoint/agents/{agentId} | Update endpoint agent |
+
+
+
+## bulkRestoreEndpointAgents
+
+> EndpointAgentBulkRestoreResponse bulkRestoreEndpointAgents(BulkRestoreEndpointAgentsRequest)
+
+Bulk restore endpoint agents
+
+Restores recoverable Endpoint Agents in the specified account group that were deleted up to one year ago. Provide the IDs of the agents to restore in the &#x60;agentIds&#x60; request property.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit endpoint agent settings* permission (&#x60;SETTINGS_ENDPOINT_AGENTS_UPDATE&#x60;).  If the required permission is missing, the API returns a request-level &#x60;403 Forbidden&#x60; and no agents are processed.  Submit 1 to 1,000 nonblank agent IDs per request. Duplicate IDs are processed once, and results are returned in the order of each ID&#39;s first occurrence. Repeat the request with additional agent IDs to restore more than 1,000 agents. Use &#x60;deletedOnly&#x3D;true&#x60; when listing agents to find recoverable deleted agents.  Each agent receives an independent result. Unknown agent IDs and IDs outside the selected account group return &#x60;404&#x60;. Already-active agents return &#x60;200&#x60; without a state change.  Restored agents retain their license type and enabled or disabled state. Previous labels, test assignments, and wireless sensor configurations are not restored. If restoring the eligible agents would exceed the available license or account capacity, none of those agents are restored and each returns an item status of &#x60;403&#x60; within a &#x60;207 Multi-Status&#x60; response. Results for unknown, unrecoverable, or already-active agents are still returned.  A &#x60;202&#x60; item status means the API accepted the restore request. Restoration may still be pending. To check the agent&#39;s current state, follow the item&#39;s &#x60;agent&#x60; link. This follow-up request requires the permissions listed in [Retrieve endpoint agent](https://developer.cisco.com/docs/thousandeyes/v7/retrieve-endpoint-agent/).  Requests that pass request-level validation and authorization return &#x60;207 Multi-Status&#x60;, even if every item fails. Malformed requests return &#x60;400 Bad Request&#x60;. An unexpected server or transport failure can occur after some restore requests have been accepted. Retrying an already-active agent is a successful no-op. 
+
+### Example
+
+```java
+// Import classes:
+import com.thousandeyes.sdk.client.ApiClient;
+import com.thousandeyes.sdk.common.ApiException;
+import com.thousandeyes.sdk.endpoint.Configuration;
+import com.thousandeyes.sdk.endpoint.authentication.*;
+import com.thousandeyes.sdk.endpoint.agents.model.*;
+import com.thousandeyes.sdk.endpoint.agents.EndpointAgentsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://api.thousandeyes.com/v7");
+        
+        // Configure HTTP bearer authorization: BearerAuth
+        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
+        BearerAuth.setBearerToken("BEARER TOKEN");
+
+        EndpointAgentsApi apiInstance = new EndpointAgentsApi(defaultClient);
+        EndpointAgentBulkRestoreRequest endpointAgentBulkRestoreRequest = new EndpointAgentBulkRestoreRequest(); // EndpointAgentBulkRestoreRequest | Agent IDs to restore.
+        String aid = "1234"; // String | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
+        try {
+            EndpointAgentsApi.BulkRestoreEndpointAgentsRequest request = EndpointAgentsApi.BulkRestoreEndpointAgentsRequest.builder()
+                .endpointAgentBulkRestoreRequest(endpointAgentBulkRestoreRequest)
+                .aid(aid)
+                .build();
+            EndpointAgentBulkRestoreResponse result = apiInstance.bulkRestoreEndpointAgents(request);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling EndpointAgentsApi#bulkRestoreEndpointAgents");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+|    Name      |    Type       | Description   |     Notes    |
+|------------- | ------------- | ------------- | -------------|
+| request | [**BulkRestoreEndpointAgentsRequest**](EndpointAgentsApi.md#BulkRestoreEndpointAgentsRequest)|-|-|
+
+### Return type
+
+[**EndpointAgentBulkRestoreResponse**](EndpointAgentBulkRestoreResponse.md)
+
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/hal+json, application/json, application/problem+json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **207** | Per-agent recovery acceptance or failure results. |  -  |
+| **400** | Bad Request |  -  |
+| **401** | Unauthorized |  -  |
+| **403** | Insufficient permissions to query endpoint |  -  |
+| **429** | Exhausted rate limit for the organization |  -  |
+| **500** | Internal server error |  -  |
+
+## bulkRestoreEndpointAgentsWithHttpInfo
+
+> ApiResponse<EndpointAgentBulkRestoreResponse> bulkRestoreEndpointAgents bulkRestoreEndpointAgentsWithHttpInfo(BulkRestoreEndpointAgentsRequest)
+
+Bulk restore endpoint agents
+
+Restores recoverable Endpoint Agents in the specified account group that were deleted up to one year ago. Provide the IDs of the agents to restore in the &#x60;agentIds&#x60; request property.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit endpoint agent settings* permission (&#x60;SETTINGS_ENDPOINT_AGENTS_UPDATE&#x60;).  If the required permission is missing, the API returns a request-level &#x60;403 Forbidden&#x60; and no agents are processed.  Submit 1 to 1,000 nonblank agent IDs per request. Duplicate IDs are processed once, and results are returned in the order of each ID&#39;s first occurrence. Repeat the request with additional agent IDs to restore more than 1,000 agents. Use &#x60;deletedOnly&#x3D;true&#x60; when listing agents to find recoverable deleted agents.  Each agent receives an independent result. Unknown agent IDs and IDs outside the selected account group return &#x60;404&#x60;. Already-active agents return &#x60;200&#x60; without a state change.  Restored agents retain their license type and enabled or disabled state. Previous labels, test assignments, and wireless sensor configurations are not restored. If restoring the eligible agents would exceed the available license or account capacity, none of those agents are restored and each returns an item status of &#x60;403&#x60; within a &#x60;207 Multi-Status&#x60; response. Results for unknown, unrecoverable, or already-active agents are still returned.  A &#x60;202&#x60; item status means the API accepted the restore request. Restoration may still be pending. To check the agent&#39;s current state, follow the item&#39;s &#x60;agent&#x60; link. This follow-up request requires the permissions listed in [Retrieve endpoint agent](https://developer.cisco.com/docs/thousandeyes/v7/retrieve-endpoint-agent/).  Requests that pass request-level validation and authorization return &#x60;207 Multi-Status&#x60;, even if every item fails. Malformed requests return &#x60;400 Bad Request&#x60;. An unexpected server or transport failure can occur after some restore requests have been accepted. Retrying an already-active agent is a successful no-op. 
+
+### Example
+
+```java
+// Import classes:
+import com.thousandeyes.sdk.client.ApiClient;
+import com.thousandeyes.sdk.common.ApiException;
+import com.thousandeyes.sdk.common.ApiResponse;
+import com.thousandeyes.sdk.endpoint.Configuration;
+import com.thousandeyes.sdk.endpoint.authentication.*;
+import com.thousandeyes.sdk.endpoint.agents.model.*;
+import com.thousandeyes.sdk.endpoint.agents.EndpointAgentsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://api.thousandeyes.com/v7");
+        
+        // Configure HTTP bearer authorization: BearerAuth
+        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
+        BearerAuth.setBearerToken("BEARER TOKEN");
+
+        EndpointAgentsApi apiInstance = new EndpointAgentsApi(defaultClient);
+        EndpointAgentBulkRestoreRequest endpointAgentBulkRestoreRequest = new EndpointAgentBulkRestoreRequest(); // EndpointAgentBulkRestoreRequest | Agent IDs to restore.
+        String aid = "1234"; // String | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
+        try {
+            EndpointAgentsApi.BulkRestoreEndpointAgentsRequest request = EndpointAgentsApi.BulkRestoreEndpointAgentsRequest.builder()
+                .endpointAgentBulkRestoreRequest(endpointAgentBulkRestoreRequest)
+                .aid(aid)
+                .build();
+            ApiResponse<EndpointAgentBulkRestoreResponse> response = apiInstance.bulkRestoreEndpointAgentsWithHttpInfo(request);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling EndpointAgentsApi#bulkRestoreEndpointAgents");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+|    Name      |    Type       | Description   |     Notes    |
+|------------- | ------------- | ------------- | -------------|
+| request | [**BulkRestoreEndpointAgentsRequest**](EndpointAgentsApi.md#BulkRestoreEndpointAgentsRequest)|-|-|
+
+### Return type
+
+ApiResponse<[**EndpointAgentBulkRestoreResponse**](EndpointAgentBulkRestoreResponse.md)>
+
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/hal+json, application/json, application/problem+json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **207** | Per-agent recovery acceptance or failure results. |  -  |
+| **400** | Bad Request |  -  |
+| **401** | Unauthorized |  -  |
+| **403** | Insufficient permissions to query endpoint |  -  |
+| **429** | Exhausted rate limit for the organization |  -  |
+| **500** | Internal server error |  -  |
+
+
+<a id="BulkRestoreEndpointAgentsRequest"></a>
+## BulkRestoreEndpointAgentsRequest
+### Properties
+
+|     Name      |    Type       | Description   |     Notes    |
+| ------------- | ------------- | ------------- | -------------|
+| **endpointAgentBulkRestoreRequest** | [**EndpointAgentBulkRestoreRequest**](EndpointAgentBulkRestoreRequest.md) | Agent IDs to restore. | |
+| **aid** | **String** | A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. | [optional] |
 
 
 
@@ -917,7 +1092,7 @@ ApiResponse<[**EndpointAgent**](EndpointAgent.md)>
 
 List endpoint agents
 
-Retrieves a list of endpoint agents in a given account group.  **Required permissions**  This operation requires all of the following permissions:  * View endpoint agent settings (&#x60;SETTINGS_ENDPOINT_AGENTS_READ&#x60;) * View endpoint experience data that identifies network (&#x60;VIEWS_ENDPOINT_AGENTS_PII_NETWORK_DATA&#x60;) * View endpoint experience data that identifies users (&#x60;VIEWS_ENDPOINT_AGENTS_PII_USER_DATA&#x60;) * View endpoint experience data that identifies Endpoint Agents (&#x60;VIEWS_ENDPOINT_AGENTS_PII_AGENT_DATA&#x60;) * View endpoint experience data that identifies location (&#x60;VIEWS_ENDPOINT_AGENTS_PII_LOCATION_DATA&#x60;)  If any required permission is missing, the API returns &#x60;403 Forbidden&#x60;.  If there are no agents in the specified account group, the API returns an empty array. 
+Retrieves a list of endpoint agents in a given account group.  Set &#x60;includeDeleted&#x3D;true&#x60; to include recoverable deleted agents alongside active agents, or set &#x60;deletedOnly&#x3D;true&#x60; to list only recoverable deleted agents. Both options return deleted agents only if they were deleted up to one year ago. Use the &#x60;id&#x60; values returned for deleted agents as &#x60;agentIds&#x60; in a bulk restore request.  **Required permissions**  This operation requires all of the following permissions:  * View endpoint agent settings (&#x60;SETTINGS_ENDPOINT_AGENTS_READ&#x60;) * View endpoint experience data that identifies network (&#x60;VIEWS_ENDPOINT_AGENTS_PII_NETWORK_DATA&#x60;) * View endpoint experience data that identifies users (&#x60;VIEWS_ENDPOINT_AGENTS_PII_USER_DATA&#x60;) * View endpoint experience data that identifies Endpoint Agents (&#x60;VIEWS_ENDPOINT_AGENTS_PII_AGENT_DATA&#x60;) * View endpoint experience data that identifies location (&#x60;VIEWS_ENDPOINT_AGENTS_PII_LOCATION_DATA&#x60;)  If any required permission is missing, the API returns &#x60;403 Forbidden&#x60;.  If there are no agents in the specified account group, the API returns an empty array. 
 
 ### Example
 
@@ -945,6 +1120,7 @@ public class Example {
         String aid = "1234"; // String | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         List<ExpandEndpointAgentOptions> expand = Arrays.asList(); // List<ExpandEndpointAgentOptions> | This optional parameter allows you to control the expansion of test resources associated with the agent. By default, no expansion occurs when this query parameter is omitted. To expand the \"clients\" resource, include the query parameter `?expand=clients`.  For multiple expansions, you have two options:    * Separate the values with commas. For example, `?expandAgent=clients,tasks`. * Specify the parameter multiple times. For example, `?expandAgent=clients&expandAgent=tasks`.  This parameter offers flexibility for users to customize the expansion of specific resources related to the agent. 
         Boolean includeDeleted = false; // Boolean | When requesting entities, set to `true` if you want to see deleted entities.
+        Boolean deletedOnly = false; // Boolean | When `true`, returns only recoverable agents deleted up to one year ago. This takes precedence over `includeDeleted`. 
         Boolean useAllPermittedAids = false; // Boolean | Set to `true` to load data from all accounts the user has access to.
         String agentName = "agentName_example"; // String | Returns only agents with the specified name.  This is an exact match only. 
         String computerName = "computerName_example"; // String | Returns only agents with the specified computer name. This is an exact match only. 
@@ -955,6 +1131,7 @@ public class Example {
                 .aid(aid)
                 .expand(expand)
                 .includeDeleted(includeDeleted)
+                .deletedOnly(deletedOnly)
                 .useAllPermittedAids(useAllPermittedAids)
                 .agentName(agentName)
                 .computerName(computerName)
@@ -1006,7 +1183,7 @@ public class Example {
 
 List endpoint agents
 
-Retrieves a list of endpoint agents in a given account group.  **Required permissions**  This operation requires all of the following permissions:  * View endpoint agent settings (&#x60;SETTINGS_ENDPOINT_AGENTS_READ&#x60;) * View endpoint experience data that identifies network (&#x60;VIEWS_ENDPOINT_AGENTS_PII_NETWORK_DATA&#x60;) * View endpoint experience data that identifies users (&#x60;VIEWS_ENDPOINT_AGENTS_PII_USER_DATA&#x60;) * View endpoint experience data that identifies Endpoint Agents (&#x60;VIEWS_ENDPOINT_AGENTS_PII_AGENT_DATA&#x60;) * View endpoint experience data that identifies location (&#x60;VIEWS_ENDPOINT_AGENTS_PII_LOCATION_DATA&#x60;)  If any required permission is missing, the API returns &#x60;403 Forbidden&#x60;.  If there are no agents in the specified account group, the API returns an empty array. 
+Retrieves a list of endpoint agents in a given account group.  Set &#x60;includeDeleted&#x3D;true&#x60; to include recoverable deleted agents alongside active agents, or set &#x60;deletedOnly&#x3D;true&#x60; to list only recoverable deleted agents. Both options return deleted agents only if they were deleted up to one year ago. Use the &#x60;id&#x60; values returned for deleted agents as &#x60;agentIds&#x60; in a bulk restore request.  **Required permissions**  This operation requires all of the following permissions:  * View endpoint agent settings (&#x60;SETTINGS_ENDPOINT_AGENTS_READ&#x60;) * View endpoint experience data that identifies network (&#x60;VIEWS_ENDPOINT_AGENTS_PII_NETWORK_DATA&#x60;) * View endpoint experience data that identifies users (&#x60;VIEWS_ENDPOINT_AGENTS_PII_USER_DATA&#x60;) * View endpoint experience data that identifies Endpoint Agents (&#x60;VIEWS_ENDPOINT_AGENTS_PII_AGENT_DATA&#x60;) * View endpoint experience data that identifies location (&#x60;VIEWS_ENDPOINT_AGENTS_PII_LOCATION_DATA&#x60;)  If any required permission is missing, the API returns &#x60;403 Forbidden&#x60;.  If there are no agents in the specified account group, the API returns an empty array. 
 
 ### Example
 
@@ -1035,6 +1212,7 @@ public class Example {
         String aid = "1234"; // String | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         List<ExpandEndpointAgentOptions> expand = Arrays.asList(); // List<ExpandEndpointAgentOptions> | This optional parameter allows you to control the expansion of test resources associated with the agent. By default, no expansion occurs when this query parameter is omitted. To expand the \"clients\" resource, include the query parameter `?expand=clients`.  For multiple expansions, you have two options:    * Separate the values with commas. For example, `?expandAgent=clients,tasks`. * Specify the parameter multiple times. For example, `?expandAgent=clients&expandAgent=tasks`.  This parameter offers flexibility for users to customize the expansion of specific resources related to the agent. 
         Boolean includeDeleted = false; // Boolean | When requesting entities, set to `true` if you want to see deleted entities.
+        Boolean deletedOnly = false; // Boolean | When `true`, returns only recoverable agents deleted up to one year ago. This takes precedence over `includeDeleted`. 
         Boolean useAllPermittedAids = false; // Boolean | Set to `true` to load data from all accounts the user has access to.
         String agentName = "agentName_example"; // String | Returns only agents with the specified name.  This is an exact match only. 
         String computerName = "computerName_example"; // String | Returns only agents with the specified computer name. This is an exact match only. 
@@ -1045,6 +1223,7 @@ public class Example {
                 .aid(aid)
                 .expand(expand)
                 .includeDeleted(includeDeleted)
+                .deletedOnly(deletedOnly)
                 .useAllPermittedAids(useAllPermittedAids)
                 .agentName(agentName)
                 .computerName(computerName)
@@ -1104,6 +1283,7 @@ ApiResponse<[**ListEndpointAgentsResponse**](ListEndpointAgentsResponse.md)>
 | **aid** | **String** | A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. | [optional] |
 | **expand** | [**List&lt;ExpandEndpointAgentOptions&gt;**](ExpandEndpointAgentOptions.md) | This optional parameter allows you to control the expansion of test resources associated with the agent. By default, no expansion occurs when this query parameter is omitted. To expand the \&quot;clients\&quot; resource, include the query parameter &#x60;?expand&#x3D;clients&#x60;.  For multiple expansions, you have two options:    * Separate the values with commas. For example, &#x60;?expandAgent&#x3D;clients,tasks&#x60;. * Specify the parameter multiple times. For example, &#x60;?expandAgent&#x3D;clients&amp;expandAgent&#x3D;tasks&#x60;.  This parameter offers flexibility for users to customize the expansion of specific resources related to the agent.  | [optional] |
 | **includeDeleted** | **Boolean** | When requesting entities, set to &#x60;true&#x60; if you want to see deleted entities. | [optional] |
+| **deletedOnly** | **Boolean** | When &#x60;true&#x60;, returns only recoverable agents deleted up to one year ago. This takes precedence over &#x60;includeDeleted&#x60;.  | [optional] [default to false] |
 | **useAllPermittedAids** | **Boolean** | Set to &#x60;true&#x60; to load data from all accounts the user has access to. | [optional] [default to false] |
 | **agentName** | **String** | Returns only agents with the specified name.  This is an exact match only.  | [optional] |
 | **computerName** | **String** | Returns only agents with the specified computer name. This is an exact match only.  | [optional] |

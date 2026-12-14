@@ -152,6 +152,8 @@ Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *EndpointAgentLogItemsApi* | [**getEndpointAgentLogItems**](docs/EndpointAgentLogItemsApi.md#getEndpointAgentLogItems) | **GET** /endpoint/agents/{agentId}/logs | List endpoint agent log items
 *EndpointAgentLogItemsApi* | [**getEndpointAgentLogItemsWithHttpInfo**](docs/EndpointAgentLogItemsApi.md#getEndpointAgentLogItemsWithHttpInfo) | **GET** /endpoint/agents/{agentId}/logs | List endpoint agent log items
+*EndpointAgentsApi* | [**bulkRestoreEndpointAgents**](docs/EndpointAgentsApi.md#bulkRestoreEndpointAgents) | **POST** /endpoint/agents/restore/bulk | Bulk restore endpoint agents
+*EndpointAgentsApi* | [**bulkRestoreEndpointAgentsWithHttpInfo**](docs/EndpointAgentsApi.md#bulkRestoreEndpointAgentsWithHttpInfo) | **POST** /endpoint/agents/restore/bulk | Bulk restore endpoint agents
 *EndpointAgentsApi* | [**deleteEndpointAgent**](docs/EndpointAgentsApi.md#deleteEndpointAgent) | **DELETE** /endpoint/agents/{agentId} | Delete endpoint agent
 *EndpointAgentsApi* | [**deleteEndpointAgentWithHttpInfo**](docs/EndpointAgentsApi.md#deleteEndpointAgentWithHttpInfo) | **DELETE** /endpoint/agents/{agentId} | Delete endpoint agent
 *EndpointAgentsApi* | [**disableEndpointAgent**](docs/EndpointAgentsApi.md#disableEndpointAgent) | **POST** /endpoint/agents/{agentId}/disable | Disable endpoint agent

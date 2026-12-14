@@ -62,6 +62,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   EndpointAgent.JSON_PROPERTY_LAST_SEEN,
   EndpointAgent.JSON_PROPERTY_STATUS,
   EndpointAgent.JSON_PROPERTY_DELETED,
+  EndpointAgent.JSON_PROPERTY_DELETED_AT,
   EndpointAgent.JSON_PROPERTY_VERSION,
   EndpointAgent.JSON_PROPERTY_TARGET_VERSION,
   EndpointAgent.JSON_PROPERTY_CREATED_AT,
@@ -145,6 +146,10 @@ public class EndpointAgent {
   public static final String JSON_PROPERTY_DELETED = "deleted";
   @JsonProperty(JSON_PROPERTY_DELETED)
   private Boolean deleted;
+
+  public static final String JSON_PROPERTY_DELETED_AT = "deletedAt";
+  @JsonProperty(JSON_PROPERTY_DELETED_AT)
+  private OffsetDateTime deletedAt;
 
   public static final String JSON_PROPERTY_VERSION = "version";
   @JsonProperty(JSON_PROPERTY_VERSION)
@@ -503,6 +508,21 @@ public class EndpointAgent {
 
   public Boolean getDeleted() {
     return deleted;
+  }
+
+
+
+
+   /**
+   * Date and time when the agent was deleted. Omitted for active agents or when the deletion timestamp is unavailable. 
+   * @return deletedAt
+  **/
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_DELETED_AT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public OffsetDateTime getDeletedAt() {
+    return deletedAt;
   }
 
 
@@ -929,6 +949,7 @@ public class EndpointAgent {
         Objects.equals(this.lastSeen, endpointAgent.lastSeen) &&
         Objects.equals(this.status, endpointAgent.status) &&
         Objects.equals(this.deleted, endpointAgent.deleted) &&
+        Objects.equals(this.deletedAt, endpointAgent.deletedAt) &&
         Objects.equals(this.version, endpointAgent.version) &&
         Objects.equals(this.targetVersion, endpointAgent.targetVersion) &&
         Objects.equals(this.createdAt, endpointAgent.createdAt) &&
@@ -954,7 +975,7 @@ public class EndpointAgent {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, aid, name, computerName, freeDiskSpaceNormalized, osVersion, platform, kernelVersion, manufacturer, model, nicDriverVersion, nicModel, serialNumber, lastSeen, status, deleted, version, targetVersion, createdAt, numberOfClients, publicIP, location, clients, totalMemory, agentType, vpnProfiles, externalMetadata, agentExplainabilityFailures, deploymentInfo, networkInterfaceProfiles, asnDetails, licenseType, tcpDriverAvailable, npcapVersion, batteryMetrics, cellularProfile, links);
+    return Objects.hash(id, aid, name, computerName, freeDiskSpaceNormalized, osVersion, platform, kernelVersion, manufacturer, model, nicDriverVersion, nicModel, serialNumber, lastSeen, status, deleted, deletedAt, version, targetVersion, createdAt, numberOfClients, publicIP, location, clients, totalMemory, agentType, vpnProfiles, externalMetadata, agentExplainabilityFailures, deploymentInfo, networkInterfaceProfiles, asnDetails, licenseType, tcpDriverAvailable, npcapVersion, batteryMetrics, cellularProfile, links);
   }
 
   @Override
@@ -977,6 +998,7 @@ public class EndpointAgent {
     sb.append("    lastSeen: ").append(toIndentedString(lastSeen)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    deleted: ").append(toIndentedString(deleted)).append("\n");
+    sb.append("    deletedAt: ").append(toIndentedString(deletedAt)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    targetVersion: ").append(toIndentedString(targetVersion)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
@@ -1087,6 +1109,10 @@ public class EndpointAgent {
     }
     public EndpointAgent.ModelBuilder deleted(Boolean deleted) {
       this.instance.deleted = deleted;
+      return this;
+    }
+    public EndpointAgent.ModelBuilder deletedAt(OffsetDateTime deletedAt) {
+      this.instance.deletedAt = deletedAt;
       return this;
     }
     public EndpointAgent.ModelBuilder version(String version) {
@@ -1222,6 +1248,7 @@ public class EndpointAgent {
       .lastSeen(getLastSeen())
       .status(getStatus())
       .deleted(getDeleted())
+      .deletedAt(getDeletedAt())
       .version(getVersion())
       .targetVersion(getTargetVersion())
       .createdAt(getCreatedAt())

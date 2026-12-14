@@ -20,9 +20,14 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.thousandeyes.sdk.endpoint.tests.model.EndpointTestPatchAgentSelectorType;
 import com.thousandeyes.sdk.endpoint.tests.model.EndpointTestProtocol;
 import com.thousandeyes.sdk.endpoint.tests.model.TestInterval;
 import com.thousandeyes.sdk.endpoint.tests.model.TestProbeMode;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.UUID;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -35,6 +40,10 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   EndpointDynamicTestUpdate.JSON_PROPERTY_PROTOCOL,
   EndpointDynamicTestUpdate.JSON_PROPERTY_IS_ENABLED,
   EndpointDynamicTestUpdate.JSON_PROPERTY_TCP_PROBE_MODE,
+  EndpointDynamicTestUpdate.JSON_PROPERTY_AGENT_SELECTOR_TYPE,
+  EndpointDynamicTestUpdate.JSON_PROPERTY_AGENTS,
+  EndpointDynamicTestUpdate.JSON_PROPERTY_TAG_IDS,
+  EndpointDynamicTestUpdate.JSON_PROPERTY_MAX_MACHINES,
   EndpointDynamicTestUpdate.JSON_PROPERTY_APPLICATION
 })
 @jakarta.annotation.Generated(value = "com.thousandeyes.api.codegen.ThousandeyesJavaGenerator")
@@ -53,6 +62,18 @@ public class EndpointDynamicTestUpdate {
 
   public static final String JSON_PROPERTY_TCP_PROBE_MODE = "tcpProbeMode";
   private TestProbeMode tcpProbeMode = TestProbeMode.AUTO;
+
+  public static final String JSON_PROPERTY_AGENT_SELECTOR_TYPE = "agentSelectorType";
+  private EndpointTestPatchAgentSelectorType agentSelectorType;
+
+  public static final String JSON_PROPERTY_AGENTS = "agents";
+  private List<UUID> agents;
+
+  public static final String JSON_PROPERTY_TAG_IDS = "tagIds";
+  private List<String> tagIds;
+
+  public static final String JSON_PROPERTY_MAX_MACHINES = "maxMachines";
+  private Integer maxMachines;
 
   public static final String JSON_PROPERTY_APPLICATION = "application";
   private String application;
@@ -185,6 +206,123 @@ public class EndpointDynamicTestUpdate {
   }
 
 
+  public EndpointDynamicTestUpdate agentSelectorType(EndpointTestPatchAgentSelectorType agentSelectorType) {
+    this.agentSelectorType = agentSelectorType;
+    return this;
+  }
+
+   /**
+   * Get agentSelectorType
+   * @return agentSelectorType
+  **/
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_AGENT_SELECTOR_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public EndpointTestPatchAgentSelectorType getAgentSelectorType() {
+    return agentSelectorType;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_AGENT_SELECTOR_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAgentSelectorType(EndpointTestPatchAgentSelectorType agentSelectorType) {
+    this.agentSelectorType = agentSelectorType;
+  }
+
+
+  public EndpointDynamicTestUpdate agents(List<UUID> agents) {
+    this.agents = agents;
+    return this;
+  }
+
+  public EndpointDynamicTestUpdate addAgentsItem(UUID agentsItem) {
+    if (this.agents == null) {
+      this.agents = new ArrayList<>();
+    }
+    this.agents.add(agentsItem);
+    return this;
+  }
+
+   /**
+   * Replacement agent UUIDs. Only valid for specific-agents.
+   * @return agents
+  **/
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_AGENTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public List<UUID> getAgents() {
+    return agents;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_AGENTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAgents(List<UUID> agents) {
+    this.agents = agents;
+  }
+
+
+  public EndpointDynamicTestUpdate tagIds(List<String> tagIds) {
+    this.tagIds = tagIds;
+    return this;
+  }
+
+  public EndpointDynamicTestUpdate addTagIdsItem(String tagIdsItem) {
+    if (this.tagIds == null) {
+      this.tagIds = new ArrayList<>();
+    }
+    this.tagIds.add(tagIdsItem);
+    return this;
+  }
+
+   /**
+   * Replacement tag IDs, resolved in the caller&#39;s account group. Only valid for agent-tags, or an existing tag selector when the type is omitted.
+   * @return tagIds
+  **/
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TAG_IDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public List<String> getTagIds() {
+    return tagIds;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_TAG_IDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setTagIds(List<String> tagIds) {
+    this.tagIds = tagIds;
+  }
+
+
+  public EndpointDynamicTestUpdate maxMachines(Integer maxMachines) {
+    this.maxMachines = maxMachines;
+    return this;
+  }
+
+   /**
+   * Maximum number of agents executing the test, subject to the account&#39;s scheduled or dynamic test limit.
+   * minimum: 1
+   * @return maxMachines
+  **/
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MAX_MACHINES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Integer getMaxMachines() {
+    return maxMachines;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_MAX_MACHINES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setMaxMachines(Integer maxMachines) {
+    this.maxMachines = maxMachines;
+  }
+
+
   public EndpointDynamicTestUpdate application(String application) {
     this.application = application;
     return this;
@@ -227,12 +365,16 @@ public class EndpointDynamicTestUpdate {
         Objects.equals(this.protocol, endpointDynamicTestUpdate.protocol) &&
         Objects.equals(this.isEnabled, endpointDynamicTestUpdate.isEnabled) &&
         Objects.equals(this.tcpProbeMode, endpointDynamicTestUpdate.tcpProbeMode) &&
+        Objects.equals(this.agentSelectorType, endpointDynamicTestUpdate.agentSelectorType) &&
+        Objects.equals(this.agents, endpointDynamicTestUpdate.agents) &&
+        Objects.equals(this.tagIds, endpointDynamicTestUpdate.tagIds) &&
+        Objects.equals(this.maxMachines, endpointDynamicTestUpdate.maxMachines) &&
         Objects.equals(this.application, endpointDynamicTestUpdate.application);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(interval, testName, protocol, isEnabled, tcpProbeMode, application);
+    return Objects.hash(interval, testName, protocol, isEnabled, tcpProbeMode, agentSelectorType, agents, tagIds, maxMachines, application);
   }
 
   @Override
@@ -244,6 +386,10 @@ public class EndpointDynamicTestUpdate {
     sb.append("    protocol: ").append(toIndentedString(protocol)).append("\n");
     sb.append("    isEnabled: ").append(toIndentedString(isEnabled)).append("\n");
     sb.append("    tcpProbeMode: ").append(toIndentedString(tcpProbeMode)).append("\n");
+    sb.append("    agentSelectorType: ").append(toIndentedString(agentSelectorType)).append("\n");
+    sb.append("    agents: ").append(toIndentedString(agents)).append("\n");
+    sb.append("    tagIds: ").append(toIndentedString(tagIds)).append("\n");
+    sb.append("    maxMachines: ").append(toIndentedString(maxMachines)).append("\n");
     sb.append("    application: ").append(toIndentedString(application)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -292,6 +438,22 @@ public class EndpointDynamicTestUpdate {
       this.instance.setTcpProbeMode(tcpProbeMode);
       return this;
     }
+    public EndpointDynamicTestUpdate.ModelBuilder agentSelectorType(EndpointTestPatchAgentSelectorType agentSelectorType) {
+      this.instance.setAgentSelectorType(agentSelectorType);
+      return this;
+    }
+    public EndpointDynamicTestUpdate.ModelBuilder agents(List<UUID> agents) {
+      this.instance.setAgents(agents);
+      return this;
+    }
+    public EndpointDynamicTestUpdate.ModelBuilder tagIds(List<String> tagIds) {
+      this.instance.setTagIds(tagIds);
+      return this;
+    }
+    public EndpointDynamicTestUpdate.ModelBuilder maxMachines(Integer maxMachines) {
+      this.instance.setMaxMachines(maxMachines);
+      return this;
+    }
     public EndpointDynamicTestUpdate.ModelBuilder application(String application) {
       this.instance.setApplication(application);
       return this;
@@ -334,6 +496,10 @@ public class EndpointDynamicTestUpdate {
       .protocol(getProtocol())
       .isEnabled(getIsEnabled())
       .tcpProbeMode(getTcpProbeMode())
+      .agentSelectorType(getAgentSelectorType())
+      .agents(getAgents())
+      .tagIds(getTagIds())
+      .maxMachines(getMaxMachines())
       .application(getApplication());
     return builder;
   }

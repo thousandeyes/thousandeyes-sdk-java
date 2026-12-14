@@ -82,7 +82,7 @@ public class CloudInsightsIntegrationsApiTest {
     /**
      * Create AWS flow logs monitoring integration
      * <p>
-     * Creates a new AWS flow logs monitoring integration.
+     * Creates a new AWS flow logs monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -151,7 +151,7 @@ public class CloudInsightsIntegrationsApiTest {
     /**
      * Create AWS inventory monitoring integration
      * <p>
-     * Creates a new AWS inventory monitoring integration.
+     * Creates a new AWS inventory monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -219,7 +219,7 @@ public class CloudInsightsIntegrationsApiTest {
     /**
      * Create Azure flow logs monitoring integration
      * <p>
-     * Creates a new Azure flow logs monitoring integration.
+     * Creates a new Azure flow logs monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -291,7 +291,7 @@ public class CloudInsightsIntegrationsApiTest {
     /**
      * Create Azure inventory monitoring integration
      * <p>
-     * Creates a new Azure inventory monitoring integration.
+     * Creates a new Azure inventory monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -362,7 +362,7 @@ public class CloudInsightsIntegrationsApiTest {
     /**
      * Delete AWS integration
      * <p>
-     * Deletes a specific AWS inventory or flow logs monitoring integration using the AWS integration ID.
+     * Deletes a specific AWS inventory or flow logs monitoring integration using the AWS integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -392,7 +392,7 @@ public class CloudInsightsIntegrationsApiTest {
     /**
      * Delete Azure integration
      * <p>
-     * Deletes a specific Azure inventory or flow logs monitoring integration using the Azure integration ID.
+     * Deletes a specific Azure inventory or flow logs monitoring integration using the Azure integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -422,7 +422,7 @@ public class CloudInsightsIntegrationsApiTest {
     /**
      * Get AWS integration
      * <p>
-     * Retrieves details for a specific AWS inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.
+     * Retrieves details for a specific AWS inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -480,7 +480,7 @@ public class CloudInsightsIntegrationsApiTest {
     /**
      * List AWS integrations
      * <p>
-     * Retrieves all AWS inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.
+     * Retrieves all AWS inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -568,7 +568,7 @@ public class CloudInsightsIntegrationsApiTest {
     /**
      * List Azure integrations
      * <p>
-     * Retrieves all Azure inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.
+     * Retrieves all Azure inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -658,7 +658,7 @@ public class CloudInsightsIntegrationsApiTest {
     /**
      * Get Azure integration
      * <p>
-     * Retrieves details for a specific Azure inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.
+     * Retrieves details for a specific Azure inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -717,7 +717,7 @@ public class CloudInsightsIntegrationsApiTest {
     /**
      * Update Azure flow logs monitoring integration
      * <p>
-     * Updates an existing Azure flow logs monitoring integration.
+     * Updates an existing Azure flow logs monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -792,7 +792,7 @@ public class CloudInsightsIntegrationsApiTest {
     /**
      * Update Azure inventory monitoring integration
      * <p>
-     * Updates an existing Azure inventory monitoring integration.
+     * Updates an existing Azure inventory monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
      *
      * @throws JacksonException if the deserialization fails
      */
