@@ -20,8 +20,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.thousandeyes.sdk.connectors.model.OpenTelemetryMetricV2Selectors;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryMetricV2Source;
-import com.thousandeyes.sdk.connectors.model.OpenTelemetrySelectors;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -41,7 +41,7 @@ public class OpenTelemetryMetricV2Input {
   private List<OpenTelemetryMetricV2Source> sources = new ArrayList<>();
 
   public static final String JSON_PROPERTY_SELECTORS = "selectors";
-  private OpenTelemetrySelectors selectors;
+  private OpenTelemetryMetricV2Selectors selectors;
 
   public OpenTelemetryMetricV2Input() {
   }
@@ -60,7 +60,7 @@ public class OpenTelemetryMetricV2Input {
   }
 
    /**
-   * The sources to export. At least one source is required.
+   * The sources to export. At least one source is required. web-rtc and connected-device use account-group scope and are not restricted by selectors. test-result uses either test selector group; local-network uses endpointAgents. Selecting both with only test IDs exports no local-network data.
    * @return sources
   **/
   @jakarta.annotation.Nonnull
@@ -79,7 +79,7 @@ public class OpenTelemetryMetricV2Input {
   }
 
 
-  public OpenTelemetryMetricV2Input selectors(OpenTelemetrySelectors selectors) {
+  public OpenTelemetryMetricV2Input selectors(OpenTelemetryMetricV2Selectors selectors) {
     this.selectors = selectors;
     return this;
   }
@@ -92,14 +92,14 @@ public class OpenTelemetryMetricV2Input {
   @JsonProperty(JSON_PROPERTY_SELECTORS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public OpenTelemetrySelectors getSelectors() {
+  public OpenTelemetryMetricV2Selectors getSelectors() {
     return selectors;
   }
 
 
   @JsonProperty(JSON_PROPERTY_SELECTORS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setSelectors(OpenTelemetrySelectors selectors) {
+  public void setSelectors(OpenTelemetryMetricV2Selectors selectors) {
     this.selectors = selectors;
   }
 
@@ -162,7 +162,7 @@ public class OpenTelemetryMetricV2Input {
       this.instance.setSources(sources);
       return this;
     }
-    public OpenTelemetryMetricV2Input.ModelBuilder selectors(OpenTelemetrySelectors selectors) {
+    public OpenTelemetryMetricV2Input.ModelBuilder selectors(OpenTelemetryMetricV2Selectors selectors) {
       this.instance.setSelectors(selectors);
       return this;
     }

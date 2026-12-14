@@ -60,6 +60,7 @@ src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryMetricV1Input.j
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryMetricV1MetricExclusions.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryMetricV1Operation.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryMetricV1Processors.java
+src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryMetricV1Selectors.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryMetricV1Source.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryMetricV2AttributeExclusions.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryMetricV2Filter.java
@@ -67,11 +68,11 @@ src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryMetricV2Input.j
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryMetricV2MetricExclusions.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryMetricV2Operation.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryMetricV2Processors.java
+src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryMetricV2Selectors.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryMetricV2Source.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryOperation.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryOperationType.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryOperations.java
-src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetrySelectors.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryTestSelectors.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryTestTypesFilter.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryTraceOperation.java
@@ -80,6 +81,7 @@ src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryTraceV2Filter.j
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryTraceV2Input.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryTraceV2Operation.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryTraceV2Processors.java
+src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryTraceV2Selectors.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryTraceV2Source.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OpenTelemetryTransport.java
 src/main/java/com/thousandeyes/sdk/connectors/model/OperationAssignments.java

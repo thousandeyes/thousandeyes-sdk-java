@@ -21,7 +21,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryLogV2Source;
-import com.thousandeyes.sdk.connectors.model.OpenTelemetrySelectors;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -32,16 +31,12 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
  * The sources and selectors for the operation.
  */
 @JsonPropertyOrder({
-  OpenTelemetryLogV2Input.JSON_PROPERTY_SOURCES,
-  OpenTelemetryLogV2Input.JSON_PROPERTY_SELECTORS
+  OpenTelemetryLogV2Input.JSON_PROPERTY_SOURCES
 })
 @jakarta.annotation.Generated(value = "com.thousandeyes.api.codegen.ThousandeyesJavaGenerator")
 public class OpenTelemetryLogV2Input {
   public static final String JSON_PROPERTY_SOURCES = "sources";
   private List<OpenTelemetryLogV2Source> sources = new ArrayList<>();
-
-  public static final String JSON_PROPERTY_SELECTORS = "selectors";
-  private OpenTelemetrySelectors selectors;
 
   public OpenTelemetryLogV2Input() {
   }
@@ -60,7 +55,7 @@ public class OpenTelemetryLogV2Input {
   }
 
    /**
-   * The sources to export. At least one source is required.
+   * The sources to export. At least one source is required. activity-log uses account-group scope and does not use selectors. Exporting &#x60;activity-log&#x60; requires the *View activity log for all users in account group* permission (&#x60;AUDIT_USER_EVENTS_READ_ALL_USERS_IN_ACCOUNT&#x60;).
    * @return sources
   **/
   @jakarta.annotation.Nonnull
@@ -79,31 +74,6 @@ public class OpenTelemetryLogV2Input {
   }
 
 
-  public OpenTelemetryLogV2Input selectors(OpenTelemetrySelectors selectors) {
-    this.selectors = selectors;
-    return this;
-  }
-
-   /**
-   * Get selectors
-   * @return selectors
-  **/
-  @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_SELECTORS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
-  public OpenTelemetrySelectors getSelectors() {
-    return selectors;
-  }
-
-
-  @JsonProperty(JSON_PROPERTY_SELECTORS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setSelectors(OpenTelemetrySelectors selectors) {
-    this.selectors = selectors;
-  }
-
-
   /**
    * Return true if this OpenTelemetryLogV2Input object is equal to o.
    */
@@ -116,13 +86,12 @@ public class OpenTelemetryLogV2Input {
       return false;
     }
     OpenTelemetryLogV2Input openTelemetryLogV2Input = (OpenTelemetryLogV2Input) o;
-    return Objects.equals(this.sources, openTelemetryLogV2Input.sources) &&
-        Objects.equals(this.selectors, openTelemetryLogV2Input.selectors);
+    return Objects.equals(this.sources, openTelemetryLogV2Input.sources);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(sources, selectors);
+    return Objects.hash(sources);
   }
 
   @Override
@@ -130,7 +99,6 @@ public class OpenTelemetryLogV2Input {
     StringBuilder sb = new StringBuilder();
     sb.append("class OpenTelemetryLogV2Input {\n");
     sb.append("    sources: ").append(toIndentedString(sources)).append("\n");
-    sb.append("    selectors: ").append(toIndentedString(selectors)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -160,10 +128,6 @@ public class OpenTelemetryLogV2Input {
 
     public OpenTelemetryLogV2Input.ModelBuilder sources(List<OpenTelemetryLogV2Source> sources) {
       this.instance.setSources(sources);
-      return this;
-    }
-    public OpenTelemetryLogV2Input.ModelBuilder selectors(OpenTelemetrySelectors selectors) {
-      this.instance.setSelectors(selectors);
       return this;
     }
 
@@ -199,8 +163,7 @@ public class OpenTelemetryLogV2Input {
    */
   public OpenTelemetryLogV2Input.ModelBuilder toBuilder() {
     OpenTelemetryLogV2Input.ModelBuilder builder = new OpenTelemetryLogV2Input.ModelBuilder()
-      .sources(getSources())
-      .selectors(getSelectors());
+      .sources(getSources());
     return builder;
   }
 

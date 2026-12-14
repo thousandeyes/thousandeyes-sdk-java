@@ -20,7 +20,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.thousandeyes.sdk.connectors.model.OpenTelemetrySelectors;
+import com.thousandeyes.sdk.connectors.model.OpenTelemetryTraceV2Selectors;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryTraceV2Source;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -41,7 +41,7 @@ public class OpenTelemetryTraceV2Input {
   private List<OpenTelemetryTraceV2Source> sources = new ArrayList<>();
 
   public static final String JSON_PROPERTY_SELECTORS = "selectors";
-  private OpenTelemetrySelectors selectors;
+  private OpenTelemetryTraceV2Selectors selectors;
 
   public OpenTelemetryTraceV2Input() {
   }
@@ -60,7 +60,7 @@ public class OpenTelemetryTraceV2Input {
   }
 
    /**
-   * The sources to export. At least one source is required.
+   * The sources to export. At least one source is required. har and netpath use networkAppSyntheticsTests.
    * @return sources
   **/
   @jakarta.annotation.Nonnull
@@ -79,7 +79,7 @@ public class OpenTelemetryTraceV2Input {
   }
 
 
-  public OpenTelemetryTraceV2Input selectors(OpenTelemetrySelectors selectors) {
+  public OpenTelemetryTraceV2Input selectors(OpenTelemetryTraceV2Selectors selectors) {
     this.selectors = selectors;
     return this;
   }
@@ -92,14 +92,14 @@ public class OpenTelemetryTraceV2Input {
   @JsonProperty(JSON_PROPERTY_SELECTORS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public OpenTelemetrySelectors getSelectors() {
+  public OpenTelemetryTraceV2Selectors getSelectors() {
     return selectors;
   }
 
 
   @JsonProperty(JSON_PROPERTY_SELECTORS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setSelectors(OpenTelemetrySelectors selectors) {
+  public void setSelectors(OpenTelemetryTraceV2Selectors selectors) {
     this.selectors = selectors;
   }
 
@@ -162,7 +162,7 @@ public class OpenTelemetryTraceV2Input {
       this.instance.setSources(sources);
       return this;
     }
-    public OpenTelemetryTraceV2Input.ModelBuilder selectors(OpenTelemetrySelectors selectors) {
+    public OpenTelemetryTraceV2Input.ModelBuilder selectors(OpenTelemetryTraceV2Selectors selectors) {
       this.instance.setSelectors(selectors);
       return this;
     }

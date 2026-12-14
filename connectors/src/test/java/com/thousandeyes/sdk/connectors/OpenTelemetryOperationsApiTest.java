@@ -85,22 +85,6 @@ public class OpenTelemetryOperationsApiTest {
     {
         var requestBodyJson = """
                 {
-                  "input" : {
-                    "sources" : [ "test-result" ],
-                    "selectors" : {
-                      "endpointAgents" : {
-                        "tagIds" : [ "34567" ]
-                      },
-                      "networkAppSyntheticsTests" : {
-                        "testIds" : [ "12345" ],
-                        "tagIds" : [ "67890" ]
-                      },
-                      "endpointExperienceTests" : {
-                        "testIds" : [ "12345" ],
-                        "tagIds" : [ "67890" ]
-                      }
-                    }
-                  },
                   "lastModifiedDate" : 1796644800000,
                   "_links" : {
                     "self" : {
@@ -114,8 +98,6 @@ public class OpenTelemetryOperationsApiTest {
                       "title" : "title"
                     }
                   },
-                  "name" : "MetricV1 export",
-                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
                   "processors" : {
                     "filter" : {
                       "testTypesFilter" : {
@@ -130,9 +112,26 @@ public class OpenTelemetryOperationsApiTest {
                     }
                   },
                   "type" : "opentelemetry",
-                  "signal" : "metric",
                   "enabled" : false,
                   "dataModelVersion" : "v1",
+                  "lastSuccess" : "2026-12-14T12:34:56Z",
+                  "input" : {
+                    "sources" : [ "test-result" ],
+                    "selectors" : {
+                      "networkAppSyntheticsTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      },
+                      "endpointExperienceTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      }
+                    }
+                  },
+                  "name" : "MetricV1 export",
+                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
+                  "signal" : "metric",
+                  "lastFailure" : "2026-12-14T11:22:33Z",
                   "status" : "pending"
                 }
                                  """;
@@ -143,22 +142,6 @@ public class OpenTelemetryOperationsApiTest {
 
         var responseBodyJson = """
                 {
-                  "input" : {
-                    "sources" : [ "test-result" ],
-                    "selectors" : {
-                      "endpointAgents" : {
-                        "tagIds" : [ "34567" ]
-                      },
-                      "networkAppSyntheticsTests" : {
-                        "testIds" : [ "12345" ],
-                        "tagIds" : [ "67890" ]
-                      },
-                      "endpointExperienceTests" : {
-                        "testIds" : [ "12345" ],
-                        "tagIds" : [ "67890" ]
-                      }
-                    }
-                  },
                   "lastModifiedDate" : 1796644800000,
                   "_links" : {
                     "self" : {
@@ -172,8 +155,6 @@ public class OpenTelemetryOperationsApiTest {
                       "title" : "title"
                     }
                   },
-                  "name" : "MetricV1 export",
-                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
                   "processors" : {
                     "filter" : {
                       "testTypesFilter" : {
@@ -188,9 +169,26 @@ public class OpenTelemetryOperationsApiTest {
                     }
                   },
                   "type" : "opentelemetry",
-                  "signal" : "metric",
                   "enabled" : false,
                   "dataModelVersion" : "v1",
+                  "lastSuccess" : "2026-12-14T12:34:56Z",
+                  "input" : {
+                    "sources" : [ "test-result" ],
+                    "selectors" : {
+                      "networkAppSyntheticsTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      },
+                      "endpointExperienceTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      }
+                    }
+                  },
+                  "name" : "MetricV1 export",
+                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
+                  "signal" : "metric",
+                  "lastFailure" : "2026-12-14T11:22:33Z",
                   "status" : "pending"
                 }
                                   """;
@@ -263,22 +261,6 @@ public class OpenTelemetryOperationsApiTest {
 
         var responseBodyJson = """
                 {
-                  "input" : {
-                    "sources" : [ "test-result" ],
-                    "selectors" : {
-                      "endpointAgents" : {
-                        "tagIds" : [ "34567" ]
-                      },
-                      "networkAppSyntheticsTests" : {
-                        "testIds" : [ "12345" ],
-                        "tagIds" : [ "67890" ]
-                      },
-                      "endpointExperienceTests" : {
-                        "testIds" : [ "12345" ],
-                        "tagIds" : [ "67890" ]
-                      }
-                    }
-                  },
                   "lastModifiedDate" : 1796644800000,
                   "_links" : {
                     "self" : {
@@ -292,8 +274,6 @@ public class OpenTelemetryOperationsApiTest {
                       "title" : "title"
                     }
                   },
-                  "name" : "MetricV1 export",
-                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
                   "processors" : {
                     "filter" : {
                       "testTypesFilter" : {
@@ -308,9 +288,26 @@ public class OpenTelemetryOperationsApiTest {
                     }
                   },
                   "type" : "opentelemetry",
-                  "signal" : "metric",
                   "enabled" : false,
                   "dataModelVersion" : "v1",
+                  "lastSuccess" : "2026-12-14T12:34:56Z",
+                  "input" : {
+                    "sources" : [ "test-result" ],
+                    "selectors" : {
+                      "networkAppSyntheticsTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      },
+                      "endpointExperienceTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      }
+                    }
+                  },
+                  "name" : "MetricV1 export",
+                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
+                  "signal" : "metric",
+                  "lastFailure" : "2026-12-14T11:22:33Z",
                   "status" : "pending"
                 }
                                   """;
@@ -401,22 +398,6 @@ public class OpenTelemetryOperationsApiTest {
         String id = "cb1b8033-ea2d-4e9b-a920-fe87850693cf";
         var requestBodyJson = """
                 {
-                  "input" : {
-                    "sources" : [ "test-result" ],
-                    "selectors" : {
-                      "endpointAgents" : {
-                        "tagIds" : [ "34567" ]
-                      },
-                      "networkAppSyntheticsTests" : {
-                        "testIds" : [ "12345" ],
-                        "tagIds" : [ "67890" ]
-                      },
-                      "endpointExperienceTests" : {
-                        "testIds" : [ "12345" ],
-                        "tagIds" : [ "67890" ]
-                      }
-                    }
-                  },
                   "lastModifiedDate" : 1796644800000,
                   "_links" : {
                     "self" : {
@@ -430,8 +411,6 @@ public class OpenTelemetryOperationsApiTest {
                       "title" : "title"
                     }
                   },
-                  "name" : "MetricV1 export",
-                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
                   "processors" : {
                     "filter" : {
                       "testTypesFilter" : {
@@ -446,9 +425,26 @@ public class OpenTelemetryOperationsApiTest {
                     }
                   },
                   "type" : "opentelemetry",
-                  "signal" : "metric",
                   "enabled" : false,
                   "dataModelVersion" : "v1",
+                  "lastSuccess" : "2026-12-14T12:34:56Z",
+                  "input" : {
+                    "sources" : [ "test-result" ],
+                    "selectors" : {
+                      "networkAppSyntheticsTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      },
+                      "endpointExperienceTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      }
+                    }
+                  },
+                  "name" : "MetricV1 export",
+                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
+                  "signal" : "metric",
+                  "lastFailure" : "2026-12-14T11:22:33Z",
                   "status" : "pending"
                 }
                                  """;
@@ -459,22 +455,6 @@ public class OpenTelemetryOperationsApiTest {
 
         var responseBodyJson = """
                 {
-                  "input" : {
-                    "sources" : [ "test-result" ],
-                    "selectors" : {
-                      "endpointAgents" : {
-                        "tagIds" : [ "34567" ]
-                      },
-                      "networkAppSyntheticsTests" : {
-                        "testIds" : [ "12345" ],
-                        "tagIds" : [ "67890" ]
-                      },
-                      "endpointExperienceTests" : {
-                        "testIds" : [ "12345" ],
-                        "tagIds" : [ "67890" ]
-                      }
-                    }
-                  },
                   "lastModifiedDate" : 1796644800000,
                   "_links" : {
                     "self" : {
@@ -488,8 +468,6 @@ public class OpenTelemetryOperationsApiTest {
                       "title" : "title"
                     }
                   },
-                  "name" : "MetricV1 export",
-                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
                   "processors" : {
                     "filter" : {
                       "testTypesFilter" : {
@@ -504,9 +482,26 @@ public class OpenTelemetryOperationsApiTest {
                     }
                   },
                   "type" : "opentelemetry",
-                  "signal" : "metric",
                   "enabled" : false,
                   "dataModelVersion" : "v1",
+                  "lastSuccess" : "2026-12-14T12:34:56Z",
+                  "input" : {
+                    "sources" : [ "test-result" ],
+                    "selectors" : {
+                      "networkAppSyntheticsTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      },
+                      "endpointExperienceTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      }
+                    }
+                  },
+                  "name" : "MetricV1 export",
+                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
+                  "signal" : "metric",
+                  "lastFailure" : "2026-12-14T11:22:33Z",
                   "status" : "pending"
                 }
                                   """;

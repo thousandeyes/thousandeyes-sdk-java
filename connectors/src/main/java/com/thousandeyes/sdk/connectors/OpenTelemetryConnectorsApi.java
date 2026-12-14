@@ -532,7 +532,7 @@ public class OpenTelemetryConnectorsApi {
 
   /**
    * Replace assigned Operation
-   * Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
+   * Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
    * @param request operation parameters (required)
    * @return OperationAssignments
    * @throws ApiException if fails to make API call
@@ -544,7 +544,7 @@ public class OpenTelemetryConnectorsApi {
 
   /**
    * Replace assigned Operation
-   * Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
+   * Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
    * @param request operation parameters (required)
    * @return ApiResponse&lt;OperationAssignments&gt;
    * @throws ApiException if fails to make API call

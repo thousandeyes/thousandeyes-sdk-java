@@ -25,6 +25,7 @@ import com.thousandeyes.sdk.connectors.model.OpenTelemetryTraceV2Input;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryTraceV2Processors;
 import com.thousandeyes.sdk.connectors.model.OperationStatus;
 import com.thousandeyes.sdk.connectors.model.SelfLinks;
+import java.time.OffsetDateTime;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -42,7 +43,9 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   OpenTelemetryTraceV2Operation.JSON_PROPERTY_TYPE,
   OpenTelemetryTraceV2Operation.JSON_PROPERTY_INPUT,
   OpenTelemetryTraceV2Operation.JSON_PROPERTY_PROCESSORS,
-  OpenTelemetryTraceV2Operation.JSON_PROPERTY_STATUS
+  OpenTelemetryTraceV2Operation.JSON_PROPERTY_STATUS,
+  OpenTelemetryTraceV2Operation.JSON_PROPERTY_LAST_SUCCESS,
+  OpenTelemetryTraceV2Operation.JSON_PROPERTY_LAST_FAILURE
 })
 @jakarta.annotation.Generated(value = "com.thousandeyes.api.codegen.ThousandeyesJavaGenerator")
 public class OpenTelemetryTraceV2Operation {
@@ -152,6 +155,14 @@ public class OpenTelemetryTraceV2Operation {
   @JsonProperty(JSON_PROPERTY_STATUS)
   private OperationStatus status;
 
+  public static final String JSON_PROPERTY_LAST_SUCCESS = "lastSuccess";
+  @JsonProperty(JSON_PROPERTY_LAST_SUCCESS)
+  private OffsetDateTime lastSuccess;
+
+  public static final String JSON_PROPERTY_LAST_FAILURE = "lastFailure";
+  @JsonProperty(JSON_PROPERTY_LAST_FAILURE)
+  private OffsetDateTime lastFailure;
+
   public OpenTelemetryTraceV2Operation() {
   }
 
@@ -241,7 +252,7 @@ public class OpenTelemetryTraceV2Operation {
   }
 
    /**
-   * Whether the operation is enabled. Unassigned operations do not export data.
+   * Whether the operation is enabled.
    * @return enabled
   **/
   @jakarta.annotation.Nonnull
@@ -400,6 +411,36 @@ public class OpenTelemetryTraceV2Operation {
 
 
 
+   /**
+   * The last successful export time, or null if unavailable.
+   * @return lastSuccess
+  **/
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_LAST_SUCCESS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public OffsetDateTime getLastSuccess() {
+    return lastSuccess;
+  }
+
+
+
+
+   /**
+   * The last failed export time, or null if unavailable.
+   * @return lastFailure
+  **/
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_LAST_FAILURE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public OffsetDateTime getLastFailure() {
+    return lastFailure;
+  }
+
+
+
+
   /**
    * Return true if this OpenTelemetryTraceV2Operation object is equal to o.
    */
@@ -422,12 +463,14 @@ public class OpenTelemetryTraceV2Operation {
         Objects.equals(this.type, openTelemetryTraceV2Operation.type) &&
         Objects.equals(this.input, openTelemetryTraceV2Operation.input) &&
         Objects.equals(this.processors, openTelemetryTraceV2Operation.processors) &&
-        Objects.equals(this.status, openTelemetryTraceV2Operation.status);
+        Objects.equals(this.status, openTelemetryTraceV2Operation.status) &&
+        Objects.equals(this.lastSuccess, openTelemetryTraceV2Operation.lastSuccess) &&
+        Objects.equals(this.lastFailure, openTelemetryTraceV2Operation.lastFailure);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, lastModifiedDate, links, name, enabled, signal, dataModelVersion, type, input, processors, status);
+    return Objects.hash(id, lastModifiedDate, links, name, enabled, signal, dataModelVersion, type, input, processors, status, lastSuccess, lastFailure);
   }
 
   @Override
@@ -445,6 +488,8 @@ public class OpenTelemetryTraceV2Operation {
     sb.append("    input: ").append(toIndentedString(input)).append("\n");
     sb.append("    processors: ").append(toIndentedString(processors)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    lastSuccess: ").append(toIndentedString(lastSuccess)).append("\n");
+    sb.append("    lastFailure: ").append(toIndentedString(lastFailure)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -516,6 +561,14 @@ public class OpenTelemetryTraceV2Operation {
       this.instance.status = status;
       return this;
     }
+    public OpenTelemetryTraceV2Operation.ModelBuilder lastSuccess(OffsetDateTime lastSuccess) {
+      this.instance.lastSuccess = lastSuccess;
+      return this;
+    }
+    public OpenTelemetryTraceV2Operation.ModelBuilder lastFailure(OffsetDateTime lastFailure) {
+      this.instance.lastFailure = lastFailure;
+      return this;
+    }
 
     /**
      * Returns a built OpenTelemetryTraceV2Operation instance.
@@ -559,7 +612,9 @@ public class OpenTelemetryTraceV2Operation {
       .type(getType())
       .input(getInput())
       .processors(getProcessors())
-      .status(getStatus());
+      .status(getStatus())
+      .lastSuccess(getLastSuccess())
+      .lastFailure(getLastFailure());
     return builder;
   }
 

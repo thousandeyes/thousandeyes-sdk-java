@@ -409,7 +409,7 @@ public class OpenTelemetryConnectorsApiTest {
     /**
      * Replace assigned Operation
      * <p>
-     * Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
+     * Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
      *
      * @throws JacksonException if the deserialization fails
      */

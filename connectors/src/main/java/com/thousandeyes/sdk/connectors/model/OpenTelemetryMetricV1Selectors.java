@@ -20,34 +20,29 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.thousandeyes.sdk.connectors.model.OpenTelemetryEndpointAgentSelectors;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryTestSelectors;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
 /**
- * Selectors for the selected sources. test-result uses either test group, har/netpath use networkAppSyntheticsTests, and local-network uses endpointAgents. Nonempty selectors must apply to a selected source.
+ * Selectors for the selected sources. Omitted, null or empty groups and ID lists select no resources. Nonempty selectors must apply to a selected source.
  */
 @JsonPropertyOrder({
-  OpenTelemetrySelectors.JSON_PROPERTY_NETWORK_APP_SYNTHETICS_TESTS,
-  OpenTelemetrySelectors.JSON_PROPERTY_ENDPOINT_EXPERIENCE_TESTS,
-  OpenTelemetrySelectors.JSON_PROPERTY_ENDPOINT_AGENTS
+  OpenTelemetryMetricV1Selectors.JSON_PROPERTY_NETWORK_APP_SYNTHETICS_TESTS,
+  OpenTelemetryMetricV1Selectors.JSON_PROPERTY_ENDPOINT_EXPERIENCE_TESTS
 })
 @jakarta.annotation.Generated(value = "com.thousandeyes.api.codegen.ThousandeyesJavaGenerator")
-public class OpenTelemetrySelectors {
+public class OpenTelemetryMetricV1Selectors {
   public static final String JSON_PROPERTY_NETWORK_APP_SYNTHETICS_TESTS = "networkAppSyntheticsTests";
   private OpenTelemetryTestSelectors networkAppSyntheticsTests;
 
   public static final String JSON_PROPERTY_ENDPOINT_EXPERIENCE_TESTS = "endpointExperienceTests";
   private OpenTelemetryTestSelectors endpointExperienceTests;
 
-  public static final String JSON_PROPERTY_ENDPOINT_AGENTS = "endpointAgents";
-  private OpenTelemetryEndpointAgentSelectors endpointAgents;
-
-  public OpenTelemetrySelectors() {
+  public OpenTelemetryMetricV1Selectors() {
   }
 
-  public OpenTelemetrySelectors networkAppSyntheticsTests(OpenTelemetryTestSelectors networkAppSyntheticsTests) {
+  public OpenTelemetryMetricV1Selectors networkAppSyntheticsTests(OpenTelemetryTestSelectors networkAppSyntheticsTests) {
     this.networkAppSyntheticsTests = networkAppSyntheticsTests;
     return this;
   }
@@ -72,7 +67,7 @@ public class OpenTelemetrySelectors {
   }
 
 
-  public OpenTelemetrySelectors endpointExperienceTests(OpenTelemetryTestSelectors endpointExperienceTests) {
+  public OpenTelemetryMetricV1Selectors endpointExperienceTests(OpenTelemetryTestSelectors endpointExperienceTests) {
     this.endpointExperienceTests = endpointExperienceTests;
     return this;
   }
@@ -97,33 +92,8 @@ public class OpenTelemetrySelectors {
   }
 
 
-  public OpenTelemetrySelectors endpointAgents(OpenTelemetryEndpointAgentSelectors endpointAgents) {
-    this.endpointAgents = endpointAgents;
-    return this;
-  }
-
-   /**
-   * Get endpointAgents
-   * @return endpointAgents
-  **/
-  @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ENDPOINT_AGENTS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
-  public OpenTelemetryEndpointAgentSelectors getEndpointAgents() {
-    return endpointAgents;
-  }
-
-
-  @JsonProperty(JSON_PROPERTY_ENDPOINT_AGENTS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setEndpointAgents(OpenTelemetryEndpointAgentSelectors endpointAgents) {
-    this.endpointAgents = endpointAgents;
-  }
-
-
   /**
-   * Return true if this OpenTelemetrySelectors object is equal to o.
+   * Return true if this OpenTelemetryMetricV1Selectors object is equal to o.
    */
   @Override
   public boolean equals(Object o) {
@@ -133,24 +103,22 @@ public class OpenTelemetrySelectors {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    OpenTelemetrySelectors openTelemetrySelectors = (OpenTelemetrySelectors) o;
-    return Objects.equals(this.networkAppSyntheticsTests, openTelemetrySelectors.networkAppSyntheticsTests) &&
-        Objects.equals(this.endpointExperienceTests, openTelemetrySelectors.endpointExperienceTests) &&
-        Objects.equals(this.endpointAgents, openTelemetrySelectors.endpointAgents);
+    OpenTelemetryMetricV1Selectors openTelemetryMetricV1Selectors = (OpenTelemetryMetricV1Selectors) o;
+    return Objects.equals(this.networkAppSyntheticsTests, openTelemetryMetricV1Selectors.networkAppSyntheticsTests) &&
+        Objects.equals(this.endpointExperienceTests, openTelemetryMetricV1Selectors.endpointExperienceTests);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(networkAppSyntheticsTests, endpointExperienceTests, endpointAgents);
+    return Objects.hash(networkAppSyntheticsTests, endpointExperienceTests);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class OpenTelemetrySelectors {\n");
+    sb.append("class OpenTelemetryMetricV1Selectors {\n");
     sb.append("    networkAppSyntheticsTests: ").append(toIndentedString(networkAppSyntheticsTests)).append("\n");
     sb.append("    endpointExperienceTests: ").append(toIndentedString(endpointExperienceTests)).append("\n");
-    sb.append("    endpointAgents: ").append(toIndentedString(endpointAgents)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -168,35 +136,31 @@ public class OpenTelemetrySelectors {
 
   public static class ModelBuilder {
 
-    private OpenTelemetrySelectors instance;
+    private OpenTelemetryMetricV1Selectors instance;
 
     public ModelBuilder() {
-      this(new OpenTelemetrySelectors());
+      this(new OpenTelemetryMetricV1Selectors());
     }
 
-    protected ModelBuilder(OpenTelemetrySelectors instance) {
+    protected ModelBuilder(OpenTelemetryMetricV1Selectors instance) {
       this.instance = instance;
     }
 
-    public OpenTelemetrySelectors.ModelBuilder networkAppSyntheticsTests(OpenTelemetryTestSelectors networkAppSyntheticsTests) {
+    public OpenTelemetryMetricV1Selectors.ModelBuilder networkAppSyntheticsTests(OpenTelemetryTestSelectors networkAppSyntheticsTests) {
       this.instance.setNetworkAppSyntheticsTests(networkAppSyntheticsTests);
       return this;
     }
-    public OpenTelemetrySelectors.ModelBuilder endpointExperienceTests(OpenTelemetryTestSelectors endpointExperienceTests) {
+    public OpenTelemetryMetricV1Selectors.ModelBuilder endpointExperienceTests(OpenTelemetryTestSelectors endpointExperienceTests) {
       this.instance.setEndpointExperienceTests(endpointExperienceTests);
-      return this;
-    }
-    public OpenTelemetrySelectors.ModelBuilder endpointAgents(OpenTelemetryEndpointAgentSelectors endpointAgents) {
-      this.instance.setEndpointAgents(endpointAgents);
       return this;
     }
 
     /**
-     * Returns a built OpenTelemetrySelectors instance.
+     * Returns a built OpenTelemetryMetricV1Selectors instance.
      *
      * <p>The builder is not reusable.</p>
      */
-    public OpenTelemetrySelectors build() {
+    public OpenTelemetryMetricV1Selectors build() {
       try {
         return this.instance;
       } finally {
@@ -214,18 +178,17 @@ public class OpenTelemetrySelectors {
   /**
    * Create a builder with no initialized fields.
    */
-  public static OpenTelemetrySelectors.ModelBuilder builder() {
-    return new OpenTelemetrySelectors.ModelBuilder();
+  public static OpenTelemetryMetricV1Selectors.ModelBuilder builder() {
+    return new OpenTelemetryMetricV1Selectors.ModelBuilder();
   }
 
   /**
    * Create a builder with a shallow copy of this instance.
    */
-  public OpenTelemetrySelectors.ModelBuilder toBuilder() {
-    OpenTelemetrySelectors.ModelBuilder builder = new OpenTelemetrySelectors.ModelBuilder()
+  public OpenTelemetryMetricV1Selectors.ModelBuilder toBuilder() {
+    OpenTelemetryMetricV1Selectors.ModelBuilder builder = new OpenTelemetryMetricV1Selectors.ModelBuilder()
       .networkAppSyntheticsTests(getNetworkAppSyntheticsTests())
-      .endpointExperienceTests(getEndpointExperienceTests())
-      .endpointAgents(getEndpointAgents());
+      .endpointExperienceTests(getEndpointExperienceTests());
     return builder;
   }
 

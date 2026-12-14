@@ -20,8 +20,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.thousandeyes.sdk.connectors.model.OpenTelemetryMetricV1Selectors;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryMetricV1Source;
-import com.thousandeyes.sdk.connectors.model.OpenTelemetrySelectors;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -41,7 +41,7 @@ public class OpenTelemetryMetricV1Input {
   private List<OpenTelemetryMetricV1Source> sources = new ArrayList<>();
 
   public static final String JSON_PROPERTY_SELECTORS = "selectors";
-  private OpenTelemetrySelectors selectors;
+  private OpenTelemetryMetricV1Selectors selectors;
 
   public OpenTelemetryMetricV1Input() {
   }
@@ -60,7 +60,7 @@ public class OpenTelemetryMetricV1Input {
   }
 
    /**
-   * The sources to export. At least one source is required.
+   * The sources to export. At least one source is required. test-result uses either test selector group.
    * @return sources
   **/
   @jakarta.annotation.Nonnull
@@ -79,7 +79,7 @@ public class OpenTelemetryMetricV1Input {
   }
 
 
-  public OpenTelemetryMetricV1Input selectors(OpenTelemetrySelectors selectors) {
+  public OpenTelemetryMetricV1Input selectors(OpenTelemetryMetricV1Selectors selectors) {
     this.selectors = selectors;
     return this;
   }
@@ -92,14 +92,14 @@ public class OpenTelemetryMetricV1Input {
   @JsonProperty(JSON_PROPERTY_SELECTORS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public OpenTelemetrySelectors getSelectors() {
+  public OpenTelemetryMetricV1Selectors getSelectors() {
     return selectors;
   }
 
 
   @JsonProperty(JSON_PROPERTY_SELECTORS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setSelectors(OpenTelemetrySelectors selectors) {
+  public void setSelectors(OpenTelemetryMetricV1Selectors selectors) {
     this.selectors = selectors;
   }
 
@@ -162,7 +162,7 @@ public class OpenTelemetryMetricV1Input {
       this.instance.setSources(sources);
       return this;
     }
-    public OpenTelemetryMetricV1Input.ModelBuilder selectors(OpenTelemetrySelectors selectors) {
+    public OpenTelemetryMetricV1Input.ModelBuilder selectors(OpenTelemetryMetricV1Selectors selectors) {
       this.instance.setSelectors(selectors);
       return this;
     }

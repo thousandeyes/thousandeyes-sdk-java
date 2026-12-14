@@ -31,6 +31,7 @@ import com.thousandeyes.sdk.connectors.model.OpenTelemetryTraceV2Input;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryTraceV2Processors;
 import com.thousandeyes.sdk.connectors.model.OperationStatus;
 import com.thousandeyes.sdk.connectors.model.SelfLinks;
+import java.time.OffsetDateTime;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import tools.jackson.core.type.TypeReference;
