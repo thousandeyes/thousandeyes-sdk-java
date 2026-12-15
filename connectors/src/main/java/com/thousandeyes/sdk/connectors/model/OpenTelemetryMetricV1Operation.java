@@ -58,6 +58,7 @@ public class OpenTelemetryMetricV1Operation {
   private Long lastModifiedDate;
 
   public static final String JSON_PROPERTY_LINKS = "_links";
+  @JsonProperty(JSON_PROPERTY_LINKS)
   private SelfLinks links;
 
   public static final String JSON_PROPERTY_NAME = "name";
@@ -143,6 +144,7 @@ public class OpenTelemetryMetricV1Operation {
   private DataModelVersionEnum dataModelVersion;
 
   public static final String JSON_PROPERTY_TYPE = "type";
+  @JsonProperty(JSON_PROPERTY_TYPE)
   private OpenTelemetryOperationType type;
 
   public static final String JSON_PROPERTY_INPUT = "input";
@@ -196,11 +198,6 @@ public class OpenTelemetryMetricV1Operation {
 
 
 
-  public OpenTelemetryMetricV1Operation links(SelfLinks links) {
-    this.links = links;
-    return this;
-  }
-
    /**
    * Get links
    * @return links
@@ -214,11 +211,6 @@ public class OpenTelemetryMetricV1Operation {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LINKS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLinks(SelfLinks links) {
-    this.links = links;
-  }
 
 
   public OpenTelemetryMetricV1Operation name(String name) {
@@ -321,11 +313,6 @@ public class OpenTelemetryMetricV1Operation {
   }
 
 
-  public OpenTelemetryMetricV1Operation type(OpenTelemetryOperationType type) {
-    this.type = type;
-    return this;
-  }
-
    /**
    * Get type
    * @return type
@@ -339,11 +326,6 @@ public class OpenTelemetryMetricV1Operation {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TYPE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setType(OpenTelemetryOperationType type) {
-    this.type = type;
-  }
 
 
   public OpenTelemetryMetricV1Operation input(OpenTelemetryMetricV1Input input) {
@@ -526,7 +508,7 @@ public class OpenTelemetryMetricV1Operation {
       return this;
     }
     public OpenTelemetryMetricV1Operation.ModelBuilder links(SelfLinks links) {
-      this.instance.setLinks(links);
+      this.instance.links = links;
       return this;
     }
     public OpenTelemetryMetricV1Operation.ModelBuilder name(String name) {
@@ -546,7 +528,7 @@ public class OpenTelemetryMetricV1Operation {
       return this;
     }
     public OpenTelemetryMetricV1Operation.ModelBuilder type(OpenTelemetryOperationType type) {
-      this.instance.setType(type);
+      this.instance.type = type;
       return this;
     }
     public OpenTelemetryMetricV1Operation.ModelBuilder input(OpenTelemetryMetricV1Input input) {

@@ -52,6 +52,7 @@ public class SplunkHecConnector {
   private Long lastModifiedDate;
 
   public static final String JSON_PROPERTY_LINKS = "_links";
+  @JsonProperty(JSON_PROPERTY_LINKS)
   private SelfLinks links;
 
   public static final String JSON_PROPERTY_TYPE = "type";
@@ -108,11 +109,6 @@ public class SplunkHecConnector {
 
 
 
-  public SplunkHecConnector links(SelfLinks links) {
-    this.links = links;
-    return this;
-  }
-
    /**
    * Get links
    * @return links
@@ -126,11 +122,6 @@ public class SplunkHecConnector {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LINKS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLinks(SelfLinks links) {
-    this.links = links;
-  }
 
 
   public SplunkHecConnector type(SplunkHecConnectorType type) {
@@ -387,7 +378,7 @@ public class SplunkHecConnector {
       return this;
     }
     public SplunkHecConnector.ModelBuilder links(SelfLinks links) {
-      this.instance.setLinks(links);
+      this.instance.links = links;
       return this;
     }
     public SplunkHecConnector.ModelBuilder type(SplunkHecConnectorType type) {

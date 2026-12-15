@@ -56,6 +56,7 @@ public class OpenTelemetryConnector {
   private Long lastModifiedDate;
 
   public static final String JSON_PROPERTY_LINKS = "_links";
+  @JsonProperty(JSON_PROPERTY_LINKS)
   private SelfLinks links;
 
   public static final String JSON_PROPERTY_TYPE = "type";
@@ -109,11 +110,6 @@ public class OpenTelemetryConnector {
 
 
 
-  public OpenTelemetryConnector links(SelfLinks links) {
-    this.links = links;
-    return this;
-  }
-
    /**
    * Get links
    * @return links
@@ -127,11 +123,6 @@ public class OpenTelemetryConnector {
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LINKS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLinks(SelfLinks links) {
-    this.links = links;
-  }
 
 
   public OpenTelemetryConnector type(OpenTelemetryConnectorType type) {
@@ -369,7 +360,7 @@ public class OpenTelemetryConnector {
       return this;
     }
     public OpenTelemetryConnector.ModelBuilder links(SelfLinks links) {
-      this.instance.setLinks(links);
+      this.instance.links = links;
       return this;
     }
     public OpenTelemetryConnector.ModelBuilder type(OpenTelemetryConnectorType type) {
