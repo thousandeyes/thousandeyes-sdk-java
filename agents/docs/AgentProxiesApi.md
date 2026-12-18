@@ -15,7 +15,7 @@ All URIs are relative to *https://api.thousandeyes.com/v7*
 
 List Enterprise Agent Proxies
 
-List all enterprise agent proxies available under the account group. 
+List all enterprise agent proxies available under the account group.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View agents in account group* permission (&#x60;SETTINGS_AGENTS_READ&#x60;). 
 
 ### Example
 
@@ -94,7 +94,7 @@ public class Example {
 
 List Enterprise Agent Proxies
 
-List all enterprise agent proxies available under the account group. 
+List all enterprise agent proxies available under the account group.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View agents in account group* permission (&#x60;SETTINGS_AGENTS_READ&#x60;). 
 
 ### Example
 

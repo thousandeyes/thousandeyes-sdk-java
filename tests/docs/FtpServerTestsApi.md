@@ -761,13 +761,13 @@ public class Example {
 
         FtpServerTestsApi apiInstance = new FtpServerTestsApi(defaultClient);
         String testId = "202701"; // String | Test ID
-        FtpServerTestRequest ftpServerTestRequest = new FtpServerTestRequest(); // FtpServerTestRequest | 
+        com.thousandeyes.sdk.tests.model.UpdateFtpServerTestRequest updateFtpServerTestRequest = new UpdateFtpServerTestRequest(); // UpdateFtpServerTestRequest | 
         String aid = "1234"; // String | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         List<ExpandTestOptions> expand = Arrays.asList(); // List<ExpandTestOptions> | Optional parameter on whether or not to expand the test sub-resources. By default no expansion is going to take place if the query parameter is not present. If the user wishes to expand the `agents` sub-resource, they need to pass the `?expand=agent` query.
         try {
             FtpServerTestsApi.UpdateFtpServerTestRequest request = FtpServerTestsApi.UpdateFtpServerTestRequest.builder()
                 .testId(testId)
-                .ftpServerTestRequest(ftpServerTestRequest)
+                .updateFtpServerTestRequest(updateFtpServerTestRequest)
                 .aid(aid)
                 .expand(expand)
                 .build();
@@ -848,13 +848,13 @@ public class Example {
 
         FtpServerTestsApi apiInstance = new FtpServerTestsApi(defaultClient);
         String testId = "202701"; // String | Test ID
-        FtpServerTestRequest ftpServerTestRequest = new FtpServerTestRequest(); // FtpServerTestRequest | 
+        com.thousandeyes.sdk.tests.model.UpdateFtpServerTestRequest updateFtpServerTestRequest = new UpdateFtpServerTestRequest(); // UpdateFtpServerTestRequest | 
         String aid = "1234"; // String | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         List<ExpandTestOptions> expand = Arrays.asList(); // List<ExpandTestOptions> | Optional parameter on whether or not to expand the test sub-resources. By default no expansion is going to take place if the query parameter is not present. If the user wishes to expand the `agents` sub-resource, they need to pass the `?expand=agent` query.
         try {
             FtpServerTestsApi.UpdateFtpServerTestRequest request = FtpServerTestsApi.UpdateFtpServerTestRequest.builder()
                 .testId(testId)
-                .ftpServerTestRequest(ftpServerTestRequest)
+                .updateFtpServerTestRequest(updateFtpServerTestRequest)
                 .aid(aid)
                 .expand(expand)
                 .build();
@@ -914,7 +914,7 @@ ApiResponse<[**FtpServerTestResponse**](FtpServerTestResponse.md)>
 |     Name      |    Type       | Description   |     Notes    |
 | ------------- | ------------- | ------------- | -------------|
 | **testId** | **String** | Test ID | |
-| **ftpServerTestRequest** | [**FtpServerTestRequest**](FtpServerTestRequest.md) |  | |
+| **updateFtpServerTestRequest** | [**UpdateFtpServerTestRequest**](UpdateFtpServerTestRequest.md) |  | |
 | **aid** | **String** | A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. | [optional] |
 | **expand** | [**List&lt;ExpandTestOptions&gt;**](ExpandTestOptions.md) | Optional parameter on whether or not to expand the test sub-resources. By default no expansion is going to take place if the query parameter is not present. If the user wishes to expand the &#x60;agents&#x60; sub-resource, they need to pass the &#x60;?expand&#x3D;agent&#x60; query. | [optional] |
 

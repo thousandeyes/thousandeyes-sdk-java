@@ -28,6 +28,8 @@ public enum ConnectorType {
   
   GENERIC("generic"),
   
+  CONJUR("conjur"),
+  
   UNKNOWN("unknown");
 
   private String value;
