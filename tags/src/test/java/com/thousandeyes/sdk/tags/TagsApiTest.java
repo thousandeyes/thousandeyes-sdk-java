@@ -79,7 +79,7 @@ public class TagsApiTest {
     /**
      * Create tag
      * <p>
-     * Creates a new tag. Creating a dynamic endpoint-agent tag (&#x60;objectType: endpoint-agent&#x60;, &#x60;type: dynamic&#x60;) requires all Endpoint Agent PII view permissions. Requests missing any of these permissions return &#x60;403&#x60;.    For more information, see [Endpoint Agent permissions](https://docs.thousandeyes.com/product-documentation/global-vantage-points/endpoint-agents#endpoint-agent-permissions).
+     * Creates a new tag. Creating a dynamic endpoint-agent tag (&#x60;objectType: endpoint-agent&#x60;, &#x60;type: dynamic&#x60;) requires all Endpoint Agent PII view permissions. Requests missing any of these permissions return &#x60;403&#x60;.   If a tag with the same key, value, and object type already exists in the account group, the request returns &#x60;409 Conflict&#x60;. The &#x60;errors&#x60; array includes one entry for each distinct matching tag ID, with &#x60;field&#x60; set to &#x60;tagId&#x60; and the ID returned in &#x60;message&#x60;.    For more information, see [Endpoint Agent permissions](https://docs.thousandeyes.com/product-documentation/global-vantage-points/endpoint-agents#endpoint-agent-permissions).
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -205,7 +205,7 @@ public class TagsApiTest {
     /**
      * Create multiple tags
      * <p>
-     * Creates multiple tags. Note the response includes a &#x60;statuses&#x60; array. This array provides status information for each tag object, indexed 1:1 with the &#x60;tags&#x60; array. Creating a dynamic endpoint-agent tag (&#x60;objectType: endpoint-agent&#x60;, &#x60;type: dynamic&#x60;) requires all Endpoint Agent PII view permissions. A tag that fails this permission check is reported as a per-item &#x60;403&#x60; in the &#x60;errors&#x60; array, while the top-level status remains &#x60;207&#x60;. If the caller does not have permission to create tags, the request returns a top-level &#x60;403&#x60;. For more information, see [Endpoint Agent permissions](https://docs.thousandeyes.com/product-documentation/global-vantage-points/endpoint-agents#endpoint-agent-permissions).
+     * Creates multiple tags. The &#x60;207&#x60; response lists successfully created tags in &#x60;tags&#x60; and failed items in &#x60;errors&#x60;. If a tag with the same key, value, and object type already exists in the account group, that item returns a &#x60;409&#x60; status. Its &#x60;errors&#x60; array includes one entry for each distinct matching tag ID, with &#x60;field&#x60; set to &#x60;tagId&#x60; and the ID returned in &#x60;message&#x60;. Other items continue to be processed. Creating a dynamic endpoint-agent tag (&#x60;objectType: endpoint-agent&#x60;, &#x60;type: dynamic&#x60;) requires all Endpoint Agent PII view permissions. A tag that fails this permission check is reported as a per-item &#x60;403&#x60; in the &#x60;errors&#x60; array, while the top-level status remains &#x60;207&#x60;. If the caller does not have permission to create tags, the request returns a top-level &#x60;403&#x60;. For more information, see [Endpoint Agent permissions](https://docs.thousandeyes.com/product-documentation/global-vantage-points/endpoint-agents#endpoint-agent-permissions).
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -266,6 +266,13 @@ public class TagsApiTest {
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   }, {
                     "tag" : {
@@ -306,6 +313,13 @@ public class TagsApiTest {
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   } ],
                   "tags" : [ {
@@ -461,6 +475,13 @@ public class TagsApiTest {
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   }, {
                     "tag" : {
@@ -501,6 +522,13 @@ public class TagsApiTest {
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   } ],
                   "tags" : [ {

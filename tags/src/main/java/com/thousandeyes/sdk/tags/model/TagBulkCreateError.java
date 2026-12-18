@@ -21,7 +21,11 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.thousandeyes.sdk.tags.model.TagInfo;
+import com.thousandeyes.sdk.tags.model.ValidationErrorItem;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
@@ -32,7 +36,8 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 @JsonPropertyOrder({
   TagBulkCreateError.JSON_PROPERTY_TAG,
   TagBulkCreateError.JSON_PROPERTY_RESPONSE_CODE,
-  TagBulkCreateError.JSON_PROPERTY_MESSAGE
+  TagBulkCreateError.JSON_PROPERTY_MESSAGE,
+  TagBulkCreateError.JSON_PROPERTY_ERRORS
 })
 @jakarta.annotation.Generated(value = "com.thousandeyes.api.codegen.ThousandeyesJavaGenerator")
 public class TagBulkCreateError {
@@ -44,6 +49,10 @@ public class TagBulkCreateError {
 
   public static final String JSON_PROPERTY_MESSAGE = "message";
   private String message;
+
+  public static final String JSON_PROPERTY_ERRORS = "errors";
+  @JsonProperty(JSON_PROPERTY_ERRORS)
+  private List<ValidationErrorItem> errors = new ArrayList<>();
 
   public TagBulkCreateError() { 
   }
@@ -131,6 +140,21 @@ public class TagBulkCreateError {
   }
 
 
+   /**
+   * Structured error details for this item. For duplicate tags, includes one entry for each distinct matching tag ID, with &#x60;field&#x60; set to &#x60;tagId&#x60; and the ID returned in &#x60;message&#x60;. Omitted for failures that do not include structured error details.
+   * @return errors
+  **/
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_ERRORS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public List<ValidationErrorItem> getErrors() {
+    return errors;
+  }
+
+
+
+
   /**
    * Return true if this TagBulkCreateError object is equal to o.
    */
@@ -145,12 +169,13 @@ public class TagBulkCreateError {
     TagBulkCreateError tagBulkCreateError = (TagBulkCreateError) o;
     return Objects.equals(this.tag, tagBulkCreateError.tag) &&
         Objects.equals(this.responseCode, tagBulkCreateError.responseCode) &&
-        Objects.equals(this.message, tagBulkCreateError.message);
+        Objects.equals(this.message, tagBulkCreateError.message) &&
+        Objects.equals(this.errors, tagBulkCreateError.errors);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tag, responseCode, message);
+    return Objects.hash(tag, responseCode, message, errors);
   }
 
   @Override
@@ -160,6 +185,7 @@ public class TagBulkCreateError {
     sb.append("    tag: ").append(toIndentedString(tag)).append("\n");
     sb.append("    responseCode: ").append(toIndentedString(responseCode)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append("    errors: ").append(toIndentedString(errors)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -199,6 +225,10 @@ public class TagBulkCreateError {
       this.instance.setMessage(message);
       return this;
     }
+    public TagBulkCreateError.ModelBuilder errors(List<ValidationErrorItem> errors) {
+      this.instance.errors = errors;
+      return this;
+    }
 
     /**
      * Returns a built TagBulkCreateError instance.
@@ -234,7 +264,8 @@ public class TagBulkCreateError {
     TagBulkCreateError.ModelBuilder builder = new TagBulkCreateError.ModelBuilder()
       .tag(getTag())
       .responseCode(getResponseCode())
-      .message(getMessage());
+      .message(getMessage())
+      .errors(getErrors());
     return builder;
   }
 

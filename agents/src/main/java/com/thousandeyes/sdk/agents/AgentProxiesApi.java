@@ -56,7 +56,7 @@ public class AgentProxiesApi {
 
   /**
    * List Enterprise Agent Proxies
-   * List all enterprise agent proxies available under the account group. 
+   * List all enterprise agent proxies available under the account group.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View agents in account group* permission (&#x60;SETTINGS_AGENTS_READ&#x60;). 
    * @param request operation parameters (required)
    * @return AgentProxies
    * @throws ApiException if fails to make API call
@@ -68,7 +68,7 @@ public class AgentProxiesApi {
 
   /**
    * List Enterprise Agent Proxies
-   * List all enterprise agent proxies available under the account group. 
+   * List all enterprise agent proxies available under the account group.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View agents in account group* permission (&#x60;SETTINGS_AGENTS_READ&#x60;). 
    * @param request operation parameters (required)
    * @return ApiResponse&lt;AgentProxies&gt;
    * @throws ApiException if fails to make API call
