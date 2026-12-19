@@ -200,6 +200,7 @@ src/main/java/com/thousandeyes/sdk/tests/model/UnexpandedVoiceTest.java
 src/main/java/com/thousandeyes/sdk/tests/model/UnexpandedWebTransactionTest.java
 src/main/java/com/thousandeyes/sdk/tests/model/UpdateAgentToServerTestRequest.java
 src/main/java/com/thousandeyes/sdk/tests/model/UpdateBgpTestRequest.java
+src/main/java/com/thousandeyes/sdk/tests/model/UpdateFtpServerTestRequest.java
 src/main/java/com/thousandeyes/sdk/tests/model/ValidationError.java
 src/main/java/com/thousandeyes/sdk/tests/model/ValidationErrorItem.java
 src/main/java/com/thousandeyes/sdk/tests/model/VoiceInstantTest.java

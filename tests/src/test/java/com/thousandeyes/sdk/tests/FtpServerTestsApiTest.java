@@ -19,6 +19,7 @@ import com.thousandeyes.sdk.tests.model.FtpServerTestResponse;
 import com.thousandeyes.sdk.tests.model.FtpServerTests;
 import java.net.URI;
 import com.thousandeyes.sdk.tests.model.UnauthorizedError;
+import com.thousandeyes.sdk.tests.model.UpdateFtpServerTestRequest;
 import com.thousandeyes.sdk.tests.model.ValidationError;
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
 import static com.github.tomakehurst.wiremock.common.ContentTypes.AUTHORIZATION;
@@ -817,8 +818,8 @@ public class FtpServerTestsApiTest {
                 }
                                  """;
         var requestBodyContentType = "application/json";
-        FtpServerTestRequest mappedRequest = 
-                mapper.readValue(requestBodyJson, FtpServerTestRequest.class);
+        UpdateFtpServerTestRequest mappedRequest = 
+                mapper.readValue(requestBodyJson, UpdateFtpServerTestRequest.class);
         assertNotNull(mappedRequest);
 
         var responseBodyJson = """
@@ -1009,7 +1010,7 @@ public class FtpServerTestsApiTest {
 
         var request = FtpServerTestsApi.UpdateFtpServerTestRequest.builder()
                 .testId(testId)
-                .ftpServerTestRequest(mappedRequest)
+                .updateFtpServerTestRequest(mappedRequest)
                 .aid("1234")
                 .expand(Arrays.asList())
                 .build();

@@ -26,6 +26,7 @@ import com.thousandeyes.sdk.tests.model.FtpServerTestResponse;
 import com.thousandeyes.sdk.tests.model.FtpServerTests;
 import java.net.URI;
 import com.thousandeyes.sdk.tests.model.UnauthorizedError;
+import com.thousandeyes.sdk.tests.model.UpdateFtpServerTestRequest;
 import com.thousandeyes.sdk.tests.model.ValidationError;
 
 import tools.jackson.core.type.TypeReference;
@@ -493,25 +494,25 @@ public class FtpServerTestsApi {
     if (request == null) {
       throw new ApiException(400, "Request must not be null when calling updateFtpServerTest");
     }
-    updateFtpServerTestValidateRequest(request.getTestId(), request.getFtpServerTestRequest());
+    updateFtpServerTestValidateRequest(request.getTestId(), request.getUpdateFtpServerTestRequest());
 
-    var requestBuilder = updateFtpServerTestRequestBuilder(request.getTestId(), request.getFtpServerTestRequest(), request.getAid(), request.getExpand());
+    var requestBuilder = updateFtpServerTestRequestBuilder(request.getTestId(), request.getUpdateFtpServerTestRequest(), request.getAid(), request.getExpand());
 
     return apiClient.send(requestBuilder.build(), FtpServerTestResponse.class);
   }
 
-  private void updateFtpServerTestValidateRequest(String testId, FtpServerTestRequest ftpServerTestRequest) throws ApiException {
+  private void updateFtpServerTestValidateRequest(String testId, com.thousandeyes.sdk.tests.model.UpdateFtpServerTestRequest updateFtpServerTestRequest) throws ApiException {
       // verify the required parameter 'testId' is set
       if (testId == null) {
         throw new ApiException(400, "Missing the required parameter 'testId' when calling updateFtpServerTest");
       }
-      // verify the required parameter 'ftpServerTestRequest' is set
-      if (ftpServerTestRequest == null) {
-        throw new ApiException(400, "Missing the required parameter 'ftpServerTestRequest' when calling updateFtpServerTest");
+      // verify the required parameter 'updateFtpServerTestRequest' is set
+      if (updateFtpServerTestRequest == null) {
+        throw new ApiException(400, "Missing the required parameter 'updateFtpServerTestRequest' when calling updateFtpServerTest");
       }
   }
 
-  private com.thousandeyes.sdk.client.ApiRequest.ApiRequestBuilder updateFtpServerTestRequestBuilder(String testId, FtpServerTestRequest ftpServerTestRequest, String aid, List<ExpandTestOptions> expand) throws ApiException {
+  private com.thousandeyes.sdk.client.ApiRequest.ApiRequestBuilder updateFtpServerTestRequestBuilder(String testId, com.thousandeyes.sdk.tests.model.UpdateFtpServerTestRequest updateFtpServerTestRequest, String aid, List<ExpandTestOptions> expand) throws ApiException {
     com.thousandeyes.sdk.client.ApiRequest.ApiRequestBuilder requestBuilder = com.thousandeyes.sdk.client.ApiRequest.builder()
             .method("PUT");
 
@@ -529,27 +530,27 @@ public class FtpServerTestsApi {
     requestBuilder.header("Content-Type", List.of("application/json"));
     requestBuilder.header("Accept", List.of("application/hal+json, application/json, application/problem+json"));
     requestBuilder.header("User-Agent", List.of(Config.USER_AGENT));
-    requestBuilder.requestBody(ftpServerTestRequest);
+    requestBuilder.requestBody(updateFtpServerTestRequest);
     return requestBuilder;
   }
 
   public static final class UpdateFtpServerTestRequest {
     private final String testId;
-    private final FtpServerTestRequest ftpServerTestRequest;
+    private final com.thousandeyes.sdk.tests.model.UpdateFtpServerTestRequest updateFtpServerTestRequest;
     private final String aid;
     private final List<ExpandTestOptions> expand;
 
     private UpdateFtpServerTestRequest(Builder builder) {
       this.testId = builder.testId;
-      this.ftpServerTestRequest = builder.ftpServerTestRequest;
+      this.updateFtpServerTestRequest = builder.updateFtpServerTestRequest;
       this.aid = builder.aid;
       this.expand = builder.expand;
     }
     public String getTestId() {
       return testId;
     }
-    public FtpServerTestRequest getFtpServerTestRequest() {
-      return ftpServerTestRequest;
+    public com.thousandeyes.sdk.tests.model.UpdateFtpServerTestRequest getUpdateFtpServerTestRequest() {
+      return updateFtpServerTestRequest;
     }
     public String getAid() {
       return aid;
@@ -564,14 +565,14 @@ public class FtpServerTestsApi {
     public Builder toBuilder() {
       return builder()
           .testId(testId)
-          .ftpServerTestRequest(ftpServerTestRequest)
+          .updateFtpServerTestRequest(updateFtpServerTestRequest)
           .aid(aid)
           .expand(expand);
     }
 
     public static final class Builder {
       private String testId;
-      private FtpServerTestRequest ftpServerTestRequest;
+      private com.thousandeyes.sdk.tests.model.UpdateFtpServerTestRequest updateFtpServerTestRequest;
       private String aid;
       private List<ExpandTestOptions> expand;
 
@@ -579,8 +580,8 @@ public class FtpServerTestsApi {
         this.testId = testId;
         return this;
       }
-      public Builder ftpServerTestRequest(FtpServerTestRequest ftpServerTestRequest) {
-        this.ftpServerTestRequest = ftpServerTestRequest;
+      public Builder updateFtpServerTestRequest(com.thousandeyes.sdk.tests.model.UpdateFtpServerTestRequest updateFtpServerTestRequest) {
+        this.updateFtpServerTestRequest = updateFtpServerTestRequest;
         return this;
       }
       public Builder aid(String aid) {

@@ -15,7 +15,7 @@ All URIs are relative to *https://api.thousandeyes.com/v7*
 
 List BGP updates
 
-Retrieves a paginated list of BGP updates for prefixes tracked by the account group. When the &#x60;prefixes&#x60; filter is omitted, updates are returned for all prefixes currently tracked by the account group. Use the returned pagination links to request subsequent pages. 
+Retrieves a paginated list of BGP updates for prefixes tracked by the account group. When the &#x60;prefixes&#x60; filter is omitted, updates are returned for all prefixes currently tracked by the account group. Use the returned pagination links to request subsequent pages.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
 
 ### Example
 
@@ -118,7 +118,7 @@ public class Example {
 
 List BGP updates
 
-Retrieves a paginated list of BGP updates for prefixes tracked by the account group. When the &#x60;prefixes&#x60; filter is omitted, updates are returned for all prefixes currently tracked by the account group. Use the returned pagination links to request subsequent pages. 
+Retrieves a paginated list of BGP updates for prefixes tracked by the account group. When the &#x60;prefixes&#x60; filter is omitted, updates are returned for all prefixes currently tracked by the account group. Use the returned pagination links to request subsequent pages.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn&#39;t require any additional permissions. 
 
 ### Example
 
