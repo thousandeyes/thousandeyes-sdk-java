@@ -10,8 +10,8 @@ All URIs are relative to *https://api.thousandeyes.com/v7*
 | [**deletePanoramaConnectorWithHttpInfo**](PanoramaConnectorsApi.md#deletePanoramaConnectorWithHttpInfo) | **DELETE** /connectors/panorama/{id} | Delete Panorama connector |
 | [**getPanoramaConnector**](PanoramaConnectorsApi.md#getPanoramaConnector) | **GET** /connectors/panorama/{id} | Retrieve Panorama connector |
 | [**getPanoramaConnectorWithHttpInfo**](PanoramaConnectorsApi.md#getPanoramaConnectorWithHttpInfo) | **GET** /connectors/panorama/{id} | Retrieve Panorama connector |
-| [**getPanoramaConnectorOperations**](PanoramaConnectorsApi.md#getPanoramaConnectorOperations) | **GET** /connectors/panorama/{id}/operations | List operation IDs for Panorama connector |
-| [**getPanoramaConnectorOperationsWithHttpInfo**](PanoramaConnectorsApi.md#getPanoramaConnectorOperationsWithHttpInfo) | **GET** /connectors/panorama/{id}/operations | List operation IDs for Panorama connector |
+| [**getPanoramaConnectorOperations**](PanoramaConnectorsApi.md#getPanoramaConnectorOperations) | **GET** /connectors/panorama/{id}/operations | List assigned operations |
+| [**getPanoramaConnectorOperationsWithHttpInfo**](PanoramaConnectorsApi.md#getPanoramaConnectorOperationsWithHttpInfo) | **GET** /connectors/panorama/{id}/operations | List assigned operations |
 | [**getPanoramaConnectors**](PanoramaConnectorsApi.md#getPanoramaConnectors) | **GET** /connectors/panorama | List Panorama connectors |
 | [**getPanoramaConnectorsWithHttpInfo**](PanoramaConnectorsApi.md#getPanoramaConnectorsWithHttpInfo) | **GET** /connectors/panorama | List Panorama connectors |
 | [**setPanoramaConnectorOperations**](PanoramaConnectorsApi.md#setPanoramaConnectorOperations) | **PUT** /connectors/panorama/{id}/operations | Assign operations to Panorama connector |
@@ -540,11 +540,11 @@ ApiResponse<[**PanoramaConnector**](PanoramaConnector.md)>
 
 ## getPanoramaConnectorOperations
 
-> Assignments getPanoramaConnectorOperations(GetPanoramaConnectorOperationsRequest)
+> OperationAssignments getPanoramaConnectorOperations(GetPanoramaConnectorOperationsRequest)
 
-List operation IDs for Panorama connector
+List assigned operations
 
-Returns a list of operation IDs assigned to a Panorama connector.
+Returns the operations assigned to the connector. Use &#x60;operations&#x60; for typed operation references. The deprecated &#x60;items&#x60; field contains IDs for compatibility with existing clients.
 
 ### Example
 
@@ -574,7 +574,7 @@ public class Example {
                 .id(id)
                 .aid(aid)
                 .build();
-            Assignments result = apiInstance.getPanoramaConnectorOperations(request);
+            OperationAssignments result = apiInstance.getPanoramaConnectorOperations(request);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling PanoramaConnectorsApi#getPanoramaConnectorOperations");
@@ -595,7 +595,7 @@ public class Example {
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 
 ### Authorization
@@ -610,7 +610,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Operation IDs assigned to the Panorama connector. |  -  |
+| **200** | The operation assignments for the connector. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -619,11 +619,11 @@ public class Example {
 
 ## getPanoramaConnectorOperationsWithHttpInfo
 
-> ApiResponse<Assignments> getPanoramaConnectorOperations getPanoramaConnectorOperationsWithHttpInfo(GetPanoramaConnectorOperationsRequest)
+> ApiResponse<OperationAssignments> getPanoramaConnectorOperations getPanoramaConnectorOperationsWithHttpInfo(GetPanoramaConnectorOperationsRequest)
 
-List operation IDs for Panorama connector
+List assigned operations
 
-Returns a list of operation IDs assigned to a Panorama connector.
+Returns the operations assigned to the connector. Use &#x60;operations&#x60; for typed operation references. The deprecated &#x60;items&#x60; field contains IDs for compatibility with existing clients.
 
 ### Example
 
@@ -654,7 +654,7 @@ public class Example {
                 .id(id)
                 .aid(aid)
                 .build();
-            ApiResponse<Assignments> response = apiInstance.getPanoramaConnectorOperationsWithHttpInfo(request);
+            ApiResponse<OperationAssignments> response = apiInstance.getPanoramaConnectorOperationsWithHttpInfo(request);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -677,7 +677,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**Assignments**](Assignments.md)>
+ApiResponse<[**OperationAssignments**](OperationAssignments.md)>
 
 
 ### Authorization
@@ -692,7 +692,7 @@ ApiResponse<[**Assignments**](Assignments.md)>
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Operation IDs assigned to the Panorama connector. |  -  |
+| **200** | The operation assignments for the connector. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -881,7 +881,7 @@ ApiResponse<[**PanoramaConnectors**](PanoramaConnectors.md)>
 
 ## setPanoramaConnectorOperations
 
-> Assignments setPanoramaConnectorOperations(SetPanoramaConnectorOperationsRequest)
+> OperationAssignments setPanoramaConnectorOperations(SetPanoramaConnectorOperationsRequest)
 
 Assign operations to Panorama connector
 
@@ -917,7 +917,7 @@ public class Example {
                 .requestBody(requestBody)
                 .aid(aid)
                 .build();
-            Assignments result = apiInstance.setPanoramaConnectorOperations(request);
+            OperationAssignments result = apiInstance.setPanoramaConnectorOperations(request);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling PanoramaConnectorsApi#setPanoramaConnectorOperations");
@@ -938,7 +938,7 @@ public class Example {
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 
 ### Authorization
@@ -962,7 +962,7 @@ public class Example {
 
 ## setPanoramaConnectorOperationsWithHttpInfo
 
-> ApiResponse<Assignments> setPanoramaConnectorOperations setPanoramaConnectorOperationsWithHttpInfo(SetPanoramaConnectorOperationsRequest)
+> ApiResponse<OperationAssignments> setPanoramaConnectorOperations setPanoramaConnectorOperationsWithHttpInfo(SetPanoramaConnectorOperationsRequest)
 
 Assign operations to Panorama connector
 
@@ -999,7 +999,7 @@ public class Example {
                 .requestBody(requestBody)
                 .aid(aid)
                 .build();
-            ApiResponse<Assignments> response = apiInstance.setPanoramaConnectorOperationsWithHttpInfo(request);
+            ApiResponse<OperationAssignments> response = apiInstance.setPanoramaConnectorOperationsWithHttpInfo(request);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1022,7 +1022,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**Assignments**](Assignments.md)>
+ApiResponse<[**OperationAssignments**](OperationAssignments.md)>
 
 
 ### Authorization

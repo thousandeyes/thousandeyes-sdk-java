@@ -10,8 +10,8 @@ All URIs are relative to *https://api.thousandeyes.com/v7*
 | [**deleteConjurConnectorWithHttpInfo**](CyberArkConjurConnectorsApi.md#deleteConjurConnectorWithHttpInfo) | **DELETE** /connectors/conjur/{id} | Delete a Conjur connector |
 | [**getConjurConnector**](CyberArkConjurConnectorsApi.md#getConjurConnector) | **GET** /connectors/conjur/{id} | Retrieve a Conjur connector |
 | [**getConjurConnectorWithHttpInfo**](CyberArkConjurConnectorsApi.md#getConjurConnectorWithHttpInfo) | **GET** /connectors/conjur/{id} | Retrieve a Conjur connector |
-| [**getConjurConnectorOperations**](CyberArkConjurConnectorsApi.md#getConjurConnectorOperations) | **GET** /connectors/conjur/{id}/operations | List operation IDs for a Conjur connector |
-| [**getConjurConnectorOperationsWithHttpInfo**](CyberArkConjurConnectorsApi.md#getConjurConnectorOperationsWithHttpInfo) | **GET** /connectors/conjur/{id}/operations | List operation IDs for a Conjur connector |
+| [**getConjurConnectorOperations**](CyberArkConjurConnectorsApi.md#getConjurConnectorOperations) | **GET** /connectors/conjur/{id}/operations | List assigned operations |
+| [**getConjurConnectorOperationsWithHttpInfo**](CyberArkConjurConnectorsApi.md#getConjurConnectorOperationsWithHttpInfo) | **GET** /connectors/conjur/{id}/operations | List assigned operations |
 | [**getConjurConnectors**](CyberArkConjurConnectorsApi.md#getConjurConnectors) | **GET** /connectors/conjur | List Conjur connectors |
 | [**getConjurConnectorsWithHttpInfo**](CyberArkConjurConnectorsApi.md#getConjurConnectorsWithHttpInfo) | **GET** /connectors/conjur | List Conjur connectors |
 | [**setConjurConnectorOperations**](CyberArkConjurConnectorsApi.md#setConjurConnectorOperations) | **PUT** /connectors/conjur/{id}/operations | Assign operations to a Conjur connector |
@@ -545,11 +545,11 @@ ApiResponse<[**ConjurConnector**](ConjurConnector.md)>
 
 ## getConjurConnectorOperations
 
-> Assignments getConjurConnectorOperations(GetConjurConnectorOperationsRequest)
+> OperationAssignments getConjurConnectorOperations(GetConjurConnectorOperationsRequest)
 
-List operation IDs for a Conjur connector
+List assigned operations
 
-Returns a list of operation IDs assigned to a CyberArk Conjur connector.
+Returns the operations assigned to the connector. Use &#x60;operations&#x60; for typed operation references. The deprecated &#x60;items&#x60; field contains IDs for compatibility with existing clients.
 
 ### Example
 
@@ -579,7 +579,7 @@ public class Example {
                 .id(id)
                 .aid(aid)
                 .build();
-            Assignments result = apiInstance.getConjurConnectorOperations(request);
+            OperationAssignments result = apiInstance.getConjurConnectorOperations(request);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling CyberArkConjurConnectorsApi#getConjurConnectorOperations");
@@ -600,7 +600,7 @@ public class Example {
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 
 ### Authorization
@@ -615,7 +615,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | A list of assigned operation IDs. |  -  |
+| **200** | The operation assignments for the connector. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -624,11 +624,11 @@ public class Example {
 
 ## getConjurConnectorOperationsWithHttpInfo
 
-> ApiResponse<Assignments> getConjurConnectorOperations getConjurConnectorOperationsWithHttpInfo(GetConjurConnectorOperationsRequest)
+> ApiResponse<OperationAssignments> getConjurConnectorOperations getConjurConnectorOperationsWithHttpInfo(GetConjurConnectorOperationsRequest)
 
-List operation IDs for a Conjur connector
+List assigned operations
 
-Returns a list of operation IDs assigned to a CyberArk Conjur connector.
+Returns the operations assigned to the connector. Use &#x60;operations&#x60; for typed operation references. The deprecated &#x60;items&#x60; field contains IDs for compatibility with existing clients.
 
 ### Example
 
@@ -659,7 +659,7 @@ public class Example {
                 .id(id)
                 .aid(aid)
                 .build();
-            ApiResponse<Assignments> response = apiInstance.getConjurConnectorOperationsWithHttpInfo(request);
+            ApiResponse<OperationAssignments> response = apiInstance.getConjurConnectorOperationsWithHttpInfo(request);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -682,7 +682,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**Assignments**](Assignments.md)>
+ApiResponse<[**OperationAssignments**](OperationAssignments.md)>
 
 
 ### Authorization
@@ -697,7 +697,7 @@ ApiResponse<[**Assignments**](Assignments.md)>
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | A list of assigned operation IDs. |  -  |
+| **200** | The operation assignments for the connector. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -886,7 +886,7 @@ ApiResponse<[**ConjurConnectors**](ConjurConnectors.md)>
 
 ## setConjurConnectorOperations
 
-> Assignments setConjurConnectorOperations(SetConjurConnectorOperationsRequest)
+> OperationAssignments setConjurConnectorOperations(SetConjurConnectorOperationsRequest)
 
 Assign operations to a Conjur connector
 
@@ -924,7 +924,7 @@ public class Example {
                 .requestBody(requestBody)
                 .aid(aid)
                 .build();
-            Assignments result = apiInstance.setConjurConnectorOperations(request);
+            OperationAssignments result = apiInstance.setConjurConnectorOperations(request);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling CyberArkConjurConnectorsApi#setConjurConnectorOperations");
@@ -945,7 +945,7 @@ public class Example {
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 
 ### Authorization
@@ -969,7 +969,7 @@ public class Example {
 
 ## setConjurConnectorOperationsWithHttpInfo
 
-> ApiResponse<Assignments> setConjurConnectorOperations setConjurConnectorOperationsWithHttpInfo(SetConjurConnectorOperationsRequest)
+> ApiResponse<OperationAssignments> setConjurConnectorOperations setConjurConnectorOperationsWithHttpInfo(SetConjurConnectorOperationsRequest)
 
 Assign operations to a Conjur connector
 
@@ -1008,7 +1008,7 @@ public class Example {
                 .requestBody(requestBody)
                 .aid(aid)
                 .build();
-            ApiResponse<Assignments> response = apiInstance.setConjurConnectorOperationsWithHttpInfo(request);
+            ApiResponse<OperationAssignments> response = apiInstance.setConjurConnectorOperationsWithHttpInfo(request);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1031,7 +1031,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**Assignments**](Assignments.md)>
+ApiResponse<[**OperationAssignments**](OperationAssignments.md)>
 
 
 ### Authorization

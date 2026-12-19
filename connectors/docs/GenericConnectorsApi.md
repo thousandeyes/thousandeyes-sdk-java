@@ -12,8 +12,8 @@ All URIs are relative to *https://api.thousandeyes.com/v7*
 | [**getGenericConnectorWithHttpInfo**](GenericConnectorsApi.md#getGenericConnectorWithHttpInfo) | **GET** /connectors/generic/{id} | Retrieve connector |
 | [**getGenericConnectors**](GenericConnectorsApi.md#getGenericConnectors) | **GET** /connectors/generic | List connectors |
 | [**getGenericConnectorsWithHttpInfo**](GenericConnectorsApi.md#getGenericConnectorsWithHttpInfo) | **GET** /connectors/generic | List connectors |
-| [**listGenericConnectorOperations**](GenericConnectorsApi.md#listGenericConnectorOperations) | **GET** /connectors/generic/{id}/operations | List operation IDs for a connector |
-| [**listGenericConnectorOperationsWithHttpInfo**](GenericConnectorsApi.md#listGenericConnectorOperationsWithHttpInfo) | **GET** /connectors/generic/{id}/operations | List operation IDs for a connector |
+| [**listGenericConnectorOperations**](GenericConnectorsApi.md#listGenericConnectorOperations) | **GET** /connectors/generic/{id}/operations | List assigned operations |
+| [**listGenericConnectorOperationsWithHttpInfo**](GenericConnectorsApi.md#listGenericConnectorOperationsWithHttpInfo) | **GET** /connectors/generic/{id}/operations | List assigned operations |
 | [**setGenericConnectorOperations**](GenericConnectorsApi.md#setGenericConnectorOperations) | **PUT** /connectors/generic/{id}/operations | Assign operations to a connector |
 | [**setGenericConnectorOperationsWithHttpInfo**](GenericConnectorsApi.md#setGenericConnectorOperationsWithHttpInfo) | **PUT** /connectors/generic/{id}/operations | Assign operations to a connector |
 | [**updateGenericConnector**](GenericConnectorsApi.md#updateGenericConnector) | **PUT** /connectors/generic/{id} | Update connector |
@@ -708,11 +708,11 @@ ApiResponse<[**GenericConnectors**](GenericConnectors.md)>
 
 ## listGenericConnectorOperations
 
-> Assignments listGenericConnectorOperations(ListGenericConnectorOperationsRequest)
+> OperationAssignments listGenericConnectorOperations(ListGenericConnectorOperationsRequest)
 
-List operation IDs for a connector
+List assigned operations
 
-Returns a list of operation IDs assigned to a connector.
+Returns the operations assigned to the connector. Use &#x60;operations&#x60; for typed operation references. The deprecated &#x60;items&#x60; field contains IDs for compatibility with existing clients.
 
 ### Example
 
@@ -742,7 +742,7 @@ public class Example {
                 .id(id)
                 .aid(aid)
                 .build();
-            Assignments result = apiInstance.listGenericConnectorOperations(request);
+            OperationAssignments result = apiInstance.listGenericConnectorOperations(request);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling GenericConnectorsApi#listGenericConnectorOperations");
@@ -763,7 +763,7 @@ public class Example {
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 
 ### Authorization
@@ -778,7 +778,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | A list of assigned operation IDs. |  -  |
+| **200** | The operation assignments for the connector. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -787,11 +787,11 @@ public class Example {
 
 ## listGenericConnectorOperationsWithHttpInfo
 
-> ApiResponse<Assignments> listGenericConnectorOperations listGenericConnectorOperationsWithHttpInfo(ListGenericConnectorOperationsRequest)
+> ApiResponse<OperationAssignments> listGenericConnectorOperations listGenericConnectorOperationsWithHttpInfo(ListGenericConnectorOperationsRequest)
 
-List operation IDs for a connector
+List assigned operations
 
-Returns a list of operation IDs assigned to a connector.
+Returns the operations assigned to the connector. Use &#x60;operations&#x60; for typed operation references. The deprecated &#x60;items&#x60; field contains IDs for compatibility with existing clients.
 
 ### Example
 
@@ -822,7 +822,7 @@ public class Example {
                 .id(id)
                 .aid(aid)
                 .build();
-            ApiResponse<Assignments> response = apiInstance.listGenericConnectorOperationsWithHttpInfo(request);
+            ApiResponse<OperationAssignments> response = apiInstance.listGenericConnectorOperationsWithHttpInfo(request);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -845,7 +845,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**Assignments**](Assignments.md)>
+ApiResponse<[**OperationAssignments**](OperationAssignments.md)>
 
 
 ### Authorization
@@ -860,7 +860,7 @@ ApiResponse<[**Assignments**](Assignments.md)>
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | A list of assigned operation IDs. |  -  |
+| **200** | The operation assignments for the connector. |  -  |
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Insufficient permissions to query endpoint |  -  |
@@ -881,7 +881,7 @@ ApiResponse<[**Assignments**](Assignments.md)>
 
 ## setGenericConnectorOperations
 
-> Assignments setGenericConnectorOperations(SetGenericConnectorOperationsRequest)
+> OperationAssignments setGenericConnectorOperations(SetGenericConnectorOperationsRequest)
 
 Assign operations to a connector
 
@@ -917,7 +917,7 @@ public class Example {
                 .requestBody(requestBody)
                 .aid(aid)
                 .build();
-            Assignments result = apiInstance.setGenericConnectorOperations(request);
+            OperationAssignments result = apiInstance.setGenericConnectorOperations(request);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling GenericConnectorsApi#setGenericConnectorOperations");
@@ -938,7 +938,7 @@ public class Example {
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 
 ### Authorization
@@ -962,7 +962,7 @@ public class Example {
 
 ## setGenericConnectorOperationsWithHttpInfo
 
-> ApiResponse<Assignments> setGenericConnectorOperations setGenericConnectorOperationsWithHttpInfo(SetGenericConnectorOperationsRequest)
+> ApiResponse<OperationAssignments> setGenericConnectorOperations setGenericConnectorOperationsWithHttpInfo(SetGenericConnectorOperationsRequest)
 
 Assign operations to a connector
 
@@ -999,7 +999,7 @@ public class Example {
                 .requestBody(requestBody)
                 .aid(aid)
                 .build();
-            ApiResponse<Assignments> response = apiInstance.setGenericConnectorOperationsWithHttpInfo(request);
+            ApiResponse<OperationAssignments> response = apiInstance.setGenericConnectorOperationsWithHttpInfo(request);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1022,7 +1022,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**Assignments**](Assignments.md)>
+ApiResponse<[**OperationAssignments**](OperationAssignments.md)>
 
 
 ### Authorization
