@@ -389,9 +389,9 @@ public class GenericConnectorsApiTest {
     }
     
     /**
-     * List operation IDs for a connector
+     * List assigned operations
      * <p>
-     * Returns a list of operation IDs assigned to a connector.
+     * Returns the operations assigned to the connector. Use &#x60;operations&#x60; for typed operation references. The deprecated &#x60;items&#x60; field contains IDs for compatibility with existing clients.
      *
      * @throws JacksonException if the deserialization fails
      */

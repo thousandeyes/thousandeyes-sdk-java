@@ -151,8 +151,8 @@ Class | Method | HTTP request | Description
 *CyberArkConjurConnectorsApi* | [**deleteConjurConnectorWithHttpInfo**](docs/CyberArkConjurConnectorsApi.md#deleteConjurConnectorWithHttpInfo) | **DELETE** /connectors/conjur/{id} | Delete a Conjur connector
 *CyberArkConjurConnectorsApi* | [**getConjurConnector**](docs/CyberArkConjurConnectorsApi.md#getConjurConnector) | **GET** /connectors/conjur/{id} | Retrieve a Conjur connector
 *CyberArkConjurConnectorsApi* | [**getConjurConnectorWithHttpInfo**](docs/CyberArkConjurConnectorsApi.md#getConjurConnectorWithHttpInfo) | **GET** /connectors/conjur/{id} | Retrieve a Conjur connector
-*CyberArkConjurConnectorsApi* | [**getConjurConnectorOperations**](docs/CyberArkConjurConnectorsApi.md#getConjurConnectorOperations) | **GET** /connectors/conjur/{id}/operations | List operation IDs for a Conjur connector
-*CyberArkConjurConnectorsApi* | [**getConjurConnectorOperationsWithHttpInfo**](docs/CyberArkConjurConnectorsApi.md#getConjurConnectorOperationsWithHttpInfo) | **GET** /connectors/conjur/{id}/operations | List operation IDs for a Conjur connector
+*CyberArkConjurConnectorsApi* | [**getConjurConnectorOperations**](docs/CyberArkConjurConnectorsApi.md#getConjurConnectorOperations) | **GET** /connectors/conjur/{id}/operations | List assigned operations
+*CyberArkConjurConnectorsApi* | [**getConjurConnectorOperationsWithHttpInfo**](docs/CyberArkConjurConnectorsApi.md#getConjurConnectorOperationsWithHttpInfo) | **GET** /connectors/conjur/{id}/operations | List assigned operations
 *CyberArkConjurConnectorsApi* | [**getConjurConnectors**](docs/CyberArkConjurConnectorsApi.md#getConjurConnectors) | **GET** /connectors/conjur | List Conjur connectors
 *CyberArkConjurConnectorsApi* | [**getConjurConnectorsWithHttpInfo**](docs/CyberArkConjurConnectorsApi.md#getConjurConnectorsWithHttpInfo) | **GET** /connectors/conjur | List Conjur connectors
 *CyberArkConjurConnectorsApi* | [**setConjurConnectorOperations**](docs/CyberArkConjurConnectorsApi.md#setConjurConnectorOperations) | **PUT** /connectors/conjur/{id}/operations | Assign operations to a Conjur connector
@@ -167,8 +167,8 @@ Class | Method | HTTP request | Description
 *GenericConnectorsApi* | [**getGenericConnectorWithHttpInfo**](docs/GenericConnectorsApi.md#getGenericConnectorWithHttpInfo) | **GET** /connectors/generic/{id} | Retrieve connector
 *GenericConnectorsApi* | [**getGenericConnectors**](docs/GenericConnectorsApi.md#getGenericConnectors) | **GET** /connectors/generic | List connectors
 *GenericConnectorsApi* | [**getGenericConnectorsWithHttpInfo**](docs/GenericConnectorsApi.md#getGenericConnectorsWithHttpInfo) | **GET** /connectors/generic | List connectors
-*GenericConnectorsApi* | [**listGenericConnectorOperations**](docs/GenericConnectorsApi.md#listGenericConnectorOperations) | **GET** /connectors/generic/{id}/operations | List operation IDs for a connector
-*GenericConnectorsApi* | [**listGenericConnectorOperationsWithHttpInfo**](docs/GenericConnectorsApi.md#listGenericConnectorOperationsWithHttpInfo) | **GET** /connectors/generic/{id}/operations | List operation IDs for a connector
+*GenericConnectorsApi* | [**listGenericConnectorOperations**](docs/GenericConnectorsApi.md#listGenericConnectorOperations) | **GET** /connectors/generic/{id}/operations | List assigned operations
+*GenericConnectorsApi* | [**listGenericConnectorOperationsWithHttpInfo**](docs/GenericConnectorsApi.md#listGenericConnectorOperationsWithHttpInfo) | **GET** /connectors/generic/{id}/operations | List assigned operations
 *GenericConnectorsApi* | [**setGenericConnectorOperations**](docs/GenericConnectorsApi.md#setGenericConnectorOperations) | **PUT** /connectors/generic/{id}/operations | Assign operations to a connector
 *GenericConnectorsApi* | [**setGenericConnectorOperationsWithHttpInfo**](docs/GenericConnectorsApi.md#setGenericConnectorOperationsWithHttpInfo) | **PUT** /connectors/generic/{id}/operations | Assign operations to a connector
 *GenericConnectorsApi* | [**updateGenericConnector**](docs/GenericConnectorsApi.md#updateGenericConnector) | **PUT** /connectors/generic/{id} | Update connector
@@ -181,8 +181,8 @@ Class | Method | HTTP request | Description
 *OpenTelemetryConnectorsApi* | [**getOpenTelemetryConnectorWithHttpInfo**](docs/OpenTelemetryConnectorsApi.md#getOpenTelemetryConnectorWithHttpInfo) | **GET** /connectors/opentelemetry/{id} | Retrieve OpenTelemetry Connector
 *OpenTelemetryConnectorsApi* | [**getOpenTelemetryConnectors**](docs/OpenTelemetryConnectorsApi.md#getOpenTelemetryConnectors) | **GET** /connectors/opentelemetry | List OpenTelemetry Connectors
 *OpenTelemetryConnectorsApi* | [**getOpenTelemetryConnectorsWithHttpInfo**](docs/OpenTelemetryConnectorsApi.md#getOpenTelemetryConnectorsWithHttpInfo) | **GET** /connectors/opentelemetry | List OpenTelemetry Connectors
-*OpenTelemetryConnectorsApi* | [**listOpenTelemetryConnectorOperations**](docs/OpenTelemetryConnectorsApi.md#listOpenTelemetryConnectorOperations) | **GET** /connectors/opentelemetry/{id}/operations | List assigned Operation IDs
-*OpenTelemetryConnectorsApi* | [**listOpenTelemetryConnectorOperationsWithHttpInfo**](docs/OpenTelemetryConnectorsApi.md#listOpenTelemetryConnectorOperationsWithHttpInfo) | **GET** /connectors/opentelemetry/{id}/operations | List assigned Operation IDs
+*OpenTelemetryConnectorsApi* | [**listOpenTelemetryConnectorOperations**](docs/OpenTelemetryConnectorsApi.md#listOpenTelemetryConnectorOperations) | **GET** /connectors/opentelemetry/{id}/operations | Retrieve the assigned operation
+*OpenTelemetryConnectorsApi* | [**listOpenTelemetryConnectorOperationsWithHttpInfo**](docs/OpenTelemetryConnectorsApi.md#listOpenTelemetryConnectorOperationsWithHttpInfo) | **GET** /connectors/opentelemetry/{id}/operations | Retrieve the assigned operation
 *OpenTelemetryConnectorsApi* | [**setOpenTelemetryConnectorOperations**](docs/OpenTelemetryConnectorsApi.md#setOpenTelemetryConnectorOperations) | **PUT** /connectors/opentelemetry/{id}/operations | Replace assigned Operation
 *OpenTelemetryConnectorsApi* | [**setOpenTelemetryConnectorOperationsWithHttpInfo**](docs/OpenTelemetryConnectorsApi.md#setOpenTelemetryConnectorOperationsWithHttpInfo) | **PUT** /connectors/opentelemetry/{id}/operations | Replace assigned Operation
 *OpenTelemetryConnectorsApi* | [**updateOpenTelemetryConnector**](docs/OpenTelemetryConnectorsApi.md#updateOpenTelemetryConnector) | **PUT** /connectors/opentelemetry/{id} | Update OpenTelemetry Connector
@@ -207,8 +207,8 @@ Class | Method | HTTP request | Description
 *PanoramaConnectorsApi* | [**deletePanoramaConnectorWithHttpInfo**](docs/PanoramaConnectorsApi.md#deletePanoramaConnectorWithHttpInfo) | **DELETE** /connectors/panorama/{id} | Delete Panorama connector
 *PanoramaConnectorsApi* | [**getPanoramaConnector**](docs/PanoramaConnectorsApi.md#getPanoramaConnector) | **GET** /connectors/panorama/{id} | Retrieve Panorama connector
 *PanoramaConnectorsApi* | [**getPanoramaConnectorWithHttpInfo**](docs/PanoramaConnectorsApi.md#getPanoramaConnectorWithHttpInfo) | **GET** /connectors/panorama/{id} | Retrieve Panorama connector
-*PanoramaConnectorsApi* | [**getPanoramaConnectorOperations**](docs/PanoramaConnectorsApi.md#getPanoramaConnectorOperations) | **GET** /connectors/panorama/{id}/operations | List operation IDs for Panorama connector
-*PanoramaConnectorsApi* | [**getPanoramaConnectorOperationsWithHttpInfo**](docs/PanoramaConnectorsApi.md#getPanoramaConnectorOperationsWithHttpInfo) | **GET** /connectors/panorama/{id}/operations | List operation IDs for Panorama connector
+*PanoramaConnectorsApi* | [**getPanoramaConnectorOperations**](docs/PanoramaConnectorsApi.md#getPanoramaConnectorOperations) | **GET** /connectors/panorama/{id}/operations | List assigned operations
+*PanoramaConnectorsApi* | [**getPanoramaConnectorOperationsWithHttpInfo**](docs/PanoramaConnectorsApi.md#getPanoramaConnectorOperationsWithHttpInfo) | **GET** /connectors/panorama/{id}/operations | List assigned operations
 *PanoramaConnectorsApi* | [**getPanoramaConnectors**](docs/PanoramaConnectorsApi.md#getPanoramaConnectors) | **GET** /connectors/panorama | List Panorama connectors
 *PanoramaConnectorsApi* | [**getPanoramaConnectorsWithHttpInfo**](docs/PanoramaConnectorsApi.md#getPanoramaConnectorsWithHttpInfo) | **GET** /connectors/panorama | List Panorama connectors
 *PanoramaConnectorsApi* | [**setPanoramaConnectorOperations**](docs/PanoramaConnectorsApi.md#setPanoramaConnectorOperations) | **PUT** /connectors/panorama/{id}/operations | Assign operations to Panorama connector
@@ -223,8 +223,8 @@ Class | Method | HTTP request | Description
 *SplunkHecConnectorsApi* | [**getSplunkHecConnectorWithHttpInfo**](docs/SplunkHecConnectorsApi.md#getSplunkHecConnectorWithHttpInfo) | **GET** /connectors/splunk-hec/{id} | Retrieve Splunk HEC Connector
 *SplunkHecConnectorsApi* | [**getSplunkHecConnectors**](docs/SplunkHecConnectorsApi.md#getSplunkHecConnectors) | **GET** /connectors/splunk-hec | List Splunk HEC Connectors
 *SplunkHecConnectorsApi* | [**getSplunkHecConnectorsWithHttpInfo**](docs/SplunkHecConnectorsApi.md#getSplunkHecConnectorsWithHttpInfo) | **GET** /connectors/splunk-hec | List Splunk HEC Connectors
-*SplunkHecConnectorsApi* | [**listSplunkHecConnectorOperations**](docs/SplunkHecConnectorsApi.md#listSplunkHecConnectorOperations) | **GET** /connectors/splunk-hec/{id}/operations | List assigned Operation IDs
-*SplunkHecConnectorsApi* | [**listSplunkHecConnectorOperationsWithHttpInfo**](docs/SplunkHecConnectorsApi.md#listSplunkHecConnectorOperationsWithHttpInfo) | **GET** /connectors/splunk-hec/{id}/operations | List assigned Operation IDs
+*SplunkHecConnectorsApi* | [**listSplunkHecConnectorOperations**](docs/SplunkHecConnectorsApi.md#listSplunkHecConnectorOperations) | **GET** /connectors/splunk-hec/{id}/operations | Retrieve the assigned operation
+*SplunkHecConnectorsApi* | [**listSplunkHecConnectorOperationsWithHttpInfo**](docs/SplunkHecConnectorsApi.md#listSplunkHecConnectorOperationsWithHttpInfo) | **GET** /connectors/splunk-hec/{id}/operations | Retrieve the assigned operation
 *SplunkHecConnectorsApi* | [**setSplunkHecConnectorOperations**](docs/SplunkHecConnectorsApi.md#setSplunkHecConnectorOperations) | **PUT** /connectors/splunk-hec/{id}/operations | Replace assigned Operation
 *SplunkHecConnectorsApi* | [**setSplunkHecConnectorOperationsWithHttpInfo**](docs/SplunkHecConnectorsApi.md#setSplunkHecConnectorOperationsWithHttpInfo) | **PUT** /connectors/splunk-hec/{id}/operations | Replace assigned Operation
 *SplunkHecConnectorsApi* | [**updateSplunkHecConnector**](docs/SplunkHecConnectorsApi.md#updateSplunkHecConnector) | **PUT** /connectors/splunk-hec/{id} | Update Splunk HEC Connector

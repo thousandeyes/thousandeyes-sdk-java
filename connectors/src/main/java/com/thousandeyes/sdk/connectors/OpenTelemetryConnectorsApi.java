@@ -59,7 +59,7 @@ public class OpenTelemetryConnectorsApi {
 
   /**
    * Create OpenTelemetry Connector
-   * Creates a OpenTelemetry connector.
+   * Creates an OpenTelemetry connector.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (&#x60;INTEGRATIONS_ALL_UPDATE&#x60;).  This operation is unavailable when the &#x60;READ_ONLY&#x60; restriction applies.  If a permission required for the request is missing, the API returns &#x60;403 Forbidden&#x60;.
    * @param request operation parameters (required)
    * @return OpenTelemetryConnector
    * @throws ApiException if fails to make API call
@@ -71,7 +71,7 @@ public class OpenTelemetryConnectorsApi {
 
   /**
    * Create OpenTelemetry Connector
-   * Creates a OpenTelemetry connector.
+   * Creates an OpenTelemetry connector.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (&#x60;INTEGRATIONS_ALL_UPDATE&#x60;).  This operation is unavailable when the &#x60;READ_ONLY&#x60; restriction applies.  If a permission required for the request is missing, the API returns &#x60;403 Forbidden&#x60;.
    * @param request operation parameters (required)
    * @return ApiResponse&lt;OpenTelemetryConnector&gt;
    * @throws ApiException if fails to make API call
@@ -158,7 +158,7 @@ public class OpenTelemetryConnectorsApi {
 
   /**
    * Delete OpenTelemetry Connector
-   * Deletes the OpenTelemetry connector specified by ID. The associated operation is retained.
+   * Deletes the OpenTelemetry connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (&#x60;INTEGRATIONS_ALL_UPDATE&#x60;).  This operation is unavailable when the &#x60;READ_ONLY&#x60; restriction applies.  If a permission required for the request is missing, the API returns &#x60;403 Forbidden&#x60;.  The associated operation is retained.
    * @param request operation parameters (required)
    * @throws ApiException if fails to make API call
    */
@@ -168,7 +168,7 @@ public class OpenTelemetryConnectorsApi {
 
   /**
    * Delete OpenTelemetry Connector
-   * Deletes the OpenTelemetry connector specified by ID. The associated operation is retained.
+   * Deletes the OpenTelemetry connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (&#x60;INTEGRATIONS_ALL_UPDATE&#x60;).  This operation is unavailable when the &#x60;READ_ONLY&#x60; restriction applies.  If a permission required for the request is missing, the API returns &#x60;403 Forbidden&#x60;.  The associated operation is retained.
    * @param request operation parameters (required)
    * @return ApiResponse&lt;Void&gt;
    * @throws ApiException if fails to make API call
@@ -254,7 +254,7 @@ public class OpenTelemetryConnectorsApi {
 
   /**
    * Retrieve OpenTelemetry Connector
-   * Returns the OpenTelemetry connector specified by ID.
+   * Returns the OpenTelemetry connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (&#x60;INTEGRATIONS_ALL_READ&#x60;).  If a permission required for the request is missing, the API returns &#x60;403 Forbidden&#x60;.
    * @param request operation parameters (required)
    * @return OpenTelemetryConnector
    * @throws ApiException if fails to make API call
@@ -266,7 +266,7 @@ public class OpenTelemetryConnectorsApi {
 
   /**
    * Retrieve OpenTelemetry Connector
-   * Returns the OpenTelemetry connector specified by ID.
+   * Returns the OpenTelemetry connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (&#x60;INTEGRATIONS_ALL_READ&#x60;).  If a permission required for the request is missing, the API returns &#x60;403 Forbidden&#x60;.
    * @param request operation parameters (required)
    * @return ApiResponse&lt;OpenTelemetryConnector&gt;
    * @throws ApiException if fails to make API call
@@ -352,7 +352,7 @@ public class OpenTelemetryConnectorsApi {
 
   /**
    * List OpenTelemetry Connectors
-   * Returns a list of OpenTelemetry connectors.
+   * Returns a list of OpenTelemetry connectors.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (&#x60;INTEGRATIONS_ALL_READ&#x60;).  If a permission required for the request is missing, the API returns &#x60;403 Forbidden&#x60;.
    * @param request operation parameters (required)
    * @return OpenTelemetryConnectors
    * @throws ApiException if fails to make API call
@@ -364,7 +364,7 @@ public class OpenTelemetryConnectorsApi {
 
   /**
    * List OpenTelemetry Connectors
-   * Returns a list of OpenTelemetry connectors.
+   * Returns a list of OpenTelemetry connectors.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (&#x60;INTEGRATIONS_ALL_READ&#x60;).  If a permission required for the request is missing, the API returns &#x60;403 Forbidden&#x60;.
    * @param request operation parameters (required)
    * @return ApiResponse&lt;OpenTelemetryConnectors&gt;
    * @throws ApiException if fails to make API call
@@ -433,8 +433,8 @@ public class OpenTelemetryConnectorsApi {
   }
 
   /**
-   * List assigned Operation IDs
-   * Returns the IDs of operations assigned to the connector.
+   * Retrieve the assigned operation
+   * Returns the operation assigned to the connector, if any.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (&#x60;INTEGRATIONS_ALL_READ&#x60;).  If a permission required for the request is missing, the API returns &#x60;403 Forbidden&#x60;.  Use &#x60;operations&#x60; for typed operation references. The deprecated &#x60;items&#x60; field contains IDs for compatibility with existing clients.
    * @param request operation parameters (required)
    * @return OperationAssignments
    * @throws ApiException if fails to make API call
@@ -445,8 +445,8 @@ public class OpenTelemetryConnectorsApi {
   }
 
   /**
-   * List assigned Operation IDs
-   * Returns the IDs of operations assigned to the connector.
+   * Retrieve the assigned operation
+   * Returns the operation assigned to the connector, if any.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (&#x60;INTEGRATIONS_ALL_READ&#x60;).  If a permission required for the request is missing, the API returns &#x60;403 Forbidden&#x60;.  Use &#x60;operations&#x60; for typed operation references. The deprecated &#x60;items&#x60; field contains IDs for compatibility with existing clients.
    * @param request operation parameters (required)
    * @return ApiResponse&lt;OperationAssignments&gt;
    * @throws ApiException if fails to make API call
@@ -532,7 +532,7 @@ public class OpenTelemetryConnectorsApi {
 
   /**
    * Replace assigned Operation
-   * Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
+   * Assigns an operation to the connector, replacing any existing assignment.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (&#x60;INTEGRATIONS_ALL_UPDATE&#x60;).  This operation is unavailable when the &#x60;READ_ONLY&#x60; restriction applies.  If a permission required for the request is missing, the API returns &#x60;403 Forbidden&#x60;.  An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
    * @param request operation parameters (required)
    * @return OperationAssignments
    * @throws ApiException if fails to make API call
@@ -544,7 +544,7 @@ public class OpenTelemetryConnectorsApi {
 
   /**
    * Replace assigned Operation
-   * Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
+   * Assigns an operation to the connector, replacing any existing assignment.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (&#x60;INTEGRATIONS_ALL_UPDATE&#x60;).  This operation is unavailable when the &#x60;READ_ONLY&#x60; restriction applies.  If a permission required for the request is missing, the API returns &#x60;403 Forbidden&#x60;.  An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
    * @param request operation parameters (required)
    * @return ApiResponse&lt;OperationAssignments&gt;
    * @throws ApiException if fails to make API call
@@ -647,7 +647,7 @@ public class OpenTelemetryConnectorsApi {
 
   /**
    * Update OpenTelemetry Connector
-   * Updates the OpenTelemetry connector specified by ID.
+   * Updates the OpenTelemetry connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (&#x60;INTEGRATIONS_ALL_UPDATE&#x60;).  This operation is unavailable when the &#x60;READ_ONLY&#x60; restriction applies.  If a permission required for the request is missing, the API returns &#x60;403 Forbidden&#x60;.
    * @param request operation parameters (required)
    * @return OpenTelemetryConnector
    * @throws ApiException if fails to make API call
@@ -659,7 +659,7 @@ public class OpenTelemetryConnectorsApi {
 
   /**
    * Update OpenTelemetry Connector
-   * Updates the OpenTelemetry connector specified by ID.
+   * Updates the OpenTelemetry connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (&#x60;INTEGRATIONS_ALL_UPDATE&#x60;).  This operation is unavailable when the &#x60;READ_ONLY&#x60; restriction applies.  If a permission required for the request is missing, the API returns &#x60;403 Forbidden&#x60;.
    * @param request operation parameters (required)
    * @return ApiResponse&lt;OpenTelemetryConnector&gt;
    * @throws ApiException if fails to make API call

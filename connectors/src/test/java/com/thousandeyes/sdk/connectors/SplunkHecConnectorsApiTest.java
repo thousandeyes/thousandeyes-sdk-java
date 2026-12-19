@@ -76,7 +76,7 @@ public class SplunkHecConnectorsApiTest {
     /**
      * Create Splunk HEC Connector
      * <p>
-     * Creates a Splunk HEC connector.
+     * Creates a Splunk HEC connector.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (&#x60;INTEGRATIONS_ALL_UPDATE&#x60;).  This operation is unavailable when the &#x60;READ_ONLY&#x60; restriction applies.  If a permission required for the request is missing, the API returns &#x60;403 Forbidden&#x60;.
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -172,7 +172,7 @@ public class SplunkHecConnectorsApiTest {
     /**
      * Delete Splunk HEC Connector
      * <p>
-     * Deletes the Splunk HEC connector specified by ID. The associated operation is retained.
+     * Deletes the Splunk HEC connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (&#x60;INTEGRATIONS_ALL_UPDATE&#x60;).  This operation is unavailable when the &#x60;READ_ONLY&#x60; restriction applies.  If a permission required for the request is missing, the API returns &#x60;403 Forbidden&#x60;.  The associated operation is retained.
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -202,7 +202,7 @@ public class SplunkHecConnectorsApiTest {
     /**
      * Retrieve Splunk HEC Connector
      * <p>
-     * Returns the Splunk HEC connector specified by ID.
+     * Returns the Splunk HEC connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (&#x60;INTEGRATIONS_ALL_READ&#x60;).  If a permission required for the request is missing, the API returns &#x60;403 Forbidden&#x60;.
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -266,7 +266,7 @@ public class SplunkHecConnectorsApiTest {
     /**
      * List Splunk HEC Connectors
      * <p>
-     * Returns a list of Splunk HEC connectors.
+     * Returns a list of Splunk HEC connectors.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (&#x60;INTEGRATIONS_ALL_READ&#x60;).  If a permission required for the request is missing, the API returns &#x60;403 Forbidden&#x60;.
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -314,9 +314,9 @@ public class SplunkHecConnectorsApiTest {
     }
 
     /**
-     * List assigned Operation IDs
+     * Retrieve the assigned operation
      * <p>
-     * Returns the IDs of operations assigned to the connector.
+     * Returns the operation assigned to the connector, if any.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (&#x60;INTEGRATIONS_ALL_READ&#x60;).  If a permission required for the request is missing, the API returns &#x60;403 Forbidden&#x60;.  Use &#x60;operations&#x60; for typed operation references. The deprecated &#x60;items&#x60; field contains IDs for compatibility with existing clients.
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -400,7 +400,7 @@ public class SplunkHecConnectorsApiTest {
     /**
      * Replace assigned Operation
      * <p>
-     * Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
+     * Assigns an operation to the connector, replacing any existing assignment.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (&#x60;INTEGRATIONS_ALL_UPDATE&#x60;).  This operation is unavailable when the &#x60;READ_ONLY&#x60; restriction applies.  If a permission required for the request is missing, the API returns &#x60;403 Forbidden&#x60;.  An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
      *
      * @throws JacksonException if the deserialization fails
      */
@@ -494,7 +494,7 @@ public class SplunkHecConnectorsApiTest {
     /**
      * Update Splunk HEC Connector
      * <p>
-     * Updates the Splunk HEC connector specified by ID.
+     * Updates the Splunk HEC connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (&#x60;INTEGRATIONS_ALL_UPDATE&#x60;).  This operation is unavailable when the &#x60;READ_ONLY&#x60; restriction applies.  If a permission required for the request is missing, the API returns &#x60;403 Forbidden&#x60;.
      *
      * @throws JacksonException if the deserialization fails
      */

@@ -351,8 +351,8 @@ public class PanoramaConnectorsApi {
   }
 
   /**
-   * List operation IDs for Panorama connector
-   * Returns a list of operation IDs assigned to a Panorama connector.
+   * List assigned operations
+   * Returns the operations assigned to the connector. Use &#x60;operations&#x60; for typed operation references. The deprecated &#x60;items&#x60; field contains IDs for compatibility with existing clients.
    * @param request operation parameters (required)
    * @return OperationAssignments
    * @throws ApiException if fails to make API call
@@ -363,8 +363,8 @@ public class PanoramaConnectorsApi {
   }
 
   /**
-   * List operation IDs for Panorama connector
-   * Returns a list of operation IDs assigned to a Panorama connector.
+   * List assigned operations
+   * Returns the operations assigned to the connector. Use &#x60;operations&#x60; for typed operation references. The deprecated &#x60;items&#x60; field contains IDs for compatibility with existing clients.
    * @param request operation parameters (required)
    * @return ApiResponse&lt;OperationAssignments&gt;
    * @throws ApiException if fails to make API call

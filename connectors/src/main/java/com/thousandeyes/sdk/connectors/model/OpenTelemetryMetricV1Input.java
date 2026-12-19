@@ -60,7 +60,7 @@ public class OpenTelemetryMetricV1Input {
   }
 
    /**
-   * The sources to export. An empty list exports no data. test-result requires at least one test ID or tag ID in either test selector group.
+   * The sources to export. An empty list exports no data. test-result requires at least one test ID or tag ID in either test selector group. Requests without that selection return &#x60;400 Bad Request&#x60;.
    * @return sources
   **/
   @jakarta.annotation.Nonnull

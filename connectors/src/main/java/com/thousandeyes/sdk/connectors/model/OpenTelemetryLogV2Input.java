@@ -28,7 +28,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
 /**
- * The sources and selectors for the operation.
+ * The data source for the log operation.
  */
 @JsonPropertyOrder({
   OpenTelemetryLogV2Input.JSON_PROPERTY_SOURCES
