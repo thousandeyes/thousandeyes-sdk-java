@@ -52,7 +52,19 @@ public enum V2MetricFilterName {
 
   FTP_SERVER_THROUGHPUT("ftp.server.throughput"),
 
+  HTTP_CLIENT_CONNECTION_DURATION("http.client.connection.duration"),
+
+  HTTP_CLIENT_RECEIVE_DURATION("http.client.receive.duration"),
+
   HTTP_CLIENT_REQUEST_DURATION("http.client.request.duration"),
+
+  HTTP_CLIENT_REQUEST_TOTAL_DURATION("http.client.request.total_duration"),
+
+  HTTP_CLIENT_RESPONSE_WIRE_SIZE("http.client.response.wire.size"),
+
+  HTTP_CLIENT_TLS_HANDSHAKE_DURATION("http.client.tls.handshake.duration"),
+
+  HTTP_CLIENT_WAIT_DURATION("http.client.wait.duration"),
 
   HTTP_SERVER_REQUEST_AVAILABILITY("http.server.request.availability"),
 
@@ -81,6 +93,8 @@ public enum V2MetricFilterName {
   NETWORK_LATENCY("network.latency"),
 
   NETWORK_LOSS("network.loss"),
+
+  NETWORK_ONE_WAY_LATENCY("network.one_way_latency"),
 
   NETWORK_SCORE("network.score"),
 
@@ -153,6 +167,18 @@ public enum V2MetricFilterName {
   WEB_TRANSACTION_DURATION("web.transaction.duration"),
 
   WEB_TRANSACTION_ERRORS_COUNT("web.transaction.errors.count"),
+
+  WEBRTC_OBSERVATION_COUNT("webrtc.observation.count"),
+
+  WEBRTC_PACKETS_LOST("webrtc.packets.lost"),
+
+  WEBRTC_SCORE_HEALTH("webrtc.score.health"),
+
+  WEBRTC_SCORE_JITTER("webrtc.score.jitter"),
+
+  WEBRTC_SCORE_LATENCY("webrtc.score.latency"),
+
+  WEBRTC_SCORE_PACKET_LOSS("webrtc.score.packet_loss"),
 
   UNKNOWN("unknown");
 

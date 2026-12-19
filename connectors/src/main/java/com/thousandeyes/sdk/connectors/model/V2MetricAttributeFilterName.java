@@ -50,6 +50,12 @@ public enum V2MetricAttributeFilterName {
 
   HTTP_ROUTE("http.route"),
 
+  MEETING_APP("meeting.app"),
+
+  MEETING_DOMAIN("meeting.domain"),
+
+  MEETING_ID("meeting.id"),
+
   NETWORK_AS_PATH("network.as.path"),
 
   NETWORK_CARRIER_NAME("network.carrier.name"),
@@ -87,6 +93,8 @@ public enum V2MetricAttributeFilterName {
   SERVER_ADDRESS("server.address"),
 
   SERVER_PORT("server.port"),
+
+  SESSION_ID("session.id"),
 
   SIP_RESPONSE_STATUS_CODE("sip.response.status_code"),
 
@@ -168,11 +176,27 @@ public enum V2MetricAttributeFilterName {
 
   THOUSANDEYES_TRIGGERING_AGENT_ID("thousandeyes.triggering.agent.id"),
 
+  TLS_CIPHER("tls.cipher"),
+
+  TLS_PROTOCOL_NAME("tls.protocol.name"),
+
+  TLS_PROTOCOL_VERSION("tls.protocol.version"),
+
   TRANSITION_TYPE("transition.type"),
 
   URL_SCHEME("url.scheme"),
 
   VPN_VENDOR("vpn.vendor"),
+
+  WEBRTC_CANDIDATE_ID("webrtc.candidate.id"),
+
+  WEBRTC_MEDIA_KIND("webrtc.media.kind"),
+
+  WEBRTC_PEER_CONNECTION_ID("webrtc.peer.connection.id"),
+
+  WEBRTC_QUALITY("webrtc.quality"),
+
+  WEBRTC_TOPOLOGY("webrtc.topology"),
 
   UNKNOWN("unknown");
 

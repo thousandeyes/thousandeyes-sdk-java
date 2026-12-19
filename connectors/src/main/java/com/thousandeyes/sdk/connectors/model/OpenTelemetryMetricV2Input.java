@@ -60,7 +60,7 @@ public class OpenTelemetryMetricV2Input {
   }
 
    /**
-   * The sources to export. At least one source is required. web-rtc and connected-device use account-group scope and are not restricted by selectors. test-result uses either test selector group; local-network uses endpointAgents. Selecting both with only test IDs exports no local-network data.
+   * The sources to export. An empty list exports no data. web-rtc and connected-device use account-group scope and are not restricted by selectors. test-result requires at least one test ID or tag ID in either test selector group; local-network requires at least one endpointAgents.tagIds value.
    * @return sources
   **/
   @jakarta.annotation.Nonnull

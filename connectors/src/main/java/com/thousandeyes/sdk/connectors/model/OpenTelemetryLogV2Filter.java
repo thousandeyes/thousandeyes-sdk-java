@@ -20,7 +20,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.thousandeyes.sdk.connectors.model.OpenTelemetryLogV2AttributeExclusions;
+import com.thousandeyes.sdk.connectors.model.OpenTelemetryLogV2AttributesFilter;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -28,38 +28,38 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
  * Filters for the selected signal and data model version.
  */
 @JsonPropertyOrder({
-  OpenTelemetryLogV2Filter.JSON_PROPERTY_ATTRIBUTES_FILTER
+  OpenTelemetryLogV2Filter.JSON_PROPERTY_ATTRIBUTES
 })
 @jakarta.annotation.Generated(value = "com.thousandeyes.api.codegen.ThousandeyesJavaGenerator")
 public class OpenTelemetryLogV2Filter {
-  public static final String JSON_PROPERTY_ATTRIBUTES_FILTER = "attributesFilter";
-  private OpenTelemetryLogV2AttributeExclusions attributesFilter;
+  public static final String JSON_PROPERTY_ATTRIBUTES = "attributes";
+  private OpenTelemetryLogV2AttributesFilter attributes;
 
   public OpenTelemetryLogV2Filter() {
   }
 
-  public OpenTelemetryLogV2Filter attributesFilter(OpenTelemetryLogV2AttributeExclusions attributesFilter) {
-    this.attributesFilter = attributesFilter;
+  public OpenTelemetryLogV2Filter attributes(OpenTelemetryLogV2AttributesFilter attributes) {
+    this.attributes = attributes;
     return this;
   }
 
    /**
-   * Get attributesFilter
-   * @return attributesFilter
+   * Get attributes
+   * @return attributes
   **/
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ATTRIBUTES_FILTER)
+  @JsonProperty(JSON_PROPERTY_ATTRIBUTES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public OpenTelemetryLogV2AttributeExclusions getAttributesFilter() {
-    return attributesFilter;
+  public OpenTelemetryLogV2AttributesFilter getAttributes() {
+    return attributes;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ATTRIBUTES_FILTER)
+  @JsonProperty(JSON_PROPERTY_ATTRIBUTES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAttributesFilter(OpenTelemetryLogV2AttributeExclusions attributesFilter) {
-    this.attributesFilter = attributesFilter;
+  public void setAttributes(OpenTelemetryLogV2AttributesFilter attributes) {
+    this.attributes = attributes;
   }
 
 
@@ -75,19 +75,19 @@ public class OpenTelemetryLogV2Filter {
       return false;
     }
     OpenTelemetryLogV2Filter openTelemetryLogV2Filter = (OpenTelemetryLogV2Filter) o;
-    return Objects.equals(this.attributesFilter, openTelemetryLogV2Filter.attributesFilter);
+    return Objects.equals(this.attributes, openTelemetryLogV2Filter.attributes);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(attributesFilter);
+    return Objects.hash(attributes);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class OpenTelemetryLogV2Filter {\n");
-    sb.append("    attributesFilter: ").append(toIndentedString(attributesFilter)).append("\n");
+    sb.append("    attributes: ").append(toIndentedString(attributes)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -115,8 +115,8 @@ public class OpenTelemetryLogV2Filter {
       this.instance = instance;
     }
 
-    public OpenTelemetryLogV2Filter.ModelBuilder attributesFilter(OpenTelemetryLogV2AttributeExclusions attributesFilter) {
-      this.instance.setAttributesFilter(attributesFilter);
+    public OpenTelemetryLogV2Filter.ModelBuilder attributes(OpenTelemetryLogV2AttributesFilter attributes) {
+      this.instance.setAttributes(attributes);
       return this;
     }
 
@@ -152,7 +152,7 @@ public class OpenTelemetryLogV2Filter {
    */
   public OpenTelemetryLogV2Filter.ModelBuilder toBuilder() {
     OpenTelemetryLogV2Filter.ModelBuilder builder = new OpenTelemetryLogV2Filter.ModelBuilder()
-      .attributesFilter(getAttributesFilter());
+      .attributes(getAttributes());
     return builder;
   }
 

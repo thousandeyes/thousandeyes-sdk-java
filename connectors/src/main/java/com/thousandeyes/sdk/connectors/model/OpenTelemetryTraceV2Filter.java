@@ -21,7 +21,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryTestTypesFilter;
-import com.thousandeyes.sdk.connectors.model.OpenTelemetryTraceV2AttributeExclusions;
+import com.thousandeyes.sdk.connectors.model.OpenTelemetryTraceV2AttributesFilter;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -29,67 +29,67 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
  * Filters for the selected signal and data model version.
  */
 @JsonPropertyOrder({
-  OpenTelemetryTraceV2Filter.JSON_PROPERTY_ATTRIBUTES_FILTER,
-  OpenTelemetryTraceV2Filter.JSON_PROPERTY_TEST_TYPES_FILTER
+  OpenTelemetryTraceV2Filter.JSON_PROPERTY_ATTRIBUTES,
+  OpenTelemetryTraceV2Filter.JSON_PROPERTY_TEST_TYPES
 })
 @jakarta.annotation.Generated(value = "com.thousandeyes.api.codegen.ThousandeyesJavaGenerator")
 public class OpenTelemetryTraceV2Filter {
-  public static final String JSON_PROPERTY_ATTRIBUTES_FILTER = "attributesFilter";
-  private OpenTelemetryTraceV2AttributeExclusions attributesFilter;
+  public static final String JSON_PROPERTY_ATTRIBUTES = "attributes";
+  private OpenTelemetryTraceV2AttributesFilter attributes;
 
-  public static final String JSON_PROPERTY_TEST_TYPES_FILTER = "testTypesFilter";
-  private OpenTelemetryTestTypesFilter testTypesFilter;
+  public static final String JSON_PROPERTY_TEST_TYPES = "testTypes";
+  private OpenTelemetryTestTypesFilter testTypes;
 
   public OpenTelemetryTraceV2Filter() {
   }
 
-  public OpenTelemetryTraceV2Filter attributesFilter(OpenTelemetryTraceV2AttributeExclusions attributesFilter) {
-    this.attributesFilter = attributesFilter;
+  public OpenTelemetryTraceV2Filter attributes(OpenTelemetryTraceV2AttributesFilter attributes) {
+    this.attributes = attributes;
     return this;
   }
 
    /**
-   * Get attributesFilter
-   * @return attributesFilter
+   * Get attributes
+   * @return attributes
   **/
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ATTRIBUTES_FILTER)
+  @JsonProperty(JSON_PROPERTY_ATTRIBUTES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public OpenTelemetryTraceV2AttributeExclusions getAttributesFilter() {
-    return attributesFilter;
+  public OpenTelemetryTraceV2AttributesFilter getAttributes() {
+    return attributes;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ATTRIBUTES_FILTER)
+  @JsonProperty(JSON_PROPERTY_ATTRIBUTES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAttributesFilter(OpenTelemetryTraceV2AttributeExclusions attributesFilter) {
-    this.attributesFilter = attributesFilter;
+  public void setAttributes(OpenTelemetryTraceV2AttributesFilter attributes) {
+    this.attributes = attributes;
   }
 
 
-  public OpenTelemetryTraceV2Filter testTypesFilter(OpenTelemetryTestTypesFilter testTypesFilter) {
-    this.testTypesFilter = testTypesFilter;
+  public OpenTelemetryTraceV2Filter testTypes(OpenTelemetryTestTypesFilter testTypes) {
+    this.testTypes = testTypes;
     return this;
   }
 
    /**
-   * Get testTypesFilter
-   * @return testTypesFilter
+   * Get testTypes
+   * @return testTypes
   **/
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_TEST_TYPES_FILTER)
+  @JsonProperty(JSON_PROPERTY_TEST_TYPES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public OpenTelemetryTestTypesFilter getTestTypesFilter() {
-    return testTypesFilter;
+  public OpenTelemetryTestTypesFilter getTestTypes() {
+    return testTypes;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TEST_TYPES_FILTER)
+  @JsonProperty(JSON_PROPERTY_TEST_TYPES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTestTypesFilter(OpenTelemetryTestTypesFilter testTypesFilter) {
-    this.testTypesFilter = testTypesFilter;
+  public void setTestTypes(OpenTelemetryTestTypesFilter testTypes) {
+    this.testTypes = testTypes;
   }
 
 
@@ -105,21 +105,21 @@ public class OpenTelemetryTraceV2Filter {
       return false;
     }
     OpenTelemetryTraceV2Filter openTelemetryTraceV2Filter = (OpenTelemetryTraceV2Filter) o;
-    return Objects.equals(this.attributesFilter, openTelemetryTraceV2Filter.attributesFilter) &&
-        Objects.equals(this.testTypesFilter, openTelemetryTraceV2Filter.testTypesFilter);
+    return Objects.equals(this.attributes, openTelemetryTraceV2Filter.attributes) &&
+        Objects.equals(this.testTypes, openTelemetryTraceV2Filter.testTypes);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(attributesFilter, testTypesFilter);
+    return Objects.hash(attributes, testTypes);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class OpenTelemetryTraceV2Filter {\n");
-    sb.append("    attributesFilter: ").append(toIndentedString(attributesFilter)).append("\n");
-    sb.append("    testTypesFilter: ").append(toIndentedString(testTypesFilter)).append("\n");
+    sb.append("    attributes: ").append(toIndentedString(attributes)).append("\n");
+    sb.append("    testTypes: ").append(toIndentedString(testTypes)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -147,12 +147,12 @@ public class OpenTelemetryTraceV2Filter {
       this.instance = instance;
     }
 
-    public OpenTelemetryTraceV2Filter.ModelBuilder attributesFilter(OpenTelemetryTraceV2AttributeExclusions attributesFilter) {
-      this.instance.setAttributesFilter(attributesFilter);
+    public OpenTelemetryTraceV2Filter.ModelBuilder attributes(OpenTelemetryTraceV2AttributesFilter attributes) {
+      this.instance.setAttributes(attributes);
       return this;
     }
-    public OpenTelemetryTraceV2Filter.ModelBuilder testTypesFilter(OpenTelemetryTestTypesFilter testTypesFilter) {
-      this.instance.setTestTypesFilter(testTypesFilter);
+    public OpenTelemetryTraceV2Filter.ModelBuilder testTypes(OpenTelemetryTestTypesFilter testTypes) {
+      this.instance.setTestTypes(testTypes);
       return this;
     }
 
@@ -188,8 +188,8 @@ public class OpenTelemetryTraceV2Filter {
    */
   public OpenTelemetryTraceV2Filter.ModelBuilder toBuilder() {
     OpenTelemetryTraceV2Filter.ModelBuilder builder = new OpenTelemetryTraceV2Filter.ModelBuilder()
-      .attributesFilter(getAttributesFilter())
-      .testTypesFilter(getTestTypesFilter());
+      .attributes(getAttributes())
+      .testTypes(getTestTypes());
     return builder;
   }
 

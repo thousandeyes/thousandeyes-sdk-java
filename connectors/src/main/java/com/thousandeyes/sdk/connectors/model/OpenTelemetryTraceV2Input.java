@@ -60,7 +60,7 @@ public class OpenTelemetryTraceV2Input {
   }
 
    /**
-   * The sources to export. At least one source is required. har and netpath use networkAppSyntheticsTests.
+   * The sources to export. An empty list exports no data. har and netpath use networkAppSyntheticsTests. Nonempty test selections require either source.
    * @return sources
   **/
   @jakarta.annotation.Nonnull

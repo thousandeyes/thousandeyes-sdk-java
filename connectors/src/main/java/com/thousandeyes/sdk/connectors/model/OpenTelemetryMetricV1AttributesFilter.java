@@ -20,7 +20,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.thousandeyes.sdk.connectors.model.V1MetricFilterName;
+import com.thousandeyes.sdk.connectors.model.V1MetricAttributeFilterName;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -28,25 +28,25 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
 /**
- * Metric names to exclude. An empty list excludes no metrics.
+ * Attribute names to exclude. An empty list excludes no attributes.
  */
 @JsonPropertyOrder({
-  OpenTelemetryMetricV1MetricExclusions.JSON_PROPERTY_EXCLUDE
+  OpenTelemetryMetricV1AttributesFilter.JSON_PROPERTY_EXCLUDE
 })
 @jakarta.annotation.Generated(value = "com.thousandeyes.api.codegen.ThousandeyesJavaGenerator")
-public class OpenTelemetryMetricV1MetricExclusions {
+public class OpenTelemetryMetricV1AttributesFilter {
   public static final String JSON_PROPERTY_EXCLUDE = "exclude";
-  private List<V1MetricFilterName> exclude;
+  private List<V1MetricAttributeFilterName> exclude;
 
-  public OpenTelemetryMetricV1MetricExclusions() {
+  public OpenTelemetryMetricV1AttributesFilter() {
   }
 
-  public OpenTelemetryMetricV1MetricExclusions exclude(List<V1MetricFilterName> exclude) {
+  public OpenTelemetryMetricV1AttributesFilter exclude(List<V1MetricAttributeFilterName> exclude) {
     this.exclude = exclude;
     return this;
   }
 
-  public OpenTelemetryMetricV1MetricExclusions addExcludeItem(V1MetricFilterName excludeItem) {
+  public OpenTelemetryMetricV1AttributesFilter addExcludeItem(V1MetricAttributeFilterName excludeItem) {
     if (this.exclude == null) {
       this.exclude = new ArrayList<>();
     }
@@ -62,20 +62,20 @@ public class OpenTelemetryMetricV1MetricExclusions {
   @JsonProperty(JSON_PROPERTY_EXCLUDE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public List<V1MetricFilterName> getExclude() {
+  public List<V1MetricAttributeFilterName> getExclude() {
     return exclude;
   }
 
 
   @JsonProperty(JSON_PROPERTY_EXCLUDE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setExclude(List<V1MetricFilterName> exclude) {
+  public void setExclude(List<V1MetricAttributeFilterName> exclude) {
     this.exclude = exclude;
   }
 
 
   /**
-   * Return true if this OpenTelemetryMetricV1MetricExclusions object is equal to o.
+   * Return true if this OpenTelemetryMetricV1AttributesFilter object is equal to o.
    */
   @Override
   public boolean equals(Object o) {
@@ -85,8 +85,8 @@ public class OpenTelemetryMetricV1MetricExclusions {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    OpenTelemetryMetricV1MetricExclusions openTelemetryMetricV1MetricExclusions = (OpenTelemetryMetricV1MetricExclusions) o;
-    return Objects.equals(this.exclude, openTelemetryMetricV1MetricExclusions.exclude);
+    OpenTelemetryMetricV1AttributesFilter openTelemetryMetricV1AttributesFilter = (OpenTelemetryMetricV1AttributesFilter) o;
+    return Objects.equals(this.exclude, openTelemetryMetricV1AttributesFilter.exclude);
   }
 
   @Override
@@ -97,7 +97,7 @@ public class OpenTelemetryMetricV1MetricExclusions {
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class OpenTelemetryMetricV1MetricExclusions {\n");
+    sb.append("class OpenTelemetryMetricV1AttributesFilter {\n");
     sb.append("    exclude: ").append(toIndentedString(exclude)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -116,27 +116,27 @@ public class OpenTelemetryMetricV1MetricExclusions {
 
   public static class ModelBuilder {
 
-    private OpenTelemetryMetricV1MetricExclusions instance;
+    private OpenTelemetryMetricV1AttributesFilter instance;
 
     public ModelBuilder() {
-      this(new OpenTelemetryMetricV1MetricExclusions());
+      this(new OpenTelemetryMetricV1AttributesFilter());
     }
 
-    protected ModelBuilder(OpenTelemetryMetricV1MetricExclusions instance) {
+    protected ModelBuilder(OpenTelemetryMetricV1AttributesFilter instance) {
       this.instance = instance;
     }
 
-    public OpenTelemetryMetricV1MetricExclusions.ModelBuilder exclude(List<V1MetricFilterName> exclude) {
+    public OpenTelemetryMetricV1AttributesFilter.ModelBuilder exclude(List<V1MetricAttributeFilterName> exclude) {
       this.instance.setExclude(exclude);
       return this;
     }
 
     /**
-     * Returns a built OpenTelemetryMetricV1MetricExclusions instance.
+     * Returns a built OpenTelemetryMetricV1AttributesFilter instance.
      *
      * <p>The builder is not reusable.</p>
      */
-    public OpenTelemetryMetricV1MetricExclusions build() {
+    public OpenTelemetryMetricV1AttributesFilter build() {
       try {
         return this.instance;
       } finally {
@@ -154,15 +154,15 @@ public class OpenTelemetryMetricV1MetricExclusions {
   /**
    * Create a builder with no initialized fields.
    */
-  public static OpenTelemetryMetricV1MetricExclusions.ModelBuilder builder() {
-    return new OpenTelemetryMetricV1MetricExclusions.ModelBuilder();
+  public static OpenTelemetryMetricV1AttributesFilter.ModelBuilder builder() {
+    return new OpenTelemetryMetricV1AttributesFilter.ModelBuilder();
   }
 
   /**
    * Create a builder with a shallow copy of this instance.
    */
-  public OpenTelemetryMetricV1MetricExclusions.ModelBuilder toBuilder() {
-    OpenTelemetryMetricV1MetricExclusions.ModelBuilder builder = new OpenTelemetryMetricV1MetricExclusions.ModelBuilder()
+  public OpenTelemetryMetricV1AttributesFilter.ModelBuilder toBuilder() {
+    OpenTelemetryMetricV1AttributesFilter.ModelBuilder builder = new OpenTelemetryMetricV1AttributesFilter.ModelBuilder()
       .exclude(getExclude());
     return builder;
   }

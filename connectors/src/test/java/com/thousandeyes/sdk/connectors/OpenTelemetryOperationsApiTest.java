@@ -100,13 +100,13 @@ public class OpenTelemetryOperationsApiTest {
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -157,13 +157,13 @@ public class OpenTelemetryOperationsApiTest {
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -276,13 +276,13 @@ public class OpenTelemetryOperationsApiTest {
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -413,13 +413,13 @@ public class OpenTelemetryOperationsApiTest {
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -470,13 +470,13 @@ public class OpenTelemetryOperationsApiTest {
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }

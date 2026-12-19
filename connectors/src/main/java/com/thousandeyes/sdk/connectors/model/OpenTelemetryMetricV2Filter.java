@@ -20,8 +20,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.thousandeyes.sdk.connectors.model.OpenTelemetryMetricV2AttributeExclusions;
-import com.thousandeyes.sdk.connectors.model.OpenTelemetryMetricV2MetricExclusions;
+import com.thousandeyes.sdk.connectors.model.OpenTelemetryMetricV2AttributesFilter;
+import com.thousandeyes.sdk.connectors.model.OpenTelemetryMetricV2MetricsFilter;
 import com.thousandeyes.sdk.connectors.model.OpenTelemetryTestTypesFilter;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
@@ -30,96 +30,96 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
  * Filters for the selected signal and data model version.
  */
 @JsonPropertyOrder({
-  OpenTelemetryMetricV2Filter.JSON_PROPERTY_ATTRIBUTES_FILTER,
-  OpenTelemetryMetricV2Filter.JSON_PROPERTY_TEST_TYPES_FILTER,
-  OpenTelemetryMetricV2Filter.JSON_PROPERTY_METRICS_FILTER
+  OpenTelemetryMetricV2Filter.JSON_PROPERTY_ATTRIBUTES,
+  OpenTelemetryMetricV2Filter.JSON_PROPERTY_TEST_TYPES,
+  OpenTelemetryMetricV2Filter.JSON_PROPERTY_METRICS
 })
 @jakarta.annotation.Generated(value = "com.thousandeyes.api.codegen.ThousandeyesJavaGenerator")
 public class OpenTelemetryMetricV2Filter {
-  public static final String JSON_PROPERTY_ATTRIBUTES_FILTER = "attributesFilter";
-  private OpenTelemetryMetricV2AttributeExclusions attributesFilter;
+  public static final String JSON_PROPERTY_ATTRIBUTES = "attributes";
+  private OpenTelemetryMetricV2AttributesFilter attributes;
 
-  public static final String JSON_PROPERTY_TEST_TYPES_FILTER = "testTypesFilter";
-  private OpenTelemetryTestTypesFilter testTypesFilter;
+  public static final String JSON_PROPERTY_TEST_TYPES = "testTypes";
+  private OpenTelemetryTestTypesFilter testTypes;
 
-  public static final String JSON_PROPERTY_METRICS_FILTER = "metricsFilter";
-  private OpenTelemetryMetricV2MetricExclusions metricsFilter;
+  public static final String JSON_PROPERTY_METRICS = "metrics";
+  private OpenTelemetryMetricV2MetricsFilter metrics;
 
   public OpenTelemetryMetricV2Filter() {
   }
 
-  public OpenTelemetryMetricV2Filter attributesFilter(OpenTelemetryMetricV2AttributeExclusions attributesFilter) {
-    this.attributesFilter = attributesFilter;
+  public OpenTelemetryMetricV2Filter attributes(OpenTelemetryMetricV2AttributesFilter attributes) {
+    this.attributes = attributes;
     return this;
   }
 
    /**
-   * Get attributesFilter
-   * @return attributesFilter
+   * Get attributes
+   * @return attributes
   **/
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ATTRIBUTES_FILTER)
+  @JsonProperty(JSON_PROPERTY_ATTRIBUTES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public OpenTelemetryMetricV2AttributeExclusions getAttributesFilter() {
-    return attributesFilter;
+  public OpenTelemetryMetricV2AttributesFilter getAttributes() {
+    return attributes;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ATTRIBUTES_FILTER)
+  @JsonProperty(JSON_PROPERTY_ATTRIBUTES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAttributesFilter(OpenTelemetryMetricV2AttributeExclusions attributesFilter) {
-    this.attributesFilter = attributesFilter;
+  public void setAttributes(OpenTelemetryMetricV2AttributesFilter attributes) {
+    this.attributes = attributes;
   }
 
 
-  public OpenTelemetryMetricV2Filter testTypesFilter(OpenTelemetryTestTypesFilter testTypesFilter) {
-    this.testTypesFilter = testTypesFilter;
+  public OpenTelemetryMetricV2Filter testTypes(OpenTelemetryTestTypesFilter testTypes) {
+    this.testTypes = testTypes;
     return this;
   }
 
    /**
-   * Get testTypesFilter
-   * @return testTypesFilter
+   * Get testTypes
+   * @return testTypes
   **/
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_TEST_TYPES_FILTER)
+  @JsonProperty(JSON_PROPERTY_TEST_TYPES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public OpenTelemetryTestTypesFilter getTestTypesFilter() {
-    return testTypesFilter;
+  public OpenTelemetryTestTypesFilter getTestTypes() {
+    return testTypes;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TEST_TYPES_FILTER)
+  @JsonProperty(JSON_PROPERTY_TEST_TYPES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTestTypesFilter(OpenTelemetryTestTypesFilter testTypesFilter) {
-    this.testTypesFilter = testTypesFilter;
+  public void setTestTypes(OpenTelemetryTestTypesFilter testTypes) {
+    this.testTypes = testTypes;
   }
 
 
-  public OpenTelemetryMetricV2Filter metricsFilter(OpenTelemetryMetricV2MetricExclusions metricsFilter) {
-    this.metricsFilter = metricsFilter;
+  public OpenTelemetryMetricV2Filter metrics(OpenTelemetryMetricV2MetricsFilter metrics) {
+    this.metrics = metrics;
     return this;
   }
 
    /**
-   * Get metricsFilter
-   * @return metricsFilter
+   * Get metrics
+   * @return metrics
   **/
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_METRICS_FILTER)
+  @JsonProperty(JSON_PROPERTY_METRICS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public OpenTelemetryMetricV2MetricExclusions getMetricsFilter() {
-    return metricsFilter;
+  public OpenTelemetryMetricV2MetricsFilter getMetrics() {
+    return metrics;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_METRICS_FILTER)
+  @JsonProperty(JSON_PROPERTY_METRICS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMetricsFilter(OpenTelemetryMetricV2MetricExclusions metricsFilter) {
-    this.metricsFilter = metricsFilter;
+  public void setMetrics(OpenTelemetryMetricV2MetricsFilter metrics) {
+    this.metrics = metrics;
   }
 
 
@@ -135,23 +135,23 @@ public class OpenTelemetryMetricV2Filter {
       return false;
     }
     OpenTelemetryMetricV2Filter openTelemetryMetricV2Filter = (OpenTelemetryMetricV2Filter) o;
-    return Objects.equals(this.attributesFilter, openTelemetryMetricV2Filter.attributesFilter) &&
-        Objects.equals(this.testTypesFilter, openTelemetryMetricV2Filter.testTypesFilter) &&
-        Objects.equals(this.metricsFilter, openTelemetryMetricV2Filter.metricsFilter);
+    return Objects.equals(this.attributes, openTelemetryMetricV2Filter.attributes) &&
+        Objects.equals(this.testTypes, openTelemetryMetricV2Filter.testTypes) &&
+        Objects.equals(this.metrics, openTelemetryMetricV2Filter.metrics);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(attributesFilter, testTypesFilter, metricsFilter);
+    return Objects.hash(attributes, testTypes, metrics);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class OpenTelemetryMetricV2Filter {\n");
-    sb.append("    attributesFilter: ").append(toIndentedString(attributesFilter)).append("\n");
-    sb.append("    testTypesFilter: ").append(toIndentedString(testTypesFilter)).append("\n");
-    sb.append("    metricsFilter: ").append(toIndentedString(metricsFilter)).append("\n");
+    sb.append("    attributes: ").append(toIndentedString(attributes)).append("\n");
+    sb.append("    testTypes: ").append(toIndentedString(testTypes)).append("\n");
+    sb.append("    metrics: ").append(toIndentedString(metrics)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -179,16 +179,16 @@ public class OpenTelemetryMetricV2Filter {
       this.instance = instance;
     }
 
-    public OpenTelemetryMetricV2Filter.ModelBuilder attributesFilter(OpenTelemetryMetricV2AttributeExclusions attributesFilter) {
-      this.instance.setAttributesFilter(attributesFilter);
+    public OpenTelemetryMetricV2Filter.ModelBuilder attributes(OpenTelemetryMetricV2AttributesFilter attributes) {
+      this.instance.setAttributes(attributes);
       return this;
     }
-    public OpenTelemetryMetricV2Filter.ModelBuilder testTypesFilter(OpenTelemetryTestTypesFilter testTypesFilter) {
-      this.instance.setTestTypesFilter(testTypesFilter);
+    public OpenTelemetryMetricV2Filter.ModelBuilder testTypes(OpenTelemetryTestTypesFilter testTypes) {
+      this.instance.setTestTypes(testTypes);
       return this;
     }
-    public OpenTelemetryMetricV2Filter.ModelBuilder metricsFilter(OpenTelemetryMetricV2MetricExclusions metricsFilter) {
-      this.instance.setMetricsFilter(metricsFilter);
+    public OpenTelemetryMetricV2Filter.ModelBuilder metrics(OpenTelemetryMetricV2MetricsFilter metrics) {
+      this.instance.setMetrics(metrics);
       return this;
     }
 
@@ -224,9 +224,9 @@ public class OpenTelemetryMetricV2Filter {
    */
   public OpenTelemetryMetricV2Filter.ModelBuilder toBuilder() {
     OpenTelemetryMetricV2Filter.ModelBuilder builder = new OpenTelemetryMetricV2Filter.ModelBuilder()
-      .attributesFilter(getAttributesFilter())
-      .testTypesFilter(getTestTypesFilter())
-      .metricsFilter(getMetricsFilter());
+      .attributes(getAttributes())
+      .testTypes(getTestTypes())
+      .metrics(getMetrics());
     return builder;
   }
 

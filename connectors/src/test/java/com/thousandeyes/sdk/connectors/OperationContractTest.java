@@ -15,10 +15,15 @@ class OperationContractTest {
                 .signal(OpenTelemetryMetricV1Operation.SignalEnum.METRIC)
                 .dataModelVersion(OpenTelemetryMetricV1Operation.DataModelVersionEnum.V1)
                 .input(new OpenTelemetryMetricV1Input().sources(List.of(OpenTelemetryMetricV1Source.TEST_RESULT)))
-                .processors(new OpenTelemetryMetricV1Processors().filter(new OpenTelemetryMetricV1Filter().attributesFilter(new OpenTelemetryMetricV1AttributeExclusions().exclude(List.of(V1MetricAttributeFilterName.AGENT_NAME))).metricsFilter(new OpenTelemetryMetricV1MetricExclusions().exclude(List.of(V1MetricFilterName.HTTP_METRICS_AVAILABILITY))).testTypesFilter(new OpenTelemetryTestTypesFilter().include(List.of(TestType.HTTP_SERVER)))));
+                .processors(new OpenTelemetryMetricV1Processors().filter(new OpenTelemetryMetricV1Filter().attributes(new OpenTelemetryMetricV1AttributesFilter().exclude(List.of(V1MetricAttributeFilterName.AGENT_NAME))).metrics(new OpenTelemetryMetricV1MetricsFilter().exclude(List.of(V1MetricFilterName.HTTP_METRICS_AVAILABILITY))).testTypes(new OpenTelemetryTestTypesFilter().include(List.of(TestType.HTTP_SERVER)))));
             var value = new OpenTelemetryOperation(new OpenTelemetryMetricOperation(leaf));
             String wire = mapper.writeValueAsString(value);
             assertFalse(mapper.readTree(wire).get("enabled").asBoolean());
+            var filters = mapper.readTree(wire).get("processors").get("filter");
+            assertNotNull(filters.get("attributes"));
+            for (String old : List.of("testTypesFilter", "metricsFilter", "attributesFilter")) {
+                assertFalse(filters.has(old));
+            }
             var decoded = mapper.readValue(wire, OpenTelemetryOperation.class);
             assertInstanceOf(OpenTelemetryMetricV1Operation.class, ((OpenTelemetryMetricOperation) decoded.getActualInstance()).getActualInstance());
             assertEquals(mapper.readTree(wire), mapper.readTree(mapper.writeValueAsString(decoded)));
@@ -28,10 +33,15 @@ class OperationContractTest {
                 .signal(OpenTelemetryMetricV2Operation.SignalEnum.METRIC)
                 .dataModelVersion(OpenTelemetryMetricV2Operation.DataModelVersionEnum.V2)
                 .input(new OpenTelemetryMetricV2Input().sources(List.of(OpenTelemetryMetricV2Source.TEST_RESULT)))
-                .processors(new OpenTelemetryMetricV2Processors().filter(new OpenTelemetryMetricV2Filter().attributesFilter(new OpenTelemetryMetricV2AttributeExclusions().exclude(List.of(V2MetricAttributeFilterName.SERVER_ADDRESS))).metricsFilter(new OpenTelemetryMetricV2MetricExclusions().exclude(List.of(V2MetricFilterName.HTTP_SERVER_REQUEST_DURATION))).testTypesFilter(new OpenTelemetryTestTypesFilter().include(List.of(TestType.HTTP_SERVER)))));
+                .processors(new OpenTelemetryMetricV2Processors().filter(new OpenTelemetryMetricV2Filter().attributes(new OpenTelemetryMetricV2AttributesFilter().exclude(List.of(V2MetricAttributeFilterName.SERVER_ADDRESS))).metrics(new OpenTelemetryMetricV2MetricsFilter().exclude(List.of(V2MetricFilterName.HTTP_SERVER_REQUEST_DURATION))).testTypes(new OpenTelemetryTestTypesFilter().include(List.of(TestType.HTTP_SERVER)))));
             var value = new OpenTelemetryOperation(new OpenTelemetryMetricOperation(leaf));
             String wire = mapper.writeValueAsString(value);
             assertFalse(mapper.readTree(wire).get("enabled").asBoolean());
+            var filters = mapper.readTree(wire).get("processors").get("filter");
+            assertNotNull(filters.get("attributes"));
+            for (String old : List.of("testTypesFilter", "metricsFilter", "attributesFilter")) {
+                assertFalse(filters.has(old));
+            }
             var decoded = mapper.readValue(wire, OpenTelemetryOperation.class);
             assertInstanceOf(OpenTelemetryMetricV2Operation.class, ((OpenTelemetryMetricOperation) decoded.getActualInstance()).getActualInstance());
             assertEquals(mapper.readTree(wire), mapper.readTree(mapper.writeValueAsString(decoded)));
@@ -41,10 +51,15 @@ class OperationContractTest {
                 .signal(OpenTelemetryLogV2Operation.SignalEnum.LOG)
                 .dataModelVersion(OpenTelemetryLogV2Operation.DataModelVersionEnum.V2)
                 .input(new OpenTelemetryLogV2Input().sources(List.of(OpenTelemetryLogV2Source.ACTIVITY_LOG)))
-                .processors(new OpenTelemetryLogV2Processors().filter(new OpenTelemetryLogV2Filter().attributesFilter(new OpenTelemetryLogV2AttributeExclusions().exclude(List.of(V2LogAttributeFilterName.USER_EMAIL)))));
+                .processors(new OpenTelemetryLogV2Processors().filter(new OpenTelemetryLogV2Filter().attributes(new OpenTelemetryLogV2AttributesFilter().exclude(List.of(V2LogAttributeFilterName.USER_EMAIL)))));
             var value = new OpenTelemetryOperation(new OpenTelemetryLogOperation(leaf));
             String wire = mapper.writeValueAsString(value);
             assertFalse(mapper.readTree(wire).get("enabled").asBoolean());
+            var filters = mapper.readTree(wire).get("processors").get("filter");
+            assertNotNull(filters.get("attributes"));
+            for (String old : List.of("testTypesFilter", "metricsFilter", "attributesFilter")) {
+                assertFalse(filters.has(old));
+            }
             var decoded = mapper.readValue(wire, OpenTelemetryOperation.class);
             assertInstanceOf(OpenTelemetryLogOperation.class, decoded.getActualInstance());
             assertInstanceOf(OpenTelemetryLogV2Operation.class, ((OpenTelemetryLogOperation) decoded.getActualInstance()).getActualInstance());
@@ -55,10 +70,15 @@ class OperationContractTest {
                 .signal(OpenTelemetryTraceV2Operation.SignalEnum.TRACE)
                 .dataModelVersion(OpenTelemetryTraceV2Operation.DataModelVersionEnum.V2)
                 .input(new OpenTelemetryTraceV2Input().sources(List.of(OpenTelemetryTraceV2Source.HAR)))
-                .processors(new OpenTelemetryTraceV2Processors().filter(new OpenTelemetryTraceV2Filter().attributesFilter(new OpenTelemetryTraceV2AttributeExclusions().exclude(List.of(V2TraceAttributeFilterName.CLOUD_PROVIDER))).testTypesFilter(new OpenTelemetryTestTypesFilter().include(List.of(TestType.HTTP_SERVER)))));
+                .processors(new OpenTelemetryTraceV2Processors().filter(new OpenTelemetryTraceV2Filter().attributes(new OpenTelemetryTraceV2AttributesFilter().exclude(List.of(V2TraceAttributeFilterName.CLOUD_PROVIDER))).testTypes(new OpenTelemetryTestTypesFilter().include(List.of(TestType.HTTP_SERVER)))));
             var value = new OpenTelemetryOperation(new OpenTelemetryTraceOperation(leaf));
             String wire = mapper.writeValueAsString(value);
             assertFalse(mapper.readTree(wire).get("enabled").asBoolean());
+            var filters = mapper.readTree(wire).get("processors").get("filter");
+            assertNotNull(filters.get("attributes"));
+            for (String old : List.of("testTypesFilter", "metricsFilter", "attributesFilter")) {
+                assertFalse(filters.has(old));
+            }
             var decoded = mapper.readValue(wire, OpenTelemetryOperation.class);
             assertInstanceOf(OpenTelemetryTraceOperation.class, decoded.getActualInstance());
             assertInstanceOf(OpenTelemetryTraceV2Operation.class, ((OpenTelemetryTraceOperation) decoded.getActualInstance()).getActualInstance());
@@ -70,18 +90,18 @@ class OperationContractTest {
         String minimal = """
             {"name":" leading","enabled":false,"signal":"metric","dataModelVersion":"v2",
              "input":{"sources":["test-result"],"selectors":null},
-             "processors":{"filter":{"testTypesFilter":{"include":[]}}}}
+             "processors":{"filter":{"testTypes":{"include":[]}}}}
             """;
         var value = mapper.readValue(minimal, OpenTelemetryOperation.class);
         var leaf = value.getOpenTelemetryMetricOperation().getOpenTelemetryMetricV2Operation();
         assertFalse(leaf.getEnabled());
-        assertTrue(leaf.getProcessors().getFilter().getTestTypesFilter().getInclude().isEmpty());
+        assertTrue(leaf.getProcessors().getFilter().getTestTypes().getInclude().isEmpty());
     }
     @Test void catalogSizesAndMixedCollection() {
         assertEquals(34, V1MetricFilterName.values().length);
-        assertEquals(65, V2MetricFilterName.values().length);
+        assertEquals(78, V2MetricFilterName.values().length);
         assertEquals(54, V1MetricAttributeFilterName.values().length);
-        assertEquals(75, V2MetricAttributeFilterName.values().length);
+        assertEquals(87, V2MetricAttributeFilterName.values().length);
         assertEquals(8, V2LogAttributeFilterName.values().length);
         assertEquals(39, V2TraceAttributeFilterName.values().length);
         var mapper = new JSON().getMapper();
@@ -103,4 +123,12 @@ class OperationContractTest {
         }
     }
 
+    @Test void emptySourcesRoundTrip() {
+        var mapper = new JSON().getMapper();
+        for (String metadata : List.of("\"signal\":\"metric\",\"dataModelVersion\":\"v1\"", "\"signal\":\"metric\",\"dataModelVersion\":\"v2\"", "\"signal\":\"trace\",\"dataModelVersion\":\"v2\"")) {
+            String wire = "{\"name\":\"empty\",\"enabled\":false," + metadata + ",\"input\":{\"sources\":[]}}";
+            var decoded = mapper.readValue(wire, OpenTelemetryOperation.class);
+            assertTrue(mapper.readTree(mapper.writeValueAsString(decoded)).get("input").get("sources").isEmpty());
+        }
+    }
 }
